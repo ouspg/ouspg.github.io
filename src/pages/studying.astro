@@ -1,6 +1,6 @@
 ---
-import PageIntro from '../components/PageIntro.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { getEntry, render } from 'astro:content';
 import courseGroups from '../data/courses.json';
 import { curriculumPeriod } from '../lib/curriculum';
 
@@ -8,16 +8,14 @@ import { getListings } from '../lib/listings/checked';
 import CourseMap from '../components/CourseMap.astro';
 import ThesisTable from '../components/ThesisTable.astro';
 
+const intro = await getEntry('sections', 'studying-intro');
+if (!intro) throw new Error('Missing content section: studying-intro');
+const { Content: StudyingIntro } = await render(intro);
 const { theses } = await getListings();
 const currentPeriod = curriculumPeriod();
 ---
 
 <SiteLayout title="Teaching · OUSPG" description="Explore cyber security studies at Oulu and browse courses by degree level.">
-  <!-- <PageIntro> -->
-    <!-- <strong slot="title">Teaching and thesis topics</strong> -->
-    <!-- Explore how to design secure software, test connected devices and evaluate the systems they belong to. -->
-  <!-- </PageIntro> -->
-
   <div class="wrap teaching-layout">
     <nav class="course-directory" aria-labelledby="courses-title">
       <h2 id="courses-title">Course directory</h2>
@@ -43,13 +41,8 @@ const currentPeriod = curriculumPeriod();
       ))}
     </nav>
     <section class="study-overview" aria-labelledby="study-title">
-      <h2 id="study-title">Studying cyber security at Oulu</h2>
-      <p>At the University of Oulu, students can explore cyber security through electives or specialise in it during their master’s studies in computer science and engineering.</p>
-      <h3>From design to testing</h3>
-      <p>Security work starts with design choices. Students learn to build software and devices with security in mind, then use different tools and methods to assess how well those choices hold up in practice.</p>
-      <h3>Beyond a single device</h3>
-      <p>A device is also part of a larger system. Studying that system means examining its connections, how it is operated and how those processes affect its security.</p>
-      <p class="study-sources">University of Oulu articles · <a href="https://www.oulu.fi/en/news/university-oulu-strengthens-training-cyber-security-experts">Technical training</a> · <a href="https://www.oulu.fi/fi/uutiset/oulun-yliopistossa-voi-suuntautua-kyberturvallisuuteen">Study pathways (Finnish)</a></p>
+      <h2 id="study-title">{intro.data.title}</h2>
+      <StudyingIntro />
     </section>
   </div>
   <CourseMap />

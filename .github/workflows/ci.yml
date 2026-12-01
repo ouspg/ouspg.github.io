@@ -21,8 +21,7 @@ jobs:
           cache: true
           run-install: false
       - run: vp install --frozen-lockfile
-      - run: vp test run --config vitest.config.ts
-      - run: vp run typecheck
+      - run: vp run check
 
   # Set the Pages source to GitHub Actions before enabling this job.
   # release:

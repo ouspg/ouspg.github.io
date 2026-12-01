@@ -11,7 +11,7 @@ Core commands from above shortly:
 - Start Astro in the background with `vp run dev --background`.
 - Manage the server with `vp run dev status`, `vp run dev logs`, and `vp run dev stop`.
 - Build with `vp run build` and preview with `vp run preview`.
-- Check TypeScript with `vp run typecheck`.
+- Run the same checks as CI with `vp run check`. For types and MDX frontmatter alone, use `vp run typecheck`.
 
 Configure Vite in `astro.config.ts`. MDX uses Sätteri.
 

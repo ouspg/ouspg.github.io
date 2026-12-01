@@ -17,11 +17,6 @@
   "courses": [
     {
       "code": "521275A",
-      "title": "Embedded Software Project",
-      "label": "Embedded Software Project",
-      "credits": 8.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/521275A/2573?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [],
       "preparation": "Peppi lists Software Engineering and a background in computer systems or embedded programming. Operating Systems is beneficial. The course is discontinued.",
       "connections": [
@@ -29,16 +24,10 @@
           "from": "521457A",
           "kind": "listed"
         }
-      ],
-      "status": "Discontinued"
+      ]
     },
     {
       "code": "IC00AU61",
-      "title": "Introduction to Cyber Security",
-      "label": "Intro to Cyber Security",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/IC00AU61/45690?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "BSc",
@@ -48,16 +37,10 @@
         }
       ],
       "preparation": "The course record gives no prerequisite.",
-      "connections": [],
-      "status": ""
+      "connections": []
     },
     {
       "code": "IC00AI82",
-      "title": "Introduction to Cyber Security Testing",
-      "label": "Cyber Security Testing",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/IC00AI82/32356?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "BSc",
@@ -67,16 +50,10 @@
         }
       ],
       "preparation": "Programming and technical skills can help with higher grades. Students can pass without them.",
-      "connections": [],
-      "status": ""
+      "connections": []
     },
     {
       "code": "IC00AI83",
-      "title": "Privacy and Social Engineering",
-      "label": "Privacy & Social Engineering",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/IC00AI83/32378?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "BSc",
@@ -86,16 +63,10 @@
         }
       ],
       "preparation": "Programming and technical skills can help with the more advanced laboratory work.",
-      "connections": [],
-      "status": ""
+      "connections": []
     },
     {
       "code": "521457A",
-      "title": "Software Engineering",
-      "label": "Software Engineering",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/521457A/730?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "BSc",
@@ -105,28 +76,10 @@
         }
       ],
       "preparation": "The record names Elementary Programming and Computer Systems or Embedded Systems Programming.",
-      "connections": [],
-      "status": ""
-    },
-    {
-      "code": "521254S",
-      "title": "Cryptographic systems and their weaknesses",
-      "label": "Cryptographic Systems",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/521254S/16803?period=2023-2024",
-      "recordPeriod": "2023-2024",
-      "semesters": [],
-      "preparation": "The archived syllabus names Data Structures and Algorithms and Mathematical Structures for Computer Science.",
-      "connections": [],
-      "status": "Archived record"
+      "connections": []
     },
     {
       "code": "IC00AJ64",
-      "title": "Cyber Security I: Ethical Hacking",
-      "label": "Ethical Hacking",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/IC00AJ64/34556?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "MSc",
@@ -136,16 +89,10 @@
         }
       ],
       "preparation": "Peppi recommends familiarity with Linux and networking. Enrolment has no formal prerequisite.",
-      "connections": [],
-      "status": ""
+      "connections": []
     },
     {
       "code": "IC00AJ73",
-      "title": "Cyber Security II: Cloud and Network Security",
-      "label": "Cloud & Network Security",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/IC00AJ73/34705?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "MSc",
@@ -164,16 +111,10 @@
           "from": "IC00AI82",
           "kind": "recommended"
         }
-      ],
-      "status": ""
+      ]
     },
     {
       "code": "IC00AJ74",
-      "title": "Cyber Security III: Software and Hardware Security",
-      "label": "Software & Hardware Security",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/IC00AJ74/34706?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "MSc",
@@ -192,16 +133,10 @@
           "from": "IC00AJ64",
           "kind": "listed"
         }
-      ],
-      "status": ""
+      ]
     },
     {
       "code": "IC00AK16",
-      "title": "Cyber Security Project",
-      "label": "Cyber Security Project",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/IC00AK16/35025?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "MSc",
@@ -232,28 +167,10 @@
           "from": "IC00AJ73",
           "kind": "listed"
         }
-      ],
-      "status": ""
-    },
-    {
-      "code": "521246S",
-      "title": "Empirical Research in Computer Security",
-      "label": "Empirical Security Research",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/521246S/19997?period=2023-2024",
-      "recordPeriod": "2023-2024",
-      "semesters": [],
-      "preparation": "The archived syllabus names Computer Security (521155S) and mentions spring, period 3. The selected curriculum does not place this course code.",
-      "connections": [],
-      "status": "Archived record"
+      ]
     },
     {
       "code": "521252S",
-      "title": "International Crisis Management (CriM)",
-      "label": "Crisis Management",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/521252S/16801?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "MSc",
@@ -269,16 +186,10 @@
         }
       ],
       "preparation": "Some lectures and workshops require advance reading or short preparatory tasks.",
-      "connections": [],
-      "status": ""
+      "connections": []
     },
     {
       "code": "521244S",
-      "title": "Modern Cryptography",
-      "label": "Modern Cryptography",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/521244S/19996?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "MSc",
@@ -294,16 +205,10 @@
         }
       ],
       "preparation": "Recommended preparation includes mathematical structures, probability and statistics, data structures and algorithms, and introductory cryptography.",
-      "connections": [],
-      "status": ""
+      "connections": []
     },
     {
       "code": "IC00AJ63",
-      "title": "Security Engineering",
-      "label": "Security Engineering",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/IC00AJ63/34555?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "MSc",
@@ -322,16 +227,10 @@
           "from": "IC00AI83",
           "kind": "mixed"
         }
-      ],
-      "status": ""
+      ]
     },
     {
       "code": "521479S",
-      "title": "Software Project",
-      "label": "Software Project",
-      "credits": 7.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/521479S/732?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "MSc",
@@ -346,16 +245,10 @@
           "from": "521457A",
           "kind": "listed"
         }
-      ],
-      "status": ""
+      ]
     },
     {
       "code": "IC00AK18",
-      "title": "Cryptographic Systems and Their Weaknesses",
-      "label": "Cryptographic Systems",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/IC00AK18/35044?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "MSc",
@@ -374,16 +267,10 @@
           "from": "IC00AI82",
           "kind": "listed"
         }
-      ],
-      "status": ""
+      ]
     },
     {
       "code": "IC00AJ65",
-      "title": "Empirical Research in Cyber Security",
-      "label": "Empirical Security Research",
-      "credits": 5.0,
-      "source": "https://opas.peppi.oulu.fi/en/course/IC00AJ65/34563?period=2025-2026",
-      "recordPeriod": "2025-2026",
       "semesters": [
         {
           "degree": "MSc",
@@ -393,8 +280,7 @@
         }
       ],
       "preparation": "The course record names Computer Security (521155S).",
-      "connections": [],
-      "status": ""
+      "connections": []
     }
   ]
 }

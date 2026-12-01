@@ -1,0 +1,17 @@
+---
+import type { MDXLayoutProps } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import PageIntro from '../components/PageIntro.astro';
+import SiteLayout from './SiteLayout.astro';
+
+type Props = MDXLayoutProps<Omit<CollectionEntry<'pages'>['data'], 'layout'>>;
+
+const { title, description, headingSuffix } = Astro.props.frontmatter;
+---
+
+<SiteLayout title={`${title} · OUSPG`} description={description}>
+  <PageIntro>
+    <Fragment slot="title">{title}{headingSuffix && <> <strong>{headingSuffix}</strong></>}</Fragment>
+    <slot />
+  </PageIntro>
+</SiteLayout>

@@ -1,17 +1,26 @@
 ---
 import catalog from '../data/course-map.json';
+import directory from '../data/courses.json';
 import '../styles/course-map.css';
 
-const { courses, programmes, period } = catalog;
+const { programmes, period } = catalog;
+const directoryByCode = new Map(directory.flatMap(group => group.courses).map(course => [
+  new URL(course.href).pathname.split('/').at(-2), course,
+] as const));
+const courses = catalog.courses.map(course => {
+  const record = directoryByCode.get(course.code);
+  if (!record) throw new Error(`Course map code ${course.code} is missing from the course directory`);
+  return { ...course, ...record };
+});
 type Course = typeof courses[number];
 type Semester = Course['semesters'][number];
 const slotLabel = (s: Semester) => `${s.degree} ${s.year} · ${s.term}`;
 const slots = [...new Map(courses.flatMap(course => course.semesters.map(s => [slotLabel(s), s] as const))).values()]
   .sort((a, b) => a.degree.localeCompare(b.degree) || a.year - b.year || a.term.localeCompare(b.term));
-const gap = 225, width = slots.length * gap + 12, cardWidth = 174, cardHeight = 73;
+const cardWidth = 214, cardHeight = 108, gap = cardWidth + 51, width = slots.length * gap + 12;
 const positions = slots.flatMap((slot, column) => courses.filter(c =>
   c.semesters.some(s => slotLabel(s) === slotLabel(slot))).map((course, row) =>
-    ({ course, credits: course.semesters.find(s => slotLabel(s) === slotLabel(slot))!.credits, x: column * gap + 24, y: row * 93 + 67 })));
+    ({ course, credits: course.semesters.find(s => slotLabel(s) === slotLabel(slot))!.credits, x: column * gap + 24, y: row * (cardHeight + 20) + 67 })));
 const archiveY = Math.max(...positions.map(n => n.y)) + cardHeight + 55;
 positions.push(...courses.filter(c => !c.semesters.length).map((course, column) =>
   ({ course, credits: course.credits, x: column * gap + 24, y: archiveY + 27 })));
@@ -66,7 +75,7 @@ const initial = 'IC00AK16';
             <button type="button" class="atlas-node" data-code={c.code} data-degree={c.semesters[0]?.degree ?? 'archive'}
               aria-label={`${c.title}, ${c.code}`} aria-pressed={c.code === initial}
               style={`left:${x}px;top:${y}px;width:${cardWidth}px;height:${cardHeight}px`}>
-              <small>{c.code}<span>{credits} cr</span></small><strong>{c.label}</strong>
+              <small>{c.code}<span>{credits} cr</span></small><strong>{c.title}</strong>
             </button>
           ))}
         </div>
@@ -86,9 +95,9 @@ const initial = 'IC00AK16';
     {courses.map(c => (
       <article data-detail={c.code} hidden={c.code !== initial}>
         <div>
-          <small>{c.code} · {c.credits} ECTS {c.status && `· ${c.status}`}</small>
+          <small>{c.code} · {c.credits} ECTS {c.note && `· ${c.note}`}</small>
           <h3>{c.title}</h3>
-          <a href={c.source} target="_blank" rel="noopener">Peppi course record ↗</a>
+          <a href={`${c.href}?period=${period}`} target="_blank" rel="noopener">Peppi course record ↗</a>
         </div>
         <div>
           <h4>Planned timing</h4>
