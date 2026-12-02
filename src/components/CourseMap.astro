@@ -1,28 +1,34 @@
 ---
-import catalog from '../data/course-map.json';
-import directory from '../data/courses.json';
+import type { Catalogue } from '../lib/peppi/catalogue';
+import { initialMapCourse, studyPathName } from '../lib/peppi/config';
+import type { Semester } from '../lib/peppi/timetable';
 import '../styles/course-map.css';
 
-const { programmes, period } = catalog;
-const directoryByCode = new Map(directory.flatMap(group => group.courses).map(course => [
-  new URL(course.href).pathname.split('/').at(-2), course,
-] as const));
-const courses = catalog.courses.map(course => {
-  const record = directoryByCode.get(course.code);
-  if (!record) throw new Error(`Course map code ${course.code} is missing from the course directory`);
-  return { ...course, ...record };
-});
+interface Props { catalogue: Catalogue }
+const { courses, programmes, period } = Astro.props.catalogue;
 type Course = typeof courses[number];
-type Semester = Course['semesters'][number];
 const slotLabel = (s: Semester) => `${s.degree} ${s.year} · ${s.term}`;
-const slots = [...new Map(courses.flatMap(course => course.semesters.map(s => [slotLabel(s), s] as const))).values()]
-  .sort((a, b) => a.degree.localeCompare(b.degree) || a.year - b.year || a.term.localeCompare(b.term));
-const cardWidth = 214, cardHeight = 108, gap = cardWidth + 51, width = slots.length * gap + 12;
-const positions = slots.flatMap((slot, column) => courses.filter(c =>
-  c.semesters.some(s => slotLabel(s) === slotLabel(slot))).map((course, row) =>
-    ({ course, credits: course.semesters.find(s => slotLabel(s) === slotLabel(slot))!.credits, x: column * gap + 24, y: row * (cardHeight + 20) + 67 })));
+
+// A multi-semester course has one card per allocation, with the credits earned in that semester.
+const bySemester = new Map<string, { slot: Semester; entries: { course: Course; credits: number }[] }>();
+for (const course of courses) {
+  for (const slot of course.semesters) {
+    const key = slotLabel(slot);
+    const column = bySemester.get(key) ?? { slot, entries: [] };
+    column.entries.push({ course, credits: slot.credits });
+    bySemester.set(key, column);
+  }
+}
+const columns = [...bySemester.values()].sort(({ slot: a }, { slot: b }) =>
+  a.degree.localeCompare(b.degree) || a.year - b.year || a.term.localeCompare(b.term));
+const unscheduled = courses.filter(course => course.semesters.length === 0);
+const cardWidth = 214, cardHeight = 108, gap = cardWidth + 51;
+const width = Math.max(columns.length, unscheduled.length) * gap + 12;
+const positions = columns.flatMap(({ entries }, column) => entries.map((entry, row) => ({
+  ...entry, x: column * gap + 24, y: row * (cardHeight + 20) + 67,
+})));
 const archiveY = Math.max(...positions.map(n => n.y)) + cardHeight + 55;
-positions.push(...courses.filter(c => !c.semesters.length).map((course, column) =>
+positions.push(...unscheduled.map((course, column) =>
   ({ course, credits: course.credits, x: column * gap + 24, y: archiveY + 27 })));
 const height = archiveY + cardHeight + 78;
 const edges = courses.flatMap(target => target.connections.map(({ from, kind }) => {
@@ -31,7 +37,7 @@ const edges = courses.flatMap(target => target.connections.map(({ from, kind }) 
   if (!a || !b) throw new Error(`Missing map endpoint: ${from} → ${target.code}`);
   const x1 = a.x + cardWidth, y1 = a.y + cardHeight / 2;
   const x2 = b.x, y2 = b.y + cardHeight / 2;
-  // Route long connections between rows so the line never passes through a card.
+  // The gutter below the source card gives longer links room to cross multiple columns.
   const lane = a.y + cardHeight + 8;
   const direct = b.x === a.x + gap;
   const path = direct
@@ -39,11 +45,11 @@ const edges = courses.flatMap(target => target.connections.map(({ from, kind }) 
     : `M${x1},${y1} H${x1+15} V${lane} H${x2-12} V${y2} H${x2}`;
   return { from, to: target.code, kind, path };
 }));
-const initial = 'IC00AK16';
+const initial = courses.find(course => course.code === initialMapCourse)?.code ?? courses[0]?.code;
 ---
 <section class="wrap map-section" aria-labelledby="course-map-heading" id="course-map">
   <h2 id="course-map-heading">Course pathways</h2>
-  <p class="map-intro">Trace a course back to its prerequisites or forward to the courses it prepares you for. The columns follow Peppi’s {period.replace('-', '–')} Cyber Security study plans.</p>
+  <p class="map-intro">Trace a course back to its prerequisites or forward to the courses it prepares you for. The columns follow Peppi’s {period.replace('-', '–')} {studyPathName} study plans.</p>
   <div class="course-atlas">
     <div class="atlas-toolbar">
       <small>Drag to pan · Select a course to trace its links</small>
@@ -57,12 +63,12 @@ const initial = 'IC00AK16';
     <div class="atlas-viewport" tabindex="0" role="region" aria-label="Course connections. Scroll to pan or use the zoom controls.">
       <div class="atlas-surface" style={`width:${width}px;height:${height}px`}>
         <div class="atlas-plane" style={`width:${width}px;height:${height}px`}>
-          {slots.map((s, i) => (
+          {columns.map(({ slot }, i) => (
             <div class="atlas-column" style={`left:${i * gap}px;width:${gap}px;height:${archiveY-22}px`}>
-              <span>{s.degree} · Year {s.year}</span><strong>{s.term}</strong>
+              <span>{slot.degree} · Year {slot.year}</span><strong>{slot.term}</strong>
             </div>
           ))}
-          <div class="atlas-archive" style={`top:${archiveY-10}px`}>Outside the selected timetable</div>
+          {unscheduled.length > 0 && <div class="atlas-archive" style={`top:${archiveY-10}px`}>Outside the selected timetable</div>}
           <svg class="atlas-wires" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
             <defs>
               <marker id="course-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
@@ -95,21 +101,21 @@ const initial = 'IC00AK16';
     {courses.map(c => (
       <article data-detail={c.code} hidden={c.code !== initial}>
         <div>
-          <small>{c.code} · {c.credits} ECTS {c.note && `· ${c.note}`}</small>
+          <small>{c.code} · {c.credits} ECTS {c.discontinued && '· Discontinued'}</small>
           <h3>{c.title}</h3>
-          <a href={`${c.href}?period=${period}`} target="_blank" rel="noopener">Peppi course record ↗</a>
+          <a href={c.href} target="_blank" rel="noopener">Peppi course record ↗</a>
         </div>
         <div>
           <h4>Planned timing</h4>
           {c.semesters.length ? <ul>{c.semesters.map(s => <li>{slotLabel(s)} · {s.credits} ECTS</li>)}</ul>
             : <p>No placement for this code in the selected plans.</p>}
-          <h4>Preparation</h4><p>{c.preparation}</p>
+          <h4>Preparation</h4><p>{c.preparation || 'No preparation specified in Peppi.'}</p>
         </div>
       </article>
     ))}
   </div>
   <p class="map-sources">Semester allocations from Peppi · {programmes.map((p, i) =>
-    <>{i > 0 && ' · '}<a href={`https://opas.peppi.oulu.fi/fi/ohjelma/${p.id}?period=${period}`} target="_blank" rel="noopener">{p.degree} Cyber Security plan</a></>)}</p>
+    <>{i > 0 && ' · '}<a href={`https://opas.peppi.oulu.fi/fi/ohjelma/${p.id}?period=${period}`} target="_blank" rel="noopener">{p.degree} {studyPathName} plan</a></>)}</p>
 </section>
 <script>
   import '../lib/course-map';

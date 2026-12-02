@@ -8,10 +8,11 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
     "build": "astro build",
+    "news:check": "node scripts/check-news.ts",
     "listings:update": "node scripts/update-listings.ts",
     "preview": "astro preview",
     "typecheck": "astro sync && tsc --noEmit && tsrs --project tsconfig.astro.json --noEmit --runExternalCode",
-    "check": "vp run typecheck && vp test run",
+    "check": "vp run typecheck && vp test run && vp run news:check",
     "astro": "astro"
   },
   "dependencies": {
@@ -20,10 +21,12 @@
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/sora": "^5.3.0",
     "astro": "^7.4.13",
+    "linkedom": "^0.18.15",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "0.2.0",
+    "@clack/prompts": "^1.9.0",
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2",
     "vite-plus": "^1.8.0"

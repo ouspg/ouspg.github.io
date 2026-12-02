@@ -335,8 +335,7 @@ a:focus-visible {
 .study-overview h3 {
   font-size: 1.125rem;
 }
-.course-directory p,
-.study-sources {
+.course-directory p {
   font-size: 0.875rem;
   color: #554c47;
 }
@@ -385,8 +384,7 @@ a:focus-visible {
   font-size: clamp(1.5rem, 3vw, 2rem);
   letter-spacing: -0.035em;
 }
-.study-overview h3,
-.study-sources {
+.study-overview h3 {
   margin-top: 1.75rem;
 }
 .study-overview h3 + p {

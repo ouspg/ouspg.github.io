@@ -1,8 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getEntry, render } from 'astro:content';
-import courseGroups from '../data/courses.json';
-import { curriculumPeriod } from '../lib/curriculum';
+import { getCatalogue } from '../lib/peppi/catalogue';
 
 import { getListings } from '../lib/listings/checked';
 import CourseMap from '../components/CourseMap.astro';
@@ -11,8 +10,11 @@ import ThesisTable from '../components/ThesisTable.astro';
 const intro = await getEntry('sections', 'studying-intro');
 if (!intro) throw new Error('Missing content section: studying-intro');
 const { Content: StudyingIntro } = await render(intro);
-const { theses } = await getListings();
-const currentPeriod = curriculumPeriod();
+const [catalogue, { theses }] = await Promise.all([getCatalogue(), getListings()]);
+const courseGroups = [
+  { level: 'Bachelor’s level', courses: catalogue.courses.filter(course => course.degree === 'BSc') },
+  { level: 'Master’s level', courses: catalogue.courses.filter(course => course.degree === 'MSc') },
+];
 ---
 
 <SiteLayout title="Teaching · OUSPG" description="Explore cyber security studies at Oulu and browse courses by degree level.">
@@ -24,18 +26,14 @@ const currentPeriod = curriculumPeriod();
         <details>
           <summary>{level} ({courses.length})</summary>
           <ul>
-            {courses.map(({ title, href, note }) => {
-              const url = new URL(href);
-              url.searchParams.set('period', currentPeriod);
-              return (
-                <li>
-                  <a href={url.href} target="_blank" rel="noopener">
-                    <span class="course-name">{title}{note && <small>{note}</small>}</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              );
-            })}
+            {courses.map(({ title, href, discontinued }) => (
+              <li>
+                <a href={href} target="_blank" rel="noopener">
+                  <span class="course-name">{title}{discontinued && <small>Discontinued</small>}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </details>
       ))}
@@ -45,6 +43,6 @@ const currentPeriod = curriculumPeriod();
       <StudyingIntro />
     </section>
   </div>
-  <CourseMap />
+  <CourseMap {catalogue} />
   <ThesisTable theses={theses.filter(work => work.supervisors?.length)} />
 </SiteLayout>

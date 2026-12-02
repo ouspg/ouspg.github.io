@@ -1,3 +1,4 @@
+// The curriculum changes at midnight on 1 August in Helsinki, even on a CI runner using UTC.
 const academicCalendar = new Intl.DateTimeFormat('en', {
   timeZone: 'Europe/Helsinki',
   month: 'numeric',

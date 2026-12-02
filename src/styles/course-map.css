@@ -107,7 +107,7 @@
 }
 .atlas-wires path { stroke: #728479; opacity: 1; stroke-width: 1.4; }
 .atlas-wires path.active { stroke: var(--atlas-accent); opacity: 1; stroke-width: 2.4; }
-.atlas-wires path:not([data-kind="listed"]) { stroke-dasharray: 5 4; }
+.atlas-wires path:is([data-kind="recommended"], [data-kind="mixed"]) { stroke-dasharray: 5 4; }
 .atlas-node {
   display: flex;
   flex-direction: column;
@@ -158,6 +158,7 @@
 .atlas-inspector a, .map-sources a { color: var(--accent); }
 .atlas-inspector h4 { font-size: .85rem; margin: 0 0 .25rem; }
 .atlas-inspector :is(p, ul) { font-size: .94rem; margin: 0; }
+.atlas-inspector p { white-space: pre-line; }
 .atlas-inspector ul { list-style: none; padding: 0; }
 .atlas-inspector :is(ul, p) + h4 { margin-top: .75rem; }
 @media (max-width: 640px) {

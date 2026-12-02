@@ -1,6 +1,14 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { expect, test } from 'vite-plus/test';
+import { expect, test, vi } from 'vite-plus/test';
 import Homepage from '../src/pages/index.astro';
+import type { Catalogue } from '../src/lib/peppi/catalogue';
+
+vi.mock('../src/lib/peppi/catalogue', () => ({
+  getCatalogue: async (): Promise<Catalogue> => ({
+    period: '2026-2027', checkedAt: '2026-12-01T10:00:00Z',
+    programmes: [], courses: [], capacity: { total: null, coverage: 0 },
+  }),
+}));
 
 test('the homepage renders a document with a primary heading', async () => {
   const container = await AstroContainer.create();

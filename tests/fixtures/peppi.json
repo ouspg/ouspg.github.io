@@ -1,0 +1,120 @@
+{
+  "course": {
+    "id": "35025",
+    "code": "IC00AK16",
+    "name": {
+      "valueFi": "Tietoturvaprojekti",
+      "valueEn": "Cyber Security Project",
+      "valueSv": ""
+    },
+    "credits": 5.0,
+    "contentList": [
+      {
+        "title": {
+          "valueFi": "Esitietovaatimukset",
+          "valueEn": "Qualifications",
+          "valueSv": ""
+        },
+        "content": {
+          "valueFi": "IC00AJ63 Tietoturvatekniikka\r\nIC00AJ64 Cyber Security I: Ethical Hacking\r\nIC00AK18 Kryptografiset järjestelmät ja niiden heikkoudet\r\nIC00AJ74 Kyberturvallisuus III: Ohjelmisto- ja laiteturvallisuus\r\nIC00AJ73 Kyberturvallisuus II: Pilvi- ja verkkoturvallisuus",
+          "valueEn": "IC00AJ63 Security Engineering\r\nIC00AJ64 Cyber Security I: Ethical Hacking\r\nIC00AK18 Cryptographic Systems and Their Weaknesses\r\nIC00AJ74 Cyber Security III: Software and Hardware Security\r\nIC00AJ73 Cyber Security II: Cloud and Network Security,",
+          "valueSv": ""
+        }
+      },
+      {
+        "title": {
+          "valueFi": "Taso",
+          "valueEn": "Level",
+          "valueSv": ""
+        },
+        "content": {
+          "valueFi": "Syventävät opinnot",
+          "valueEn": "Advanced Studies",
+          "valueSv": "Syventävät opinnot"
+        }
+      }
+    ]
+  },
+  "programmes": [
+    {
+      "learningUnitId": "52560",
+      "code": null,
+      "name": {
+        "valueFi": "Computer Science and Engineering (MSc.,tech), International Programme 2026-2027",
+        "valueEn": "Computer Science and Engineering (MSc.,tech), International Programme 2026-2027",
+        "valueSv": ""
+      },
+      "type": "PROGRAMME"
+    },
+    {
+      "learningUnitId": "52545",
+      "code": null,
+      "name": {
+        "valueFi": "Tietotekniikka (DI) 2026-2027",
+        "valueEn": "Computer Science and Engineering (MSc,Tech) 2026-2027",
+        "valueSv": ""
+      },
+      "type": "PROGRAMME"
+    }
+  ],
+  "plans": [
+    {
+      "accomplishmentPlanId": "5597",
+      "name": {
+        "valueEn": "Cyber Security"
+      },
+      "specialisationOptionId": "2706"
+    }
+  ],
+  "timetable": [
+    {
+      "id": "52545",
+      "code": "MA2026TIETOTEKNIIKKA",
+      "type": "PROGRAMME",
+      "learningPathIds": [
+        "2703",
+        "2704",
+        "2705",
+        "2706"
+      ],
+      "accomplishmentPlanSemesterList": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": [
+        {
+          "id": "35025",
+          "code": "IC00AK16",
+          "type": "COURSE_UNIT",
+          "learningPathIds": [
+            "2706"
+          ],
+          "accomplishmentPlanSemesterList": [
+            0.0,
+            0.0,
+            5.0,
+            0.0
+          ],
+          "children": []
+        },
+        {
+          "id": "19996",
+          "code": "521244S",
+          "type": "COURSE_UNIT",
+          "learningPathIds": [
+            "2706"
+          ],
+          "accomplishmentPlanSemesterList": [
+            0.0,
+            2.5,
+            0.0,
+            2.5
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

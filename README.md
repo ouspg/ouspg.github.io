@@ -2,7 +2,7 @@
 
 ## Checks
 
-Run `vp run check` locally or in CI to validate MDX frontmatter, check TypeScript and Astro components, and run Vitest. `vp run typecheck` runs the same validation without the tests.
+Run `vp run check` locally or in CI to validate MDX frontmatter, check TypeScript and Astro components, run Vitest, and check university news for review. `vp run typecheck` checks types and frontmatter alone.
 
 The project uses stable TypeScript 7.0 for TypeScript files. Astro templates need the content mapper API from 7.1, so the second pass uses Vite+’s bundled `tsrs` compiler with `tsconfig.astro.json`. It checks component props, template expressions, and browser scripts. Vite+’s built-in `vp check` runs its own formatter and linter.
 
@@ -13,6 +13,14 @@ Sections in `src/content/` require a `title`. Pages in `src/pages/` also require
 For a new page type, extend `pageFrontmatter` in `src/lib/frontmatter.ts` with `.extend({ ... })`. Give that type its own collection in `src/content.config.ts` and exclude its matching files from the general pages glob. This keeps its extra fields specific to those pages.
 
 ## Build-time listings
+
+The Astro build and `vp run news:check` search the University's English and Finnish news for cybersecurity headlines and OUSPG mentions. An unreviewed match fails the check with the pending count. Finnish and English translations share the English URL when the university provides one.
+
+Run `vp run news:check --review` in a terminal to see one headline and link at a time, newest first. Press **s** to show it on Studying, **r** to approve it for a future research page, **n** to exclude it, or **q** to quit. Each choice is saved immediately to `src/data/news-review.json`. Run the same command to resume, and commit the file so CI uses your decisions. You can edit a decision or add an optional `reason` there later.
+
+Each production build fetches the current Peppi curriculum and writes a shared snapshot to `/data/courses.json`. The course directory, pathway map, and homepage figures use this snapshot. The curriculum year starts on 1 August in Helsinki. Local development fetches on first use and shares the result until the server or module restarts.
+
+Edit `src/lib/peppi/config.ts` to change the selected courses, former codes, title aliases, or programme selectors. The importer resolves the Cyber Security paths for the selected year and joins semester allocations by course code. The prerequisite matcher reads English qualifications and recognizes catalogue codes, titles, and configured aliases. Each connection in the snapshot includes its supporting Peppi wording in `evidence`. A heading can qualify a list, and individual clauses can specify different requirements. External prerequisites remain visible in the course details. A failed request, invalid required record, or ambiguous plan stops the build. Missing seat limits remain unknown and are excluded from the homepage estimate.
 
 The static build writes `/data/listings.json`. Configure OuluREPO names separately for publication authors, thesis instructors, first reviewers and second reviewers in `src/lib/listings/config.ts`. Use the repository’s spelling, including accents and surname order. Multiple names in a category match any of those names.
 
