@@ -11,7 +11,7 @@ const credits = active.reduce((sum, course) => sum + course.credits, 0);
 const measures = [
   { value: active.length, label: 'Active courses', detail: `${bachelorCount} bachelor’s · ${active.length - bachelorCount} master’s`, href: '/studying/#courses-title' },
   { value: credits, label: 'Available credits', detail: 'ECTS across active courses', href: '/studying/#courses-title' },
-  { value: baseline.supervisedTheses.length, label: 'Supervised theses', detail: 'Browse the OuluREPO records', href: '/thesis/#thesis-heading' },
+  { value: baseline.supervisedTheses.length, label: 'Supervised theses', detail: 'Browse the OuluREPO records', href: '/theses/#thesis-heading' },
 ];
 ---
 <section class="wrap section figures" aria-labelledby="figures-title">
