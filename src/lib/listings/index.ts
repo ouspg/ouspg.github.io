@@ -1,3 +1,5 @@
+import reviewFile from '../../data/thesis-review.json' with { type: 'json' };
+import { thesisReviewSchema } from './thesis-review.ts';
 import { github, people } from './config.ts';
 import { collectWorks, type WorkSource } from './model.ts';
 import { publications } from './oulurepo/publications.ts';
@@ -15,14 +17,14 @@ export async function loadListings() {
   const sources: WorkSource[] = [{
     name: 'OuluREPO',
     queries: {
-      publications: () => publications(people.authors, search),
-      theses: () => theses(people, search),
+      publications: () => publications(people.filter(p => p.roles.includes('publicationAuthor')).map(p => p.name), search),
+      theses: () => theses(people, search, thesisReviewSchema.parse(reviewFile)),
     },
   }];
   const [papers, dissertations, repos] = await Promise.all([
     collectWorks('publications', sources), collectWorks('theses', sources), repositories(github),
   ]);
-  return { publications: papers, theses: dissertations, repositories: repos };
+  return { publications: papers, theses: dissertations, repositories: repos, fetchedAt: new Date().toISOString() };
 }
 
 export function listingIds(data: Awaited<ReturnType<typeof loadListings>>) {

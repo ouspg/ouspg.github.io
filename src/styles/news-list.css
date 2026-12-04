@@ -24,7 +24,7 @@
 }
 .news-list a:is(:hover, :focus-visible) {
   color: var(--accent);
-  background: #f7f5f2;
+  background-color: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 .news-list a:is(:hover, :focus-visible) .news-headline {
   text-decoration: underline;

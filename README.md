@@ -1,5 +1,11 @@
 # Astro Starter Kit!
 
+## Licensing
+
+OUSPG's site code and developer documentation use the [MIT License](./LICENSE). Its original website content uses [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), including prose stored alongside code in Astro and MDX files.
+
+For example, the [About page](./src/pages/about.mdx) contains MIT-licensed component code, original prose under CC BY-NC 4.0, and archive quotations credited under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
 ## Checks
 
 Run `vp run check` locally or in CI to validate MDX frontmatter, check TypeScript and Astro components, run Vitest, and check university news for review. `vp run typecheck` checks types and frontmatter alone.
@@ -22,7 +28,11 @@ Each production build fetches the current Peppi curriculum and writes a shared s
 
 Edit `src/lib/peppi/config.ts` to change the selected courses, former codes, title aliases, or programme selectors. The importer resolves the Cyber Security paths for the selected year and joins semester allocations by course code. The prerequisite matcher reads English qualifications and recognizes catalogue codes, titles, and configured aliases. Each connection in the snapshot includes its supporting Peppi wording in `evidence`. A heading can qualify a list, and individual clauses can specify different requirements. External prerequisites remain visible in the course details. A failed request, invalid required record, or ambiguous plan stops the build. Missing seat limits remain unknown and are excluded from the homepage estimate.
 
-The static build writes `/data/listings.json`. Configure OuluREPO names separately for publication authors, thesis instructors, first reviewers and second reviewers in `src/lib/listings/config.ts`. Use the repository’s spelling, including accents and surname order. Multiple names in a category match any of those names.
+The static build writes `/data/listings.json`. List each person once in `src/lib/listings/config.ts` with their publication or thesis roles. An optional `thesisSince` date (YYYY-MM-DD) includes thesis records from that day onward. Use the repository’s spelling, including accents and surname order. Multiple names in a category match any of those names.
+
+Blocklist is the default for thesis contributors. Every role- and date-eligible match is included automatically unless its handle appears in that person’s `thesisHandles` in `src/data/thesis-review.json`. People with no exclusions need no entry in that file.
+
+Only `allowlist` contributors require review. For these people, `thesisHandles` records approvals and `reviewedHandles` records exclusions. A new eligible match stops the build even if a co-supervisor already includes it. Run `vp run theses:review` to record a decision, or add `--check` for a read-only check. The separate listings baseline tracks changes to the published IDs in both modes.
 
 Each academic source implements the query categories it supports. Sources are consulted in priority order. Matching handles or normalized DOIs identify duplicate works. Works without a common identifier stay separate. Results are sorted by issue date, newest first, with undated works last and stable IDs breaking ties.
 

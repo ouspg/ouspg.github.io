@@ -1,14 +1,29 @@
-// Use the name as recorded in OuluREPO. Each list matches any of its names.
-export const people = {
-  authors: ['Halunen, Kimmo' ],
-  instructors: ['Halunen, Kimmo', "Tokola, Teemu", "Partala, Juha"],
-  firstReviewers: ['Halunen, Kimmo', "Tokola, Teemu", "Partala, Juha"],
-  secondReviewers: ['Halunen, Kimmo', "Tokola, Teemu", "Partala, Juha"],
-  // authors: ['Halunen, Kimmo', 'Röning, Juha'],
-  // instructors: ['Halunen, Kimmo', 'Röning, Juha'],
-  // firstReviewers: ['Halunen, Kimmo', 'Röning, Juha'],
-  // secondReviewers: ['Halunen, Kimmo', 'Röning, Juha'],
-};
+type Role = 'publicationAuthor' | 'instructor' | 'firstReviewer' | 'secondReviewer';
+
+export interface ListingPerson {
+  name: string;
+  roles: readonly Role[];
+  // Inclusive issue-date cutoff for thesis supervision and review only.
+  thesisSince?: string;
+  // Reviewed exceptions and default decisions live in src/data/thesis-review.json.
+  thesisMode?: 'allowlist' | 'blocklist';
+}
+
+const supervisorAndReviewer = ['instructor', 'firstReviewer', 'secondReviewer'] as const;
+
+// Use each person's OuluREPO spelling, including accents and surname order.
+export const people: ListingPerson[] = [
+  { name: 'Halunen, Kimmo', roles: ['publicationAuthor', ...supervisorAndReviewer] },
+  { name: 'Tokola, Teemu', roles: supervisorAndReviewer },
+  { name: 'Partala, Juha', roles: supervisorAndReviewer },
+  { name: 'Wieser, Christian', roles: ['instructor'] },
+  { name: 'Pietikäinen, Pekka', roles: ['instructor'] },
+  { name: 'Porambage, Pawani', roles: supervisorAndReviewer, thesisSince: '2026-09-01' },
+  { name: 'Röning, Juha', roles: ['publicationAuthor', ...supervisorAndReviewer], thesisMode: 'allowlist' },
+];
+
+// Set the directory-wide coverage year once the historical records have been checked.
+export const thesisCoverageSince: number | null = null;
 
 export const github = {
   organization: 'ouspg',

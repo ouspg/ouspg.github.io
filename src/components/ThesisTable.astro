@@ -1,16 +1,18 @@
 ---
-import { thesisDegrees, type Work } from '../lib/listings/model';
-interface Props {
-  theses: Work[];
-}
-const { theses } = Astro.props;
+import { getListings } from '../lib/listings/checked';
+import { thesisDegrees } from '../lib/listings/model';
+const listings = await getListings();
+const theses = listings.theses.filter(work => work.supervisors?.length);
+const thesisCoverageSince = 2012;
+const fetchedDate = new Intl.DateTimeFormat('fi-FI', { dateStyle: 'short', timeZone: 'Europe/Helsinki' })
+  .format(new Date(listings.fetchedAt));
 const labels = { bachelor: 'Bachelor’s', master: 'Master’s', phd: 'PhD' };
 ---
 
-<section class="wrap thesis-section" aria-labelledby="thesis-heading">
+<section class="thesis-section" aria-labelledby="thesis-heading">
   <h2 id="thesis-heading">Supervised theses</h2>
-  {theses.length ? (
-    <>
+  <div class="thesis-toolbar">
+    {theses.length > 0 && (
       <label class="thesis-filter" hidden>
         Degree
         <select aria-controls="supervised-theses">
@@ -21,6 +23,12 @@ const labels = { bachelor: 'Bachelor’s', master: 'Master’s', phd: 'PhD' };
           })}
         </select>
       </label>
+    )}
+    <small class="thesis-provenance">
+      Data for theses from {thesisCoverageSince} onward were retrieved from <a href="https://oulurepo.oulu.fi/" target="_blank" rel="noopener">OuluREPO</a> on <time datetime={listings.fetchedAt}>{fetchedDate}</time>.
+    </small>
+  </div>
+  {theses.length ? (
       <table id="supervised-theses" class="thesis-table" aria-labelledby="thesis-heading">
         <thead>
           <tr><th scope="col">Year</th><th scope="col">Thesis title</th><th scope="col">Author</th></tr>
@@ -38,7 +46,6 @@ const labels = { bachelor: 'Bachelor’s', master: 'Master’s', phd: 'PhD' };
           ))}
         </tbody>
       </table>
-    </>
   ) : <p>No supervised theses listed yet.</p>}
 </section>
 

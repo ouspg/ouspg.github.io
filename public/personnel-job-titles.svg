@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="640" viewBox="0 110 1440 640" role="img" aria-labelledby="title desc"><title id="title">Job-title word cloud</title>
+<desc id="desc">Software developer (15), Doctoral researcher (7), Architect (6), Cybersecurity specialist (5), Chief technology officer (3), Researcher (3), Startup advisor (3), Research assistant (3), QA engineer (3), Professor (3), Communications specialist (2), Bug bounty hunter (2), Founder (2), Solutions engineer (2), Educator (2), Engineer (2), Cybersecurity researcher (2), Applications engineer (1), Field support (1), Flight operations chief (1), Customer success lead (1), Customer service manager (1), Chief executive officer (1), Technical lead (1)</desc>
+<rect y="110" width="1440" height="640" fill="#faf8f3"/>
+<g font-family="Arial, sans-serif">
+<text text-anchor="middle" x="720.0" y="459.0" fill="#123e51" font-size="83" font-weight="bold"><title>Software developer · 15</title>Software developer</text>
+<text text-anchor="middle" x="745.3" y="531.1" fill="#123e51" font-size="61" font-weight="bold"><title>Doctoral researcher · 7</title>Doctoral researcher</text>
+<text text-anchor="middle" x="707.5" y="385.7" fill="#16645f" font-size="57" font-weight="bold"><title>Architect · 6</title>Architect</text>
+<text text-anchor="middle" x="685.8" y="321.3" fill="#16645f" font-size="53" font-weight="bold"><title>Cybersecurity specialist · 5</title>Cybersecurity specialist</text>
+<text text-anchor="middle" x="755.9" y="576.4" fill="#16645f" font-size="44" font-weight="bold"><title>Chief technology officer · 3</title>Chief technology officer</text>
+<text text-anchor="middle" x="730.0" y="629.6" fill="#16645f" font-size="44" font-weight="bold"><title>Research assistant · 3</title>Research assistant</text>
+<text text-anchor="middle" x="706.8" y="261.6" fill="#16645f" font-size="44" font-weight="bold"><title>Startup advisor · 3</title>Startup advisor</text>
+<text text-anchor="middle" x="998.9" y="376.7" fill="#16645f" font-size="44" font-weight="bold"><title>QA engineer · 3</title>QA engineer</text>
+<text text-anchor="middle" x="444.0" y="383.9" fill="#16645f" font-size="44" font-weight="bold"><title>Researcher · 3</title>Researcher</text>
+<text text-anchor="middle" x="331.2" y="521.0" fill="#16645f" font-size="44" font-weight="bold"><title>Professor · 3</title>Professor</text>
+<text text-anchor="middle" x="744.7" y="670.3" fill="#405b70" font-size="38" font-weight="bold"><title>Communications specialist · 2</title>Communications specialist</text>
+<text text-anchor="middle" x="720.0" y="209.5" fill="#405b70" font-size="38" font-weight="bold"><title>Cybersecurity researcher · 2</title>Cybersecurity researcher</text>
+<text text-anchor="middle" x="302.9" y="573.0" fill="#405b70" font-size="38" font-weight="bold"><title>Solutions engineer · 2</title>Solutions engineer</text>
+<text text-anchor="middle" x="1065.7" y="260.1" fill="#405b70" font-size="38" font-weight="bold"><title>Bug bounty hunter · 2</title>Bug bounty hunter</text>
+<text text-anchor="middle" x="424.1" y="625.0" fill="#405b70" font-size="38" font-weight="bold"><title>Educator · 2</title>Educator</text>
+<text text-anchor="middle" x="441.4" y="261.5" fill="#405b70" font-size="38" font-weight="bold"><title>Engineer · 2</title>Engineer</text>
+<text text-anchor="middle" x="1135.4" y="514.6" fill="#405b70" font-size="38" font-weight="bold"><title>Founder · 2</title>Founder</text>
+<text text-anchor="middle" x="747.2" y="712.9" fill="#61616c" font-size="31" font-weight="bold"><title>Customer service manager · 1</title>Customer service manager</text>
+<text text-anchor="middle" x="1188.3" y="331.2" fill="#61616c" font-size="31" font-weight="bold"><title>Chief executive officer · 1</title>Chief executive officer</text>
+<text text-anchor="middle" x="1121.7" y="622.1" fill="#61616c" font-size="31" font-weight="bold"><title>Flight operations chief · 1</title>Flight operations chief</text>
+<text text-anchor="middle" x="1199.9" y="570.7" fill="#61616c" font-size="31" font-weight="bold"><title>Applications engineer · 1</title>Applications engineer</text>
+<text text-anchor="middle" x="696.7" y="168.6" fill="#61616c" font-size="31" font-weight="bold"><title>Customer success lead · 1</title>Customer success lead</text>
+<text text-anchor="middle" x="247.5" y="337.2" fill="#61616c" font-size="31" font-weight="bold"><title>Technical lead · 1</title>Technical lead</text>
+<text text-anchor="middle" x="1229.0" y="435.9" fill="#61616c" font-size="31" font-weight="bold"><title>Field support · 1</title>Field support</text>
+</g>
+</svg>

@@ -1,9 +1,11 @@
 import { expect, test } from 'vite-plus/test';
+import type { ListingPerson } from '../src/lib/listings/config';
 import { checkBaseline } from '../src/lib/listings/baseline';
 import { collectWorks } from '../src/lib/listings/model';
 import { repositories } from '../src/lib/listings/github/repositories';
 import { publications } from '../src/lib/listings/oulurepo/publications';
 import { searchPerson, type Item } from '../src/lib/listings/oulurepo/search';
+import { thesisReviewSchema } from '../src/lib/listings/thesis-review';
 import { theses } from '../src/lib/listings/oulurepo/theses';
 
 const field = (value: string, place = 0) => ({ value, place });
@@ -23,11 +25,57 @@ const paper: Item = { ...thesis, handle: '11111/2', name: 'Sample publication', 
 const search = async () => [thesis, paper];
 
 test('theses match the configured advisor or reviewer position', async () => {
-  const empty = { instructors: [], firstReviewers: [], secondReviewers: [] };
-  for (const selector of [{ instructors: ['Instructor'] }, { firstReviewers: ['First'] }, { secondReviewers: ['Second'] }]) {
-    expect(await theses({ ...empty, ...selector }, search)).toHaveLength(1);
+  const selectors: ListingPerson[] = [
+    { name: 'Instructor', roles: ['instructor'] },
+    { name: 'First', roles: ['firstReviewer'] },
+    { name: 'Second', roles: ['secondReviewer'] },
+  ];
+  for (const selector of selectors) {
+    expect(await theses([selector], search, {})).toHaveLength(1);
   }
-  expect(await theses({ ...empty, firstReviewers: ['Second'], secondReviewers: ['First'] }, search)).toEqual([]);
+  expect(await theses([
+    { name: 'Second', roles: ['firstReviewer'] }, { name: 'First', roles: ['secondReviewer'] },
+    { name: 'Instructor', roles: ['publicationAuthor'] },
+  ], search, {})).toEqual([]);
+});
+
+test('blocklist inclusion respects roles, dates and independent supervisor attribution', async () => {
+  const people: ListingPerson[] = [
+    { name: 'Instructor', roles: ['instructor'], thesisSince: '2026-09-01' },
+    { name: 'First', roles: ['firstReviewer'], thesisSince: '2026-09-01' },
+  ];
+  const dates = ['2026-08-31', '2026-09-01', '2026-09', '2026', '2027'];
+  const items = dates.map((issued, i) => ({ ...thesis, handle: '11111/' + (i + 2), metadata: { ...thesis.metadata, 'dc.date.issued': [field(issued)] } }));
+  const query = async () => [thesis, ...items];
+  const filtered = await theses(people, query, {});
+  expect(filtered.map(work => work.issued)).toEqual(['2026-09-01', '2026-09', '2027']);
+  const shared = await theses([...people, { name: 'Second', roles: ['secondReviewer'] }], query, {});
+  expect(shared.find(work => work.issued === '2026-08-31')?.supervisors).toEqual([]);
+});
+
+test('blocklists include new matches automatically and honour explicit exclusions', async () => {
+  const person: ListingPerson = { name: 'Instructor', roles: ['instructor'], thesisMode: 'blocklist' };
+  const reviews = thesisReviewSchema.parse({ Instructor: { thesisHandles: { [thesis.handle]: thesis.name } } });
+  expect(await theses([person], search, {})).toHaveLength(1);
+  expect(await theses([person], search, reviews)).toEqual([]);
+});
+
+test('allowlists require a decision even if another person automatically includes the thesis', async () => {
+  const person: ListingPerson = { name: 'Instructor', roles: ['instructor'], thesisMode: 'allowlist' };
+  const people: ListingPerson[] = [{ name: 'First', roles: ['firstReviewer'] }, person];
+  await expect(theses(people, search, {})).rejects.toThrow(/Instructor: Sample thesis.*11111\/1/);
+  const handle = { [thesis.handle]: thesis.name };
+  for (const include of [false, true]) {
+    const row = { reviewedHandles: include ? {} : handle, thesisHandles: include ? handle : {} };
+    const result = await theses(people, search, { Instructor: row });
+    expect(result.map(work => work.supervisors)).toEqual([include ? ['Instructor'] : []]);
+    expect(await theses([person], search, { Instructor: row })).toHaveLength(include ? 1 : 0);
+  }
+});
+
+test('contradictory decisions for one person fail validation', () => {
+  const handle = { [thesis.handle]: thesis.name };
+  expect(() => thesisReviewSchema.parse({ Instructor: { reviewedHandles: handle, thesisHandles: handle } })).toThrow();
 });
 
 test('publication authors match exactly and shared identifiers deduplicate across sources', async () => {

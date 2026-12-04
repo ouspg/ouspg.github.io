@@ -108,9 +108,11 @@ a:focus-visible {
   font-weight: 600;
 }
 .page-lead {
-  max-width: 68ch;
   margin: 2rem 0 0;
   color: #50433d;
+}
+.page-lead > :where(p, ul, ol, blockquote) {
+  max-width: 68ch;
 }
 .page-lead p {
   margin: 0;
@@ -339,15 +341,13 @@ a:focus-visible {
   font-size: 0.875rem;
   color: #554c47;
 }
-.course-directory summary {
-  cursor: pointer;
-  font-family: "Sora Variable", sans-serif;
-  font-weight: 550;
-  padding-block: 0.625rem;
+.course-group h3 {
   font-size: 0.9375rem;
 }
-.course-directory details + details {
-  border-top: 1px solid var(--line);
+.course-group + .course-group {
+  margin-block-start: 1rem;
+  padding-block-start: 1rem;
+  border-block-start: 2px solid var(--line);
 }
 .course-directory ul {
   list-style: none;
@@ -384,11 +384,55 @@ a:focus-visible {
   font-size: clamp(1.5rem, 3vw, 2rem);
   letter-spacing: -0.035em;
 }
-.study-overview h3 {
+.study-overview > h3,
+.study-news {
   margin-top: 1.75rem;
+}
+.study-news {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  background-color: color-mix(in srgb, var(--accent) 8%, white);
 }
 .study-overview h3 + p {
   margin-top: 0.5rem;
+}
+.career-title-cloud {
+  margin: 1.75rem 0 1rem;
+  background: #faf8f3;
+  font-family: Arial, sans-serif;
+  color: #183542;
+}
+.career-title-cloud header,
+.career-title-cloud figcaption {
+  margin-inline: 3.75%;
+}
+.career-title-cloud header {
+  padding-block: 1rem 0.7rem;
+  border-bottom: 1px solid #b8c5c4;
+}
+.career-title-cloud h3 {
+  font: bold 1.125rem/1.2 Arial, sans-serif;
+}
+.career-title-cloud header p {
+  margin: 0.25rem 0 0;
+  color: #455b61;
+  font-size: 0.875rem;
+}
+.career-title-cloud a,
+.career-title-cloud img {
+  display: block;
+}
+.career-title-cloud img {
+  width: 100%;
+  height: auto;
+}
+.career-title-cloud figcaption {
+  padding-block: 0.7rem 1rem;
+  border-top: 1px solid #b8c5c4;
+  color: #183542;
+  font: 0.9375rem/1.45 Georgia, serif;
+}
+.career-title-cloud figcaption p {
+  margin: 0;
 }
 @media (max-width: 767px) {
   .teaching-layout {
@@ -415,7 +459,6 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-block: 1rem;
   font-size: 0.9375rem;
 }
 .thesis-filter select {

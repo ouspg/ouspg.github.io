@@ -16,5 +16,77 @@
     "title": "University of Oulu strengthens the training of cyber security experts",
     "href": "https://www.oulu.fi/en/news/university-oulu-strengthens-training-cyber-security-experts",
     "published": "2022-10-17"
+  },
+  {
+    "decision": "study",
+    "title": "Valtakunnallisessa hankkeessa kehitetään kyberturvallisuuden jatkuvaa oppimista 1,1 miljoonan rahoituksella",
+    "href": "https://www.oulu.fi/fi/uutiset/valtakunnallisessa-hankkeessa-kehitetaan-kyberturvallisuuden-jatkuvaa-oppimista-11-miljoonan",
+    "published": "2026-10-05"
+  },
+  {
+    "decision": "excluded",
+    "title": "Kyberturvallisuuden perusteet yrityksille -koulutus",
+    "href": "https://www.oulu.fi/fi/kajaanin-yliopistokeskus/uutiset/kyberturvallisuuden-perusteet-yrityksille-koulutus",
+    "published": "2026-04-21"
+  },
+  {
+    "decision": "excluded",
+    "title": "Phone call will be removed as a multi-factor authentication (MFA) method on September 15th due to security reasons.",
+    "href": "https://www.oulu.fi/en/news/phone-call-will-be-removed-multi-factor-authentication-mfa-method-september-15th-due-security",
+    "published": "2025-09-10"
+  },
+  {
+    "decision": "study",
+    "title": "Tekoälyn tietoturva tapetilla Oulussa",
+    "href": "https://www.oulu.fi/fi/uutiset/tekoalyn-tietoturva-tapetilla-oulussa",
+    "published": "2024-12-09"
+  },
+  {
+    "decision": "research",
+    "title": "Esineiden internetin kyberturvaa paremmaksi uudella menetelmällä",
+    "href": "https://www.oulu.fi/fi/uutiset/esineiden-internetin-kyberturvaa-paremmaksi-uudella-menetelmalla",
+    "published": "2024-10-08"
+  },
+  {
+    "decision": "excluded",
+    "title": "Next week is Digital Security Week",
+    "href": "https://www.oulu.fi/en/news/next-week-digital-security-week",
+    "published": "2024-09-26"
+  },
+  {
+    "decision": "study",
+    "title": "Yliopistot lisäävät yhteistyöllä kyberturvallisuuden koulutustarjontaa",
+    "href": "https://www.oulu.fi/fi/uutiset/yliopistot-lisaavat-yhteistyolla-kyberturvallisuuden-koulutustarjontaa",
+    "published": "2023-04-06"
+  },
+  {
+    "decision": "excluded",
+    "title": "Info kyberturvallisuuden opintosuuntauksesta yliopiston opiskelijoille sekä henkilökunnalle",
+    "href": "https://www.oulu.fi/fi/uutiset/info-kyberturvallisuuden-opintosuuntauksesta-yliopiston-opiskelijoille-seka-henkilokunnalle",
+    "published": "2022-11-01"
+  },
+  {
+    "decision": "excluded",
+    "title": "National Information Security Day is today!",
+    "href": "https://www.oulu.fi/en/news/national-information-security-day-today",
+    "published": "2022-10-14"
+  },
+  {
+    "decision": "excluded",
+    "title": "Digital Security Week is here on 10-14 October",
+    "href": "https://www.oulu.fi/en/news/digital-security-week-here-10-14-october",
+    "published": "2022-10-06"
+  },
+  {
+    "decision": "research",
+    "title": "70 top hackers from around the world gathered to Oulu – the world’s first open 5G Cybersecurity Hackathon was a success",
+    "href": "https://www.oulu.fi/en/news/70-top-hackers-around-world-gathered-oulu-worlds-first-open-5g-cybersecurity-hackathon-was-success",
+    "published": "2019-12-11"
+  },
+  {
+    "decision": "research",
+    "title": "New cyber-security open-source technology launched by CS-AWARE EU project",
+    "href": "https://www.oulu.fi/en/news/new-cyber-security-open-source-technology-launched-cs-aware-eu-project",
+    "published": "2019-01-26"
   }
 ]

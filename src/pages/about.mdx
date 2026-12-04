@@ -5,8 +5,68 @@ headingSuffix: OUSPG
 description: The Oulu University Secure Programming Group has researched software security at the University of Oulu since summer 1996.
 ---
 
-At the Oulu University Secure Programming Group (OUSPG), we have improved the security and safety of software and systems since 1996 by developing tools and methods for vulnerability research and managing complexity.
+import HistoryEntry from '../components/HistoryEntry.astro';
+import protosLogo from '../assets/protos-logo.png';
+import '../styles/research-history.css';
+
+At the **Oulu University Secure Programming Group (OUSPG)**, we have improved the security and safety of software and systems since 1996 by developing tools and methods for vulnerability research and managing complexity.
 
 Educating the next generation and raising cybersecurity awareness are also close to our hearts. We believe that security and privacy should be built into all information technology that people and society depend on.
 
-<p><a href="https://www.oulu.fi/en/research-groups/oulu-university-secure-programming-group-ouspg" target="_blank" rel="noopener">University of Oulu group profile ↗</a></p>
+
+<section id="history" class="research-history" aria-labelledby="origins">
+  <h2 id="origins">Origins</h2>
+
+> Active as an independent and academic research group in the Computer Engineering Laboratory since summer 1996.
+>
+> Purpose of the OUSPG is to study, evaluate and develop methods of implementing and testing application and system software in order to prevent, discover and eliminate implementation level security vulnerabilities in a **pro-active** fashion. Our focus is on **implementation level** security issues and software security testing.
+
+### Early research and teaching
+
+- Black-box testing for software vulnerabilities
+- Vulnerability tracking and database of the internal disclosures
+- Integrating secure programming in local curriculum
+
+### Early research projects
+
+<ol class="history-list" role="list">
+<HistoryEntry period="1999–2003" title="PROTOS · Security testing of protocol implementations" logo={protosLogo}>
+
+> The PROTOS project will research different approaches of testing implementations of protocols using black-box (i.e. functional) testing methods. The goal is to support pro-active elimination of faults with information security implications.
+
+OUSPG and VTT Electronics began the project in 1999. In February 2002, the group’s tests of the Simple Network Management Protocol (SNMPv1) led to a CERT advisory covering products from multiple vendors.
+
+[VTT’s 2001 research report](https://cris.vtt.fi/en/publications/a-functional-method-for-assessing-protocol-implementation-securit/) · [CERT’s findings on SNMPv1](https://www.kb.cert.org/vuls/id/107186)
+
+</HistoryEntry>
+<HistoryEntry period="2001" title="Constructive vulnerability disclosure">
+
+> This novel concept of constructive disclosure is based on test-suite releases. Special emphasis is placed on the customer perspective.
+
+Marko Laakso, Ari Takanen and Juha Röning applied the model to several vendors’ Wireless Application Protocol (WAP) gateways. Vendors received the tests before public release, and customers could then use those tests to evaluate the products themselves.
+
+[FIRST conference programme, Toulouse](https://www.first.org/conference/2001/program.htm)
+
+</HistoryEntry>
+<HistoryEntry period="2002–2005" title="FRONTIER and FRONTIER-COMPAT">
+
+> The FRONTIER-COMPAT project develops methods for inferring causal relationships in distributed systems.
+
+FRONTIER began in 2002 and FRONTIER-COMPAT followed in 2004. The researchers mapped relationships between network events as a graph. In 2005, Pekka Pietikäinen and Juha Röning reported using the prototype to diagnose problems in an operator’s wireless test network.
+
+[Communication Pattern Extraction, CATA 2005](https://web.archive.org/web/20090113152738/http://www.ee.oulu.fi:80/research/ouspg/frontier/sota/CATA-2005/)
+
+</HistoryEntry>
+<HistoryEntry period="2004–2007" title="PROTOS Protocol Genome Project">
+
+> The guiding principle of the project is to build an automatic program robustness testing system based on model assisted fuzzing.
+
+The Genome project began in January 2004. The team studied how to infer the structure of unfamiliar data formats from examples, so researchers could test software even when they had no specification for its inputs. In 2008 they published their findings from testing antivirus and archiving software.
+
+[Experiences with Model Inference Assisted Fuzzing, USENIX 2008](https://www.usenix.org/conference/woot-08/experiences-model-inference-assisted-fuzzing)
+
+</HistoryEntry>
+</ol>
+
+<p class="history-credit">Quotations are from the <a href="https://web.archive.org/web/20090113152733/http://www.ee.oulu.fi:80/research/ouspg/">OUSPG research archive</a>, reproduced under <a rel="license" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</section>

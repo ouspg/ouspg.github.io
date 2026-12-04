@@ -1,0 +1,41 @@
+---
+import { people } from '../data/people';
+
+const groups = [
+  { id: 'current-members', heading: 'Current team', label: 'Current member', members: people.filter(p => p.status === 'current') },
+  { id: 'alumni-and-affiliates', heading: 'Alumni and affiliates', label: 'Alumni', members: people.filter(p => p.status !== 'current') },
+];
+---
+
+{groups.map(({ id, heading, label, members }) => members.length > 0 && (
+    <section class="people-section" aria-labelledby={id}>
+      <header class="people-heading">
+        <h2 id={id}>{heading}</h2>
+        <span class="people-count">{members.length}</span>
+      </header>
+      <ul class="people-grid" role="list">
+        {members.map(({ name = 'Anonymous', title, status, url, statement }) => (
+            <li class="person-card">
+              <div class="person-meta">
+                <span class="person-status">{label}</span>
+                {status === 'current' && url && <a href={url} aria-label={`Profile for ${name}`}>Profile <span aria-hidden="true">↗</span></a>}
+              </div>
+              <h3>{name}</h3>
+              {title && <p>{title}</p>}
+              {status !== 'current' && url && <p><a href={url} aria-label={`Profile for ${name}`}>Profile <span aria-hidden="true">↗</span></a></p>}
+              {statement && <p>{statement}</p>}
+            </li>
+        ))}
+      </ul>
+    </section>
+))}
+
+<script>
+  for (const list of document.querySelectorAll('.people-section .people-grid')) {
+    // The undrawn cards stay at the front of their own list.
+    for (let remaining = list.children.length; remaining > 1; remaining--) {
+      const card = list.children.item(Math.floor(Math.random() * remaining));
+      if (card) list.append(card);
+    }
+  }
+</script>

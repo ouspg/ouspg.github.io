@@ -3,14 +3,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { getEntry, render } from 'astro:content';
 import { getCatalogue } from '../lib/peppi/catalogue';
 
-import { getListings } from '../lib/listings/checked';
 import CourseMap from '../components/CourseMap.astro';
-import ThesisTable from '../components/ThesisTable.astro';
 
 const intro = await getEntry('sections', 'studying-intro');
 if (!intro) throw new Error('Missing content section: studying-intro');
 const { Content: StudyingIntro } = await render(intro);
-const [catalogue, { theses }] = await Promise.all([getCatalogue(), getListings()]);
+const catalogue = await getCatalogue();
 const courseGroups = [
   { level: 'Bachelor’s level', courses: catalogue.courses.filter(course => course.degree === 'BSc') },
   { level: 'Master’s level', courses: catalogue.courses.filter(course => course.degree === 'MSc') },
@@ -23,8 +21,8 @@ const courseGroups = [
       <h2 id="courses-title">Course directory</h2>
       <p>Course links open the Peppi study guide in a new tab.</p>
       {courseGroups.map(({ level, courses }) => (
-        <details>
-          <summary>{level} ({courses.length})</summary>
+        <section class="course-group">
+          <h3>{level} ({courses.length})</h3>
           <ul>
             {courses.map(({ title, href, discontinued }) => (
               <li>
@@ -35,7 +33,7 @@ const courseGroups = [
               </li>
             ))}
           </ul>
-        </details>
+        </section>
       ))}
     </nav>
     <section class="study-overview" aria-labelledby="study-title">
@@ -44,5 +42,4 @@ const courseGroups = [
     </section>
   </div>
   <CourseMap {catalogue} />
-  <ThesisTable theses={theses.filter(work => work.supervisors?.length)} />
 </SiteLayout>

@@ -1,8 +1,8 @@
 ---
 import groupMark from '../assets/ouspg.svg?url';
 
-const routes: Record<string, string> = { Home: '/', Studying: '/studying/', About: '/about/' };
-const navigation = ['Home', 'Research', 'Studying', 'People', 'Join', 'Contact', 'About'].map(label => {
+const routes: Record<string, string> = { Home: '/', Studying: '/studying/', Theses: '/theses/', People: '/people/', About: '/about/' };
+const navigation = ['Home', 'Studying', 'Theses', 'People', 'Research',  'Contact', 'About'].map(label => {
   const href = routes[label];
   const current = href && Astro.url.pathname.replace(/\/?$/, '/') === href;
   return { label, href, current };
