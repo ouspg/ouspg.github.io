@@ -4,6 +4,7 @@ import { getEntry, render } from 'astro:content';
 import { getCatalogue } from '../lib/peppi/catalogue';
 
 import CourseMap from '../components/CourseMap.astro';
+import '../styles/studying.css';
 
 const intro = await getEntry('sections', 'studying-intro');
 if (!intro) throw new Error('Missing content section: studying-intro');
@@ -17,9 +18,9 @@ const courseGroups = [
 
 <SiteLayout title="Teaching · OUSPG" description="Explore cyber security studies at Oulu and browse courses by degree level.">
   <div class="wrap teaching-layout">
-    <nav class="course-directory" aria-labelledby="courses-title">
-      <h2 id="courses-title">Course directory</h2>
-      <p>Course links open the Peppi study guide in a new tab.</p>
+    <nav class="course-directory panel" aria-labelledby="courses-title">
+      <h2 id="courses-title" class="item-title">Course directory</h2>
+      <p class="meta">Course links open the Peppi study guide in a new tab.</p>
       {courseGroups.map(({ level, courses }) => (
         <section class="course-group">
           <h3>{level} ({courses.length})</h3>
@@ -36,8 +37,8 @@ const courseGroups = [
         </section>
       ))}
     </nav>
-    <section class="study-overview" aria-labelledby="study-title">
-      <h2 id="study-title">{intro.data.title}</h2>
+    <section class="study-overview prose" aria-labelledby="study-title">
+      <h2 id="study-title" class="section-title">{intro.data.title}</h2>
       <StudyingIntro />
     </section>
   </div>

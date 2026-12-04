@@ -1,0 +1,52 @@
+/* Display sizes here are specific to the home page and stay out of the type scale. */
+.home-intro {
+  --headline-size: clamp(1.375rem, 2.7vw, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(var(--space-5), 2vw, var(--space-7));
+  margin-top: var(--space-page);
+}
+.home-intro .page-title {
+  font-size: var(--headline-size);
+}
+.research-counter {
+  display: grid;
+  justify-self: end;
+  justify-items: end;
+  gap: var(--space-3);
+  text-align: end;
+  text-decoration: none;
+}
+.research-years {
+  color: var(--accent);
+  /* One numeral line equals the title's two 1.1em lines. */
+  font: var(--weight-semibold) calc(2.5 * var(--headline-size))/0.88 var(--font-heading);
+  letter-spacing: var(--tracking-display);
+  padding-inline-end: 0.05em;
+}
+.research-caption {
+  font: var(--weight-medium) clamp(var(--text-md), 1.7vw, 1.5rem)/1.25 var(--font-heading);
+  letter-spacing: var(--tracking-snug);
+}
+.research-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+  color: var(--ink-muted);
+  font-size: clamp(var(--text-base), 1.25vw, 1.1875rem);
+}
+.research-about {
+  color: var(--accent);
+  font-size: var(--text-sm);
+}
+.research-counter:is(:hover, :focus-visible) .research-about {
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .home-intro {
+    grid-template-columns: 1fr;
+  }
+}

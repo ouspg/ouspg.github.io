@@ -1,0 +1,107 @@
+.teaching-layout {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--space-section);
+  margin-block: var(--space-page) var(--space-section);
+}
+@media (max-width: 767px) {
+  .teaching-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Course directory */
+
+.course-group h3 {
+  margin: 0;
+  font: var(--weight-semibold) var(--text-sm)/var(--leading-heading) var(--font-heading);
+}
+.course-group + .course-group {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--line);
+}
+.course-directory ul {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+}
+.course-directory li {
+  border-top: 1px solid var(--line);
+}
+.course-directory a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+.course-directory a:hover {
+  text-decoration: underline;
+}
+.course-directory a [aria-hidden] {
+  color: var(--accent);
+}
+.course-name small {
+  display: block;
+  color: var(--ink-muted);
+}
+
+/* Overview */
+
+.study-overview {
+  max-width: var(--measure);
+}
+.study-news {
+  margin-top: var(--space-6);
+  padding: clamp(var(--space-4), 2.5vw, var(--space-6));
+  background-color: var(--accent-tint);
+}
+
+/* Career word cloud. Its palette and typefaces match the SVG it frames. */
+.career-title-cloud {
+  --cloud-paper: #faf8f3;
+  --cloud-ink: #183542;
+  --cloud-muted: #455b61;
+  --cloud-rule: #b8c5c4;
+  margin: var(--space-6) 0 var(--space-4);
+  color: var(--cloud-ink);
+  background: var(--cloud-paper);
+  font-family: Arial, sans-serif;
+}
+.career-title-cloud header,
+.career-title-cloud figcaption {
+  margin-inline: 3.75%;
+}
+.career-title-cloud header {
+  padding-block: var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--cloud-rule);
+}
+.career-title-cloud h3 {
+  margin: 0;
+  font: bold var(--text-md)/1.2 Arial, sans-serif;
+}
+.career-title-cloud header p {
+  margin: var(--space-1) 0 0;
+  color: var(--cloud-muted);
+  font-size: var(--text-xs);
+}
+.career-title-cloud a,
+.career-title-cloud img {
+  display: block;
+}
+.career-title-cloud img {
+  width: 100%;
+  height: auto;
+}
+.career-title-cloud figcaption {
+  padding-block: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--cloud-rule);
+  font: var(--text-sm)/1.45 Georgia, serif;
+}
+.career-title-cloud figcaption p {
+  margin: 0;
+}

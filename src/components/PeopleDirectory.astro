@@ -8,9 +8,9 @@ const groups = [
 ---
 
 {groups.map(({ id, heading, label, members }) => members.length > 0 && (
-    <section class="people-section" aria-labelledby={id}>
+    <section class="people-section section" aria-labelledby={id}>
       <header class="people-heading">
-        <h2 id={id}>{heading}</h2>
+        <h2 id={id} class="section-title">{heading}</h2>
         <span class="people-count">{members.length}</span>
       </header>
       <ul class="people-grid" role="list">
@@ -20,7 +20,7 @@ const groups = [
                 <span class="person-status">{label}</span>
                 {status === 'current' && url && <a href={url} aria-label={`Profile for ${name}`}>Profile <span aria-hidden="true">↗</span></a>}
               </div>
-              <h3>{name}</h3>
+              <h3 class="item-title">{name}</h3>
               {title && <p>{title}</p>}
               {status !== 'current' && url && <p><a href={url} aria-label={`Profile for ${name}`}>Profile <span aria-hidden="true">↗</span></a></p>}
               {statement && <p>{statement}</p>}

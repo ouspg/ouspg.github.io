@@ -1,6 +1,7 @@
 ---
 import { getListings } from '../lib/listings/checked';
 import { thesisDegrees } from '../lib/listings/model';
+import '../styles/thesis-table.css';
 const listings = await getListings();
 const theses = listings.theses.filter(work => work.supervisors?.length);
 const thesisCoverageSince = 2012;
@@ -9,13 +10,13 @@ const fetchedDate = new Intl.DateTimeFormat('fi-FI', { dateStyle: 'short', timeZ
 const labels = { bachelor: 'Bachelor’s', master: 'Master’s', phd: 'PhD' };
 ---
 
-<section class="thesis-section" aria-labelledby="thesis-heading">
-  <h2 id="thesis-heading">Supervised theses</h2>
+<section class="section" aria-labelledby="thesis-heading">
+  <h2 id="thesis-heading" class="section-title">Supervised theses</h2>
   <div class="thesis-toolbar">
     {theses.length > 0 && (
       <label class="thesis-filter" hidden>
         Degree
-        <select aria-controls="supervised-theses">
+        <select class="control" aria-controls="supervised-theses">
           <option value="all">All degrees ({theses.length})</option>
           {thesisDegrees.map(degree => {
             const count = theses.filter(thesis => thesis.degree === degree).length;
@@ -24,7 +25,7 @@ const labels = { bachelor: 'Bachelor’s', master: 'Master’s', phd: 'PhD' };
         </select>
       </label>
     )}
-    <small class="thesis-provenance">
+    <small class="meta">
       Data for theses from {thesisCoverageSince} onward were retrieved from <a href="https://oulurepo.oulu.fi/" target="_blank" rel="noopener">OuluREPO</a> on <time datetime={listings.fetchedAt}>{fetchedDate}</time>.
     </small>
   </div>

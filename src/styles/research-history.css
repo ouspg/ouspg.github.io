@@ -1,55 +1,28 @@
 .research-history {
-  max-width: 56rem;
-  margin-block: clamp(2.5rem, 6vw, 4.5rem) 3rem;
-  border-top: 2px solid var(--accent);
-  padding-top: 1.25rem;
-}
-.research-history :is(h2, h3, h4) {
-  margin: 0;
-  color: var(--ink);
-  font-family: "Sora Variable", sans-serif;
-  font-weight: 550;
-  line-height: 1.3;
-}
-.research-history h2 {
-  margin-bottom: 0.65rem;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  letter-spacing: -0.035em;
-}
-.research-history > p {
-  max-width: 68ch;
-}
-.research-history > h3 {
-  margin-block: 1.75rem 0.6rem;
-  font-size: 1.25rem;
-}
-.research-history > ul {
-  margin: 0;
-  padding-inline-start: 1.25rem;
-}
-.research-history > ul li::marker {
-  color: var(--accent);
+  max-width: var(--content-width);
+  padding-top: var(--space-5);
+  border-top: var(--rule-accent);
 }
 .history-list {
-  margin: 0.75rem 0 1rem;
+  margin: var(--space-3) 0 var(--space-4);
   padding: 0;
   list-style: none;
 }
 .history-entry {
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 0.5rem clamp(1rem, 3vw, 2.5rem);
+  gap: var(--space-2) clamp(var(--space-4), 3vw, var(--space-8));
   align-items: baseline;
+  padding-block: var(--space-5);
   border-top: 1px solid var(--line);
-  padding-block: 1.35rem;
 }
 .history-period {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: var(--space-3);
   color: var(--accent);
-  font: 550 1rem/1.3 "Sora Variable", sans-serif;
+  font: var(--weight-semibold) var(--text-base)/var(--leading-heading) var(--font-heading);
   font-variant-numeric: tabular-nums;
 }
 .history-period img {
@@ -57,28 +30,20 @@
   max-width: 100%;
   height: auto;
 }
-.history-entry h4 {
-  margin-bottom: 0.6rem;
-  font-size: 1.125rem;
+.history-entry .item-title {
+  margin-bottom: var(--space-2);
 }
-.research-history blockquote,
-.history-entry p {
-  max-width: 68ch;
+.history-entry :is(p, blockquote) {
+  max-width: var(--measure);
 }
-.research-history blockquote {
-  margin: 0 0 0.75rem;
-  padding-inline-start: 0.9rem;
-  border-inline-start: 2px solid var(--line);
-}
-.history-entry a,
-.history-credit {
-  font-size: 0.875rem;
+.history-entry a {
+  font-size: var(--text-xs);
 }
 .history-credit {
+  padding-inline-start: var(--space-3);
   border-inline-start: 2px solid var(--line);
-  padding-inline-start: 0.75rem;
 }
-@media (max-width: 42rem) {
+@media (max-width: 640px) {
   .history-entry {
     grid-template-columns: 1fr;
   }

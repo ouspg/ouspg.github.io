@@ -1,52 +1,222 @@
+/*
+ * Site-wide styles: design tokens, base elements, shared patterns and site chrome.
+ *
+ * Component stylesheets take every colour, font, size and spacing value from the
+ * tokens below. A component with a palette of its own (course map, alumni cards,
+ * career word cloud) declares it once as custom properties on its root element.
+ *
+ * Breakpoints (media queries cannot read custom properties):
+ *   640px  single-column content
+ *   767px  mobile header and gutters
+ *   989px  narrower desktop navigation
+ */
+
+/* Tokens */
+
+:root {
+  /* Colour */
+  --ink: #281d1a;
+  --ink-muted: #554c47;
+  --accent: #913e2b;
+  --accent-tint: color-mix(in srgb, var(--accent) 8%, transparent);
+  --line: #dbd3cb;
+  --line-strong: #aba099;
+  --paper: #fff;
+  --surface: #f7f5f2;
+  --surface-subtle: #faf8f5;
+
+  /* Typefaces */
+  --font-body: "Geist Variable", Helvetica, Arial, sans-serif;
+  --font-heading: "Sora Variable", sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  /* Type scale */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-section: clamp(1.5rem, 3vw, 2rem);
+  --text-page: clamp(1.375rem, 4vw, 1.75rem);
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 450;
+  --weight-semibold: 550;
+  --weight-bold: 600;
+
+  --leading-tight: 1.1;
+  --leading-heading: 1.3;
+  --leading-body: 1.5;
+
+  --tracking-snug: -0.025em;
+  --tracking-tight: -0.035em;
+  --tracking-display: -0.065em;
+  --tracking-caps: 0.075em;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  /* Above the first block of a page */
+  --space-page: clamp(1.25rem, 3vw, 2.5rem);
+  /* Between a page title and its content */
+  --space-block: clamp(1.25rem, 3vw, 2rem);
+  /* Between sections, and between wide columns */
+  --space-section: clamp(2.5rem, 5vw, 4rem);
+
+  /* Layout */
+  --page-width: 75rem;
+  --content-width: 64rem;
+  --measure: 68ch;
+  --gutter: 3.125rem;
+  --radius: 0.25rem;
+  --radius-lg: 0.6rem;
+  --rule-accent: 2px solid var(--accent);
+}
+@media (max-width: 767px) {
+  :root {
+    --gutter: 0.625rem;
+  }
+}
+
+/* Base */
+
 * {
   box-sizing: border-box;
 }
 body {
-  --ink: #281d1a;
-  --accent: #913e2b;
-  --line: #dbd3cb;
   margin: 0;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   color: var(--ink);
-  background: #fff;
-  font:
-    1rem/1.5 "Geist Variable",
-    Helvetica,
-    Arial,
-    sans-serif;
+  background: var(--paper);
+  font: var(--weight-regular) var(--text-base)/var(--leading-body) var(--font-body);
 }
-.site-header ul,
-.profiles {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+:where(strong, b, th, h1, h2, h3, h4, h5, h6) {
+  font-weight: var(--weight-bold);
 }
 a {
   color: inherit;
+  text-decoration-color: var(--line-strong);
   text-underline-offset: 0.25em;
 }
-a:focus-visible {
+a:where([href]):hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+:where(a, button, select, summary, [tabindex]):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
-.wrap {
-  width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: 50px;
-}
 .skip {
   position: absolute;
-  left: 1rem;
+  left: var(--space-4);
   top: -5rem;
   z-index: 1;
-  padding: 0.6rem 1rem;
-  background: white;
+  padding: var(--space-2) var(--space-4);
+  background: var(--paper);
 }
 .skip:focus {
-  top: 1rem;
+  top: var(--space-4);
+}
+
+/* Shared patterns */
+
+.wrap {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* A top-level block of page content */
+.section {
+  margin-block: var(--space-section);
+}
+
+/* Long-form text: page bodies, MDX content and text columns.
+   These rules have zero specificity, so a component's own rules win. */
+:where(.prose) :where(p, ul, ol, blockquote) {
+  margin-block: 0;
+}
+:where(.prose) :where(p, ul, ol, blockquote) + :where(p, ul, ol, blockquote) {
+  margin-top: 1em;
+}
+:where(.prose) > :where(p, ul, ol, blockquote):where(:not([class])) {
+  max-width: var(--measure);
+}
+:where(.prose) :where(ul, ol) {
+  padding-inline-start: var(--space-5);
+}
+:where(.prose) :where(ul) > li::marker {
+  color: var(--accent);
+}
+:where(.prose) :where(blockquote) {
+  margin-inline: 0;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--line);
+}
+:where(.prose) > :where(h2, h3) {
+  margin: var(--space-6) 0 var(--space-2);
+  color: var(--ink);
+}
+
+/* Heading levels, largest first */
+.section-title {
+  margin: 0 0 var(--space-4);
+  color: var(--ink);
+  font: var(--weight-semibold) var(--text-section)/var(--leading-heading) var(--font-heading);
+  letter-spacing: var(--tracking-tight);
+}
+.subsection-title,
+:where(.prose) > :where(h2, h3) {
+  font: var(--weight-semibold) var(--text-lg)/var(--leading-heading) var(--font-heading);
+}
+.subsection-title {
+  margin: 0;
+}
+.item-title {
+  margin: 0;
+  color: var(--ink);
+  font: var(--weight-semibold) var(--text-md)/var(--leading-heading) var(--font-heading);
+}
+
+/* A shaded box set apart from the page */
+.panel {
+  padding: var(--space-5) var(--space-6);
+  background: var(--surface);
+}
+
+/* Sources, dates and other small print */
+.meta {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+/* Buttons and selects. A component may set --control-ink and --control-border. */
+.control {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--control-border, var(--line-strong));
+  border-radius: var(--radius);
+  color: var(--control-ink, var(--ink));
+  background: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Site header */
+
+.site-header ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 .masthead,
 .brand,
@@ -58,189 +228,58 @@ a:focus-visible {
   min-height: 5.625rem;
 }
 .brand {
-  gap: 0.6rem;
+  gap: var(--space-2);
+  text-decoration: none;
 }
 .brand strong {
-  font-size: 1.05rem;
-  letter-spacing: -0.035em;
+  font-size: var(--text-base);
+  letter-spacing: var(--tracking-tight);
 }
 .brand-name {
   border-left: 1px solid var(--line);
-  padding-left: 0.65rem;
-  font-size: 0.9375rem;
-  font-weight: 350;
-  line-height: 1.3;
+  padding-left: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-heading);
 }
 .desktop-menu ul {
   justify-content: center;
 }
 .site-header nav a {
   display: block;
-  font-size: 1rem;
-  font-weight: 400;
+  text-decoration: none;
   text-transform: uppercase;
 }
+.site-header nav a[href]:hover,
+.site-header nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+}
 .desktop-menu a {
-  padding-inline: 13px;
+  padding-inline: var(--space-3);
   line-height: 3.125rem;
 }
 .mobile-menu {
   display: none;
 }
-.site-main {
-  flex: 1;
-}
-.page-intro {
-  margin-block: 35px 0;
-}
-.page-title {
-  font-family: "Sora Variable", sans-serif;
-  margin: 0;
-  padding-left: 15px;
-  border-left: 2px solid var(--accent);
-  font-size: 1.75rem;
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-}
-.page-title strong {
-  font-weight: 600;
-}
-.page-lead {
-  margin: 2rem 0 0;
-  color: #50433d;
-}
-.page-lead > :where(p, ul, ol, blockquote) {
-  max-width: 68ch;
-}
-.page-lead p {
-  margin: 0;
-}
-.page-lead p + p {
-  margin-top: 1em;
-}
-.home-intro {
-  --headline-size: clamp(1.375rem, 2.7vw, 2.5rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: clamp(1.25rem, 2vw, 2rem);
-  margin-top: clamp(2rem, 4vw, 3.5rem);
-}
-.home-intro .page-title {
-  font-size: var(--headline-size);
-}
-.research-counter {
-  display: grid;
-  justify-self: end;
-  justify-items: end;
-  gap: .65rem;
-  text-align: end;
-  text-decoration: none;
-}
-.research-years {
-  color: var(--accent);
-  /* One numeral line equals the title's two 1.1em lines. */
-  font: 550 calc(2.5 * var(--headline-size))/.88 "Sora Variable", sans-serif;
-  letter-spacing: -.075em;
-  padding-inline-end: .05em;
-}
-.research-caption {
-  font: 450 clamp(1.125rem, 1.7vw, 1.5rem)/1.25 "Sora Variable", sans-serif;
-  letter-spacing: -.025em;
-}
-.research-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .25rem 1rem;
-  align-items: baseline;
-  color: #554c47;
-  font-size: clamp(1rem, 1.25vw, 1.1875rem);
-}
-.research-about {
-  color: var(--accent);
-  font-size: .9375rem;
-}
-.research-counter:is(:hover, :focus-visible) .research-about {
-  text-decoration: underline;
-}
-@media (max-width: 640px) {
-  .home-intro {
-    grid-template-columns: 1fr;
-    margin-top: 1.25rem;
-  }
-}
-.site-footer {
-  color: #554c47;
-  font-size: 0.8125rem;
-}
-.footer-row,
-.profiles {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-}
-.footer-row {
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
-  padding-block: 1.4rem;
-}
-.footer-row p {
-  margin: 0;
-}
-.footer-row p span {
-  margin-left: 0.85rem;
-}
-.footer-row .content-license {
-  margin-top: 0.25rem;
-}
-.profiles {
-  gap: 1.25rem;
-}
-.profiles a {
-  text-decoration-color: #aba099;
-}
-.profiles a:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
-}
-
 @media (max-width: 989px) {
   .desktop-menu a {
-    padding-inline: 0.625rem;
+    padding-inline: var(--space-2);
   }
 }
 @media (max-width: 767px) {
-  .wrap {
-    padding-inline: 10px;
-  }
-  .page-intro {
-    margin-top: 10px;
-  }
-  .page-title {
-    font-size: 1.375rem;
-  }
-  .page-lead {
-    margin-top: 1.25rem;
-  }
   .masthead {
     position: relative;
     min-height: 5rem;
     justify-content: space-between;
-    gap: 1rem;
+    gap: var(--space-4);
   }
   .brand img {
     width: 29px;
     height: auto;
   }
-  .brand strong {
-    font-size: 1rem;
-  }
   .brand-name {
     max-width: 11rem;
-    font-size: 0.8125rem;
+    font-size: var(--text-xs);
   }
   .desktop-menu {
     display: none;
@@ -298,208 +337,67 @@ a:focus-visible {
     inset: 100% 0 auto;
     max-height: calc(100dvh - 5rem);
     overflow-y: auto;
-    padding: 0.5rem 1rem;
-    background: white;
+    padding: var(--space-2) var(--space-4);
+    background: var(--paper);
     border: 1px solid var(--line);
   }
   .mobile-menu nav a {
-    padding-block: 0.65rem;
+    padding-block: var(--space-3);
   }
 }
 
-.brand,
-.site-header nav a[href] {
-  text-decoration: none;
+/* Page intro */
+
+.site-main {
+  flex: 1;
 }
-.site-header nav a[href]:hover,
-.site-header nav a[aria-current="page"] {
-  color: var(--accent);
-  text-decoration: underline;
+.page-intro {
+  margin-top: var(--space-page);
 }
-.teaching-layout {
-  display: grid;
-  grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
-  align-items: start;
-  gap: clamp(2rem, 5vw, 5rem);
-  margin-block: 2.5rem 4rem;
-}
-.teaching-layout :is(h2, h3) {
-  font-family: "Sora Variable", sans-serif;
-  line-height: 1.3;
-  font-weight: 550;
+.page-title {
   margin: 0;
+  padding-left: var(--space-4);
+  border-left: var(--rule-accent);
+  font: var(--weight-light) var(--text-page)/var(--leading-tight) var(--font-heading);
+  letter-spacing: var(--tracking-snug);
+  text-transform: uppercase;
 }
-.course-directory {
-  background: #f7f5f2;
-  padding: 1.5rem;
+.page-title strong {
+  font-weight: var(--weight-bold);
 }
-.course-directory h2,
-.study-overview h3 {
-  font-size: 1.125rem;
+.page-body {
+  margin-top: var(--space-block);
 }
-.course-directory p {
-  font-size: 0.875rem;
-  color: #554c47;
+
+/* Site footer */
+
+.site-footer {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
 }
-.course-group h3 {
-  font-size: 0.9375rem;
-}
-.course-group + .course-group {
-  margin-block-start: 1rem;
-  padding-block-start: 1rem;
-  border-block-start: 2px solid var(--line);
-}
-.course-directory ul {
-  list-style: none;
-  margin: 0.5rem 0 0;
-  padding: 0;
-}
-.course-directory li {
-  border-top: 1px solid var(--line);
-}
-.course-directory a {
+.footer-row,
+.profiles {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
-  gap: 0.75rem;
-  padding-block: 0.6rem;
-  font-size: 0.9375rem;
-  text-decoration: none;
+  flex-wrap: wrap;
 }
-.course-name small {
-  display: block;
-  color: #554c47;
+.footer-row {
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-7);
+  padding-block: var(--space-6);
 }
-.course-directory a [aria-hidden],
-.teaching-layout a:hover {
-  color: var(--accent);
-}
-.course-directory a:hover {
-  text-decoration: underline;
-}
-.study-overview {
-  max-width: 62ch;
-}
-.study-overview h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  letter-spacing: -0.035em;
-}
-.study-overview > h3,
-.study-news {
-  margin-top: 1.75rem;
-}
-.study-news {
-  padding: clamp(1rem, 2.5vw, 1.5rem);
-  background-color: color-mix(in srgb, var(--accent) 8%, white);
-}
-.study-overview h3 + p {
-  margin-top: 0.5rem;
-}
-.career-title-cloud {
-  margin: 1.75rem 0 1rem;
-  background: #faf8f3;
-  font-family: Arial, sans-serif;
-  color: #183542;
-}
-.career-title-cloud header,
-.career-title-cloud figcaption {
-  margin-inline: 3.75%;
-}
-.career-title-cloud header {
-  padding-block: 1rem 0.7rem;
-  border-bottom: 1px solid #b8c5c4;
-}
-.career-title-cloud h3 {
-  font: bold 1.125rem/1.2 Arial, sans-serif;
-}
-.career-title-cloud header p {
-  margin: 0.25rem 0 0;
-  color: #455b61;
-  font-size: 0.875rem;
-}
-.career-title-cloud a,
-.career-title-cloud img {
-  display: block;
-}
-.career-title-cloud img {
-  width: 100%;
-  height: auto;
-}
-.career-title-cloud figcaption {
-  padding-block: 0.7rem 1rem;
-  border-top: 1px solid #b8c5c4;
-  color: #183542;
-  font: 0.9375rem/1.45 Georgia, serif;
-}
-.career-title-cloud figcaption p {
+.footer-row p {
   margin: 0;
 }
-@media (max-width: 767px) {
-  .teaching-layout {
-    grid-template-columns: minmax(0, 1fr);
-    margin-block: 1.5rem 3rem;
-  }
+.footer-row p span {
+  margin-left: var(--space-3);
 }
-
-.thesis-section {
-  margin-block-end: 4rem;
+.footer-row .content-license {
+  margin-top: var(--space-1);
 }
-.thesis-section h2 {
+.profiles {
+  list-style: none;
   margin: 0;
-  font: 550 clamp(1.5rem, 3vw, 2rem)/1.3 "Sora Variable", sans-serif;
-  letter-spacing: -0.035em;
-}
-.thesis-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
-  text-align: start;
-}
-.thesis-filter:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.9375rem;
-}
-.thesis-filter select {
-  padding: 0.45rem 0.65rem;
-  font: inherit;
-  color: inherit;
-  border: 1px solid var(--line);
-  border-radius: 0.25rem;
-  background: white;
-}
-.thesis-table small {
-  display: block;
-  margin-top: 0.2rem;
-  color: #554c47;
-  font-weight: 400;
-}
-.thesis-table :is(td, th) {
-  padding: 0.8rem clamp(0.4rem, 1.5vw, 1rem);
-  text-align: start;
-  vertical-align: baseline;
-  border-bottom: 1px solid var(--line);
-}
-.thesis-table thead {
-  background: #f7f5f2;
-  font-size: 0.8125rem;
-}
-.thesis-table tbody th {
-  font-weight: 450;
-  overflow-wrap: anywhere;
-}
-.thesis-table td:first-child {
-  font-variant-numeric: tabular-nums;
-}
-.thesis-table td:last-child {
-  width: 23%;
-  overflow-wrap: anywhere;
-}
-.thesis-table a {
-  text-decoration-color: var(--line);
-}
-.thesis-table a:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+  padding: 0;
+  gap: var(--space-5);
 }

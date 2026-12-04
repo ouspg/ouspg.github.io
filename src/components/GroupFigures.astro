@@ -14,9 +14,9 @@ const measures = [
   { value: baseline.supervisedTheses.length, label: 'Supervised theses', detail: 'Browse the OuluREPO records', href: '/thesis/#thesis-heading' },
 ];
 ---
-<section class="wrap figures" aria-labelledby="figures-title">
+<section class="wrap section figures" aria-labelledby="figures-title">
   <header class="figures-header">
-    <!-- <h2 id="figures-title">OUSPG in numbers</h2> -->
+    <!-- <h2 id="figures-title" class="section-title">OUSPG in numbers</h2> -->
     <!-- <a href="/about/">About the group <span aria-hidden="true">→</span></a> -->
   </header>
   <div class="figures-main">
@@ -24,17 +24,17 @@ const measures = [
       <a class="figure" href={m.href}>
         <strong class="figure-value">{m.value}</strong>
         <span class="figure-label">{m.label} <span aria-hidden="true">↗</span></span>
-        <small>{m.detail}</small>
+        <small class="meta">{m.detail}</small>
       </a>
     ))}
   </div>
   <div class="figures-secondary">
     <div class="capacity">
       <div class="capacity-heading"><strong>{capacity.total ?? '—'}</strong><h3>Estimated students to be taught per year</h3></div>
-      <p>Assumes one full run per course each year. <span>{capacity.coverage}</span> of {active.length} courses reported a seat limit for their latest completed run. Students taking multiple courses can count more than once.</p>
-      <small>Peppi · <time datetime={checkedAt}>{checkedDate}</time></small>
+      <p class="meta">Assumes one full run per course each year. <span>{capacity.coverage}</span> of {active.length} courses reported a seat limit for their latest completed run. Students taking multiple courses can count more than once.</p>
+      <small class="meta">Peppi · <time datetime={checkedAt}>{checkedDate}</time></small>
     </div>
-    <div class="roster-figure"><h3>Current members</h3><span aria-label="Count pending">—</span><small>Roster pending</small></div>
-    <div class="roster-figure"><h3>Alumni</h3><span aria-label="Count pending">—</span><small>Roster pending</small></div>
+    <div class="roster-figure"><h3>Current members</h3><span aria-label="Count pending">—</span><small class="meta">Roster pending</small></div>
+    <div class="roster-figure"><h3>Alumni</h3><span aria-label="Count pending">—</span><small class="meta">Roster pending</small></div>
   </div>
 </section>

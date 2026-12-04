@@ -1,0 +1,46 @@
+.thesis-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-block: var(--space-4);
+}
+.thesis-filter:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+.thesis-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.thesis-table :is(td, th) {
+  padding: var(--space-3) clamp(var(--space-2), 1.5vw, var(--space-4));
+  text-align: start;
+  vertical-align: baseline;
+  border-bottom: 1px solid var(--line);
+}
+.thesis-table thead {
+  background: var(--surface);
+  font-size: var(--text-xs);
+}
+.thesis-table tbody th {
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+.thesis-table small {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--ink-muted);
+  font-weight: var(--weight-regular);
+}
+.thesis-table td:first-child {
+  font-variant-numeric: tabular-nums;
+}
+.thesis-table td:last-child {
+  width: 23%;
+  overflow-wrap: anywhere;
+}

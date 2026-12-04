@@ -47,17 +47,17 @@ const edges = courses.flatMap(target => target.connections.map(({ from, kind }) 
 }));
 const initial = courses.find(course => course.code === initialMapCourse)?.code ?? courses[0]?.code;
 ---
-<section class="wrap map-section" aria-labelledby="course-map-heading" id="course-map">
-  <h2 id="course-map-heading">Course pathways</h2>
+<section class="wrap section" aria-labelledby="course-map-heading" id="course-map">
+  <h2 id="course-map-heading" class="section-title">Course pathways</h2>
   <p class="map-intro">Trace a course back to its prerequisites or forward to the courses it prepares you for. The columns follow Peppi’s {period.replace('-', '–')} {studyPathName} study plans.</p>
   <div class="course-atlas">
     <div class="atlas-toolbar">
       <small>Drag to pan · Select a course to trace its links</small>
       <div class="atlas-controls" aria-label="Map zoom">
-        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        <button type="button" class="control" data-zoom="out" aria-label="Zoom out">−</button>
         <output data-scale aria-label="Map scale">100%</output>
-        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
-        <button type="button" data-zoom="fit">Fit</button>
+        <button type="button" class="control" data-zoom="in" aria-label="Zoom in">+</button>
+        <button type="button" class="control" data-zoom="fit">Fit</button>
       </div>
     </div>
     <div class="atlas-viewport" tabindex="0" role="region" aria-label="Course connections. Scroll to pan or use the zoom controls.">
@@ -91,7 +91,7 @@ const initial = courses.find(course => course.code === initialMapCourse)?.code ?
       <span><i></i>Listed preparation</span><span><i class="dashed"></i>Recommended or qualified</span>
       <details class="atlas-picker">
         <summary id="atlas-picker-label">Explore a course</summary>
-        <select data-course-picker aria-labelledby="atlas-picker-label">
+        <select class="control" data-course-picker aria-labelledby="atlas-picker-label">
           {courses.map(c => <option value={c.code} selected={c.code === initial}>{c.title} · {c.code}</option>)}
         </select>
       </details>
@@ -99,10 +99,10 @@ const initial = courses.find(course => course.code === initialMapCourse)?.code ?
   </div>
   <div class="atlas-inspector" aria-live="polite">
     {courses.map(c => (
-      <article data-detail={c.code} hidden={c.code !== initial}>
+      <article class="panel" data-detail={c.code} hidden={c.code !== initial}>
         <div>
-          <small>{c.code} · {c.credits} ECTS {c.discontinued && '· Discontinued'}</small>
-          <h3>{c.title}</h3>
+          <small class="meta">{c.code} · {c.credits} ECTS {c.discontinued && '· Discontinued'}</small>
+          <h3 class="subsection-title">{c.title}</h3>
           <a href={c.href} target="_blank" rel="noopener">Peppi course record ↗</a>
         </div>
         <div>
@@ -114,7 +114,7 @@ const initial = courses.find(course => course.code === initialMapCourse)?.code ?
       </article>
     ))}
   </div>
-  <p class="map-sources">Semester allocations from Peppi · {programmes.map((p, i) =>
+  <p class="meta">Semester allocations from Peppi · {programmes.map((p, i) =>
     <>{i > 0 && ' · '}<a href={`https://opas.peppi.oulu.fi/fi/ohjelma/${p.id}?period=${period}`} target="_blank" rel="noopener">{p.degree} {studyPathName} plan</a></>)}</p>
 </section>
 <script>

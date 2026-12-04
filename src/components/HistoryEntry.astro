@@ -14,7 +14,7 @@ const { period, title, logo } = Astro.props;
     {logo && <img src={logo.src} width={logo.width} height={logo.height} alt="" />}
   </div>
   <div>
-    <h4>{title}</h4>
+    <h4 class="item-title">{title}</h4>
     <slot />
   </div>
 </li>
