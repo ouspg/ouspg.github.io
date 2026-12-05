@@ -2,8 +2,7 @@
  * Site-wide styles: design tokens, base elements, shared patterns and site chrome.
  *
  * Component stylesheets take every colour, font, size and spacing value from the
- * tokens below. A component with a palette of its own (alumni cards) declares it
- * once as custom properties on its root element.
+ * tokens below.
  *
  * Breakpoints (media queries cannot read custom properties):
  *   640px  single-column content

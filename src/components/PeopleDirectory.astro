@@ -1,29 +1,34 @@
 ---
 import { people } from '../data/people';
 
+// Profile links are labelled by their site. A site not listed here shows its address.
+const sites = {
+  'linkedin.com': 'LinkedIn', 'github.com': 'GitHub', 'gitlab.com': 'GitLab', 'orcid.org': 'ORCID',
+  'scholar.google.com': 'Google Scholar', 'researchgate.net': 'ResearchGate', 'medium.com': 'Medium',
+  'bsky.app': 'Bluesky', 'x.com': 'X',
+};
+function siteName(url: string) {
+  const host = new URL(url).hostname.replace(/^www\./, '');
+  return Object.entries(sites).find(([site]) => host === site || host.endsWith(`.${site}`))?.[1] ?? host;
+}
+
 const groups = [
-  { id: 'current-members', heading: 'Current team', label: 'Current member', members: people.filter(p => p.status === 'current') },
-  { id: 'alumni-and-affiliates', heading: 'Alumni and affiliates', label: 'Alumni', members: people.filter(p => p.status !== 'current') },
+  { id: 'current-members', heading: 'Current team', members: people.filter(p => p.status === 'current') },
+  { id: 'alumni-and-affiliates', heading: 'Alumni and affiliates', members: people.filter(p => p.status !== 'current') },
 ];
 ---
 
-{groups.map(({ id, heading, label, members }) => members.length > 0 && (
+{groups.map(({ id, heading, members }) => members.length > 0 && (
     <section class="people-section section" aria-labelledby={id}>
-      <header class="people-heading">
-        <h2 id={id} class="section-title">{heading}</h2>
-        <span class="people-count">{members.length}</span>
-      </header>
+      <h2 id={id} class="section-title">{heading} ({members.length})</h2>
       <ul class="people-grid" role="list">
-        {members.map(({ name = 'Anonymous', title, status, url, statement }) => (
-            <li class="person-card">
-              <div class="person-meta">
-                <span class="person-status">{label}</span>
-                {status === 'current' && url && <a href={url} aria-label={`Profile for ${name}`}>Profile <span aria-hidden="true">↗</span></a>}
-              </div>
+        {members.map(({ name = 'Anonymous', title, url, statement }) => (
+            <li class="person-card panel">
               <h3 class="item-title">{name}</h3>
-              {title && <p>{title}</p>}
-              {status !== 'current' && url && <p><a href={url} aria-label={`Profile for ${name}`}>Profile <span aria-hidden="true">↗</span></a></p>}
+              {title && <p class="meta">{title}</p>}
               {statement && <p>{statement}</p>}
+              {/* One profile link per person, always at the foot of the card. */}
+              {url && <p class="person-link meta"><a href={url} aria-label={`${siteName(url)} profile of ${name}`}>{siteName(url)} <span aria-hidden="true">↗</span></a></p>}
             </li>
         ))}
       </ul>
