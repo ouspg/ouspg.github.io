@@ -29,7 +29,7 @@ function mentionedCourses(clause: string, names: Course[], codes: Set<string>, r
 
   for (const token of clause.toUpperCase().match(/\b[A-Z0-9]+\b/g) ?? []) {
     const former = rules.formerCodes.get(token);
-    if (former) matches.add(former);
+    if (former && codes.has(former)) matches.add(former);
     else if (codes.has(token)) matches.add(token);
   }
   return matches;
@@ -69,12 +69,12 @@ function* qualificationClauses(qualifications: string) {
 
 export function prerequisites(to: string, qualifications: string, catalogue: readonly Course[], rules: Rules) {
   const codes = new Set(catalogue.map(course => course.code));
-  const names = [...catalogue, ...rules.aliases.filter(alias => alias.to === to)
+  const names = [...catalogue, ...rules.aliases.filter(alias => alias.to === to && codes.has(alias.from))
     .map(alias => ({ code: alias.from, title: alias.name }))];
   const connections = new Map<string, Connection>();
   for (const { clause, kind, evidence } of qualificationClauses(qualifications)) {
     for (const from of mentionedCourses(clause, names, codes, rules)) {
-      if (!codes.has(from) || from === to) throw new Error(`Invalid course connection ${from} → ${to}`);
+      if (from === to) throw new Error(`Invalid course connection ${from} → ${to}`);
       const previous = connections.get(from);
       connections.set(from, {
         from, kind: mergeKinds(previous?.kind ?? 'listed', kind),

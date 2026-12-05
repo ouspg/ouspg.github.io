@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { peppiGet } from './api';
-import { courseIds, formerCodes, type Degree } from './config';
+import { courseCodes, formerCodes, type Degree } from './config';
 import type { Programme } from './programme';
 
 const nodeSchema = z.object({
@@ -35,7 +35,7 @@ export function readTimetable(roots: z.infer<typeof planSchema>, programme: Prog
   const recordIds = new Map<string, string>();
   for (const node of coursesOnPath(root, pathId)) {
     const code = formerCodes.get(node.code) ?? node.code;
-    if (!Object.hasOwn(courseIds, code)) continue;
+    if (!courseCodes.has(code)) continue;
 
     // A former code can supply a placement, but its record ID opens the retired syllabus.
     if (node.code === code) {
@@ -56,7 +56,6 @@ export function readTimetable(roots: z.infer<typeof planSchema>, programme: Prog
     }
     placements.set(code, semesters);
   }
-  if (![...placements.values()].some(semesters => semesters.length > 0)) throw new Error(`No selected courses scheduled in Peppi plan ${planId}`);
   return { programme, placements, recordIds };
 }
 

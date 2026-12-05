@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { peppiGet } from './api';
 import { studyPathName, type ProgrammeSelection } from './config';
+import { lookupCourseId } from './course';
 
 const id = z.string().min(1);
 const programmes = z.array(z.object({
@@ -17,7 +18,9 @@ function onlyMatch<T>(matches: T[], description: string): T {
 }
 
 export async function fetchProgramme(selection: ProgrammeSelection, period: string) {
-  const candidates = await peppiGet(`programme/course/${selection.anchorCourseId}`, period, programmes);
+  const anchorId = await lookupCourseId(selection.anchorCourseCode, period);
+  if (!anchorId) throw new Error(`Missing Peppi programme anchor ${selection.anchorCourseCode} for ${period}`);
+  const candidates = await peppiGet(`programme/course/${anchorId}`, period, programmes);
   const name = `${selection.finnishName} ${period}`;
   // The same anchor can appear in both the domestic and international programmes.
   const programme = onlyMatch(

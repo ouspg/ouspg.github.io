@@ -1,7 +1,8 @@
 import { afterEach, expect, test, vi } from 'vite-plus/test';
 import fixture from './fixtures/peppi.json';
-import { prerequisiteRules, programmeSelection } from '../src/lib/peppi/config';
-import { fetchCourse } from '../src/lib/peppi/course';
+import { loadCatalogue } from '../src/lib/peppi/catalogue';
+import { courseCodes, prerequisiteRules, programmeSelection } from '../src/lib/peppi/config';
+import { fetchCourse, lookupCourseId } from '../src/lib/peppi/course';
 import { prerequisites } from '../src/lib/peppi/prerequisites';
 import { fetchProgramme } from '../src/lib/peppi/programme';
 import { fetchTimetable } from '../src/lib/peppi/timetable';
@@ -20,16 +21,75 @@ function serve(records: Record<string, unknown>) {
 
 afterEach(() => vi.unstubAllGlobals());
 
+function searchHit(code: string, id: string) {
+  return { code, learningUnitId: id, type: 'COURSE_UNIT' };
+}
+
+const anchor = {
+  'lu/units/IC00AK16/COURSE_UNIT': { learningUnits: [searchHit('IC00AK16', '35025')], numberOfAllMatchedRows: 1 },
+};
+
+test('requires a unique exact course code and allows unpublished courses', async () => {
+  const path = 'lu/units/IC00BE87/COURSE_UNIT';
+  const exact = searchHit('IC00BE87', '123');
+  const other = searchHit('AYIC00BE87', '456');
+  for (const [hits, expected] of [[[], undefined], [[other], undefined], [[other, exact], '123']] as const) {
+    serve({ [path]: { learningUnits: hits, numberOfAllMatchedRows: hits.length } });
+    expect(await lookupCourseId('IC00BE87', period)).toBe(expected);
+  }
+  serve({ [path]: { learningUnits: [exact, { ...exact, learningUnitId: '789' }], numberOfAllMatchedRows: 2 } });
+  await expect(lookupCourseId('IC00BE87', period)).rejects.toThrow('Ambiguous');
+  serve({});
+  await expect(lookupCourseId('IC00BE87', period)).rejects.toThrow('HTTP 404');
+});
+
 test('discovers the period-specific domestic programme and Cyber Security path', async () => {
-  serve({ 'programme/course/35025': fixture.programmes, 'accomplishment-plan/list/52545': fixture.plans });
+  serve({ ...anchor, 'programme/course/35025': fixture.programmes, 'accomplishment-plan/list/52545': fixture.plans });
   expect(await fetchProgramme(programmeSelection[1], period)).toEqual(programme);
 });
 
 test('rejects missing and ambiguous Cyber Security plans', async () => {
   for (const plans of [[], [...fixture.plans, ...fixture.plans]]) {
-    serve({ 'programme/course/35025': fixture.programmes, 'accomplishment-plan/list/52545': plans });
+    serve({ ...anchor, 'programme/course/35025': fixture.programmes, 'accomplishment-plan/list/52545': plans });
     await expect(fetchProgramme(programmeSelection[1], period)).rejects.toThrow('Expected one Cyber Security plan');
   }
+});
+
+test('publishes a registered course when its details and later its semester become available', async () => {
+  const code = 'IC00BE87';
+  const date = new Date('2026-12-05T00:00:00Z');
+  const records: Record<string, unknown> = {};
+  for (const selected of courseCodes) {
+    records[`lu/units/${selected}/COURSE_UNIT`] = { learningUnits: [], numberOfAllMatchedRows: 0 };
+  }
+  for (const selection of programmeSelection) {
+    const anchorCode = selection.anchorCourseCode;
+    const id = selection.degree;
+    records[`lu/units/${anchorCode}/COURSE_UNIT`] = { learningUnits: [searchHit(anchorCode, anchorCode)], numberOfAllMatchedRows: 1 };
+    records[`programme/course/${anchorCode}`] = [{
+      learningUnitId: id, type: 'PROGRAMME', name: { valueFi: `${selection.finnishName} ${period}` },
+    }];
+    records[`accomplishment-plan/list/${id}`] = [{
+      accomplishmentPlanId: id, specialisationOptionId: id, name: { valueEn: 'Cyber Security' },
+    }];
+    const child = { id: anchorCode, type: 'COURSE_UNIT', code: anchorCode, accomplishmentPlanSemesterList: [5], learningPathIds: [id], children: [] };
+    records[`accomplishment-plan/plan/${id}`] = [{ ...child, id, type: 'PROGRAMME', children: [child] }];
+    records[`course/${anchorCode}`] = { ...fixture.course, code: anchorCode, id: anchorCode, contentList: [] };
+    records[`realizations/past/course/${anchorCode}`] = [];
+  }
+  serve(records);
+  const read = async () => (await loadCatalogue(date)).courses.find(course => course.code === code);
+  expect(await read()).toBeUndefined();
+  records[`lu/units/${code}/COURSE_UNIT`] = { learningUnits: [searchHit(code, '123')], numberOfAllMatchedRows: 1 };
+  records['course/123'] = { ...fixture.course, code, id: '123', name: { valueEn: null } };
+  expect(await read()).toBeUndefined();
+  records['course/123'] = { ...fixture.course, code, id: '123', name: { valueEn: 'Upcoming course' } };
+  records['realizations/past/course/123'] = [];
+  expect(await read()).toMatchObject({ title: 'Upcoming course', credits: 5, degree: 'MSc', semesters: [] });
+  const root = fixture.timetable[0]!;
+  const child = { ...root.children[0]!, code, id: '123', learningPathIds: ['MSc'], accomplishmentPlanSemesterList: [0, 5] };
+  records['accomplishment-plan/plan/MSc'] = [{ ...root, id: 'MSc', learningPathIds: ['MSc'], children: [child] }];
+  expect(await read()).toMatchObject({ semesters: [{ year: 1, term: 'Spring', credits: 5, degree: 'MSc' }] });
 });
 
 test('loads the selected course and validates its identity and fields', async () => {
@@ -106,9 +166,9 @@ test('preserves qualified wording and resets a list heading at a paragraph break
   ]);
 });
 
-test('rejects ambiguous titles, self-references and dangling aliases', () => {
+test('rejects ambiguous titles and self-references, and skips unpublished prerequisites', () => {
   const ambiguous = [...courses, { code: 'M103', title: 'Algebra' }];
   expect(() => prerequisites('M201', 'Algebra', ambiguous, rules)).toThrow('Ambiguous prerequisite');
   expect(() => prerequisites('M101', 'M101', courses, rules)).toThrow('Invalid course connection');
-  expect(() => prerequisites('M201', 'OLD101', [], rules)).toThrow('Invalid course connection');
+  expect(prerequisites('M201', 'OLD101', [], rules)).toEqual([]);
 });

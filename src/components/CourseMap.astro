@@ -27,7 +27,7 @@ const width = Math.max(columns.length, unscheduled.length) * gap + 12;
 const positions = columns.flatMap(({ entries }, column) => entries.map((entry, row) => ({
   ...entry, x: column * gap + 24, y: row * (cardHeight + 20) + 67,
 })));
-const archiveY = Math.max(...positions.map(n => n.y)) + cardHeight + 55;
+const archiveY = Math.max(0, ...positions.map(n => n.y + cardHeight)) + 55;
 positions.push(...unscheduled.map((course, column) =>
   ({ course, credits: course.credits, x: column * gap + 24, y: archiveY + 27 })));
 const height = archiveY + cardHeight + 78;
@@ -49,10 +49,10 @@ const initial = courses.find(course => course.code === initialMapCourse)?.code ?
 ---
 <section class="wrap section" aria-labelledby="course-map-heading" id="course-map">
   <h2 id="course-map-heading" class="section-title">Course pathways</h2>
-  <p class="map-intro">Trace a course back to its prerequisites or forward to the courses it prepares you for. The columns follow Peppi’s {period.replace('-', '–')} {studyPathName} study plans.</p>
+  <p class="map-intro">The map below shows the courses in the {studyPathName} curriculum and how do they connect. It is automatically updated based on the data in Peppi. Each course is placed in the semester in which the plan recommends taking it. A line between two courses means that the first prepares students for the second. Select a course to highlight its connections and see its details below the map.</p>
   <div class="course-atlas">
     <div class="atlas-toolbar">
-      <small>Drag to pan · Select a course to trace its links</small>
+      <small>Select a course to see more information and how it relates to other courses.</small>
       <div class="atlas-controls" aria-label="Map zoom">
         <button type="button" class="control" data-zoom="out" aria-label="Zoom out">−</button>
         <output data-scale aria-label="Map scale">100%</output>
@@ -72,7 +72,7 @@ const initial = courses.find(course => course.code === initialMapCourse)?.code ?
           <svg class="atlas-wires" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
             <defs>
               <marker id="course-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-                <polygon points="0,0 8,4 0,8" fill="var(--atlas-accent)" />
+                <polygon points="0,0 8,4 0,8" fill="var(--accent)" />
               </marker>
             </defs>
             {edges.map(e => <path d={e.path} data-from={e.from} data-to={e.to} data-kind={e.kind} />)}

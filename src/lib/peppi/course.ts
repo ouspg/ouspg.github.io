@@ -1,12 +1,30 @@
 import { z } from 'zod';
 import { peppiGet } from './api';
 
+const searchSchema = z.object({
+  learningUnits: z.array(z.object({
+    learningUnitId: z.string().min(1), code: z.string(), type: z.string(),
+  })),
+  numberOfAllMatchedRows: z.number().int().nonnegative(),
+});
+
+export async function lookupCourseId(code: string, period: string) {
+  const result = await peppiGet(`lu/units/${encodeURIComponent(code)}/COURSE_UNIT`, period, searchSchema);
+  if (result.learningUnits.length < result.numberOfAllMatchedRows) {
+    throw new Error(`Incomplete Peppi search results for ${code}`);
+  }
+  const matches = result.learningUnits.filter(unit => unit.code === code && unit.type === 'COURSE_UNIT');
+  const ids = new Set(matches.map(unit => unit.learningUnitId));
+  if (ids.size > 1) throw new Error(`Ambiguous Peppi course code ${code}`);
+  return ids.values().next().value;
+}
+
 const english = z.object({ valueEn: z.string().nullable() });
 const courseSchema = z.object({
   id: z.string().min(1),
   code: z.string().min(1),
-  name: z.object({ valueEn: z.string().trim().min(1) }),
-  credits: z.number().nonnegative(),
+  name: z.object({ valueEn: z.string().trim().nullish() }),
+  credits: z.number().nonnegative().nullish(),
   contentList: z.array(z.object({ title: english, content: english })),
 });
 
