@@ -1,0 +1,43 @@
+---
+import { careerTitles, careerTitlesChecked } from '../data/career-titles';
+
+// The cloud is laid out at build time. Words go largest first along an elliptical spiral
+// and stop at the first spot where they overlap nothing. Letter widths (in em) slightly
+// overestimate Geist semibold, so words come close but never touch.
+const em = (text: string) => [...text].reduce((sum, ch) =>
+  sum + (' il'.includes(ch) ? 0.28 : 'frt'.includes(ch) ? 0.43 : 'mw'.includes(ch) ? 0.87 : /[A-Z]/.test(ch) ? 0.7 : 0.6), 0);
+const words = [...careerTitles].sort((a, b) => b.count - a.count);
+const most = Math.sqrt(words[0]?.count ?? 1);
+const placed: { title: string; count: number; size: number; x: number; y: number; w: number; h: number }[] = [];
+for (const { title, count } of words) {
+  const size = 24 + 40 * (Math.sqrt(count) - 1) / Math.max(1, most - 1);
+  const w = em(title) * size + 6;
+  const h = size * 1.05;
+  for (let t = 0; ; t += 0.02) {
+    const x = 5 * t * Math.cos(t);
+    const y = 2.5 * t * Math.sin(t);
+    if (placed.every(p => Math.abs(p.x - x) * 2 >= p.w + w || Math.abs(p.y - y) * 2 >= p.h + h)) {
+      placed.push({ title, count, size, x, y, w, h });
+      break;
+    }
+  }
+}
+const left = Math.min(...placed.map(p => p.x - p.w / 2));
+const top = Math.min(...placed.map(p => p.y - p.h / 2));
+const width = Math.max(...placed.map(p => p.x + p.w / 2)) - left;
+const height = Math.max(...placed.map(p => p.y + p.h / 2)) - top;
+const total = careerTitles.reduce((sum, { count }) => sum + count, 0);
+const checked = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(careerTitlesChecked));
+const round = (n: number) => Math.round(n * 10) / 10;
+---
+<figure class="career-titles" aria-labelledby="career-titles-caption">
+  <svg viewBox={[left, top, width, height].map(round).join(' ')} role="img" aria-labelledby="career-titles-desc">
+    <desc id="career-titles-desc">{words.map(({ title, count }) => `${title} (${count})`).join(', ')}</desc>
+    {placed.map(({ title, count, size, x, y }) => (
+      <text x={round(x)} y={round(y)} font-size={round(size)} class={count >= 5 ? 'lead' : count === 1 ? 'minor' : undefined}>
+        <title>{title} · {count}</title>{title}
+      </text>
+    ))}
+  </svg>
+  <figcaption id="career-titles-caption">Job titles of the {total} OUSPG alumni who list one on LinkedIn, {checked}. Similar roles are grouped, and larger type indicates more people in a group.</figcaption>
+</figure>

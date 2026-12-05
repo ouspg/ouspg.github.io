@@ -57,7 +57,37 @@
   background-color: var(--accent-tint);
 }
 
-/* Career word cloud. Its palette and typefaces match the SVG it frames. */
+/* Career titles figure. The cloud itself is laid out in CareerTitles.astro. */
+.career-titles {
+  margin: var(--space-4) 0 var(--space-6);
+}
+.career-titles svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--line);
+  font-family: var(--font-body);
+  font-weight: var(--weight-semibold);
+}
+.career-titles text {
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.career-titles text.lead {
+  fill: var(--accent);
+}
+.career-titles text.minor {
+  fill: var(--ink-muted);
+}
+.career-titles figcaption {
+  margin-top: var(--space-2);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+/* Previous image version of the word cloud, commented out with its markup in studying-intro.mdx.
 .career-title-cloud {
   --cloud-paper: #faf8f3;
   --cloud-ink: #183542;
@@ -101,3 +131,4 @@
 .career-title-cloud figcaption p {
   margin: 0;
 }
+*/

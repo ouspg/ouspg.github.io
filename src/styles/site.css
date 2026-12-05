@@ -2,8 +2,8 @@
  * Site-wide styles: design tokens, base elements, shared patterns and site chrome.
  *
  * Component stylesheets take every colour, font, size and spacing value from the
- * tokens below. A component with a palette of its own (course map, alumni cards,
- * career word cloud) declares it once as custom properties on its root element.
+ * tokens below. A component with a palette of its own (alumni cards) declares it
+ * once as custom properties on its root element.
  *
  * Breakpoints (media queries cannot read custom properties):
  *   640px  single-column content
@@ -37,15 +37,12 @@
   --text-md: 1.125rem;
   --text-lg: 1.25rem;
   --text-section: clamp(1.5rem, 3vw, 2rem);
-  --text-page: clamp(1.375rem, 4vw, 1.75rem);
 
-  --weight-light: 300;
   --weight-regular: 400;
   --weight-medium: 450;
   --weight-semibold: 550;
   --weight-bold: 600;
 
-  --leading-tight: 1.1;
   --leading-heading: 1.3;
   --leading-body: 1.5;
 
@@ -66,7 +63,6 @@
   /* Above the first block of a page */
   --space-page: clamp(1.25rem, 3vw, 2.5rem);
   /* Between a page title and its content */
-  --space-block: clamp(1.25rem, 3vw, 2rem);
   /* Between sections, and between wide columns */
   --space-section: clamp(2.5rem, 5vw, 4rem);
 
@@ -169,7 +165,8 @@ a:where([href]):hover {
 }
 
 /* Heading levels, largest first */
-.section-title {
+.section-title,
+.page-title {
   margin: 0 0 var(--space-4);
   color: var(--ink);
   font: var(--weight-semibold) var(--text-section)/var(--leading-heading) var(--font-heading);
@@ -354,19 +351,8 @@ a:where([href]):hover {
 .page-intro {
   margin-top: var(--space-page);
 }
-.page-title {
-  margin: 0;
-  padding-left: var(--space-4);
-  border-left: var(--rule-accent);
-  font: var(--weight-light) var(--text-page)/var(--leading-tight) var(--font-heading);
-  letter-spacing: var(--tracking-snug);
-  text-transform: uppercase;
-}
 .page-title strong {
-  font-weight: var(--weight-bold);
-}
-.page-body {
-  margin-top: var(--space-block);
+  font-weight: inherit;
 }
 
 /* Site footer */
