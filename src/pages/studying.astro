@@ -10,26 +10,34 @@ const intro = await getEntry('sections', 'studying-intro');
 if (!intro) throw new Error('Missing content section: studying-intro');
 const { Content: StudyingIntro } = await render(intro);
 const catalogue = await getCatalogue();
+// Courses stay in title order within a level, with discontinued ones last.
+const coursesFor = (degree: string) => catalogue.courses
+  .filter(course => course.degree === degree)
+  .sort((a, b) => Number(a.discontinued) - Number(b.discontinued));
 const courseGroups = [
-  { level: 'Bachelor’s level', courses: catalogue.courses.filter(course => course.degree === 'BSc') },
-  { level: 'Master’s level', courses: catalogue.courses.filter(course => course.degree === 'MSc') },
+  { level: 'Bachelor’s level', courses: coursesFor('BSc') },
+  { level: 'Master’s level', courses: coursesFor('MSc') },
 ];
 ---
 
 <SiteLayout title="Studying · OUSPG" description="Explore cyber security studies at Oulu and browse courses by degree level.">
   <div class="wrap teaching-layout">
+    <section class="study-overview prose" aria-labelledby="study-title">
+      <h1 id="study-title" class="section-title">{intro.data.title}</h1>
+      <StudyingIntro />
+    </section>
     <nav class="course-directory panel" aria-labelledby="courses-title">
-      <h2 id="courses-title" class="item-title">Course directory</h2>
+      <h2 id="courses-title" class="item-title">Our courses</h2>
       <p class="meta">Course links open the Peppi study guide in a new tab.</p>
       {courseGroups.map(({ level, courses }) => (
         <section class="course-group">
           <h3>{level} ({courses.length})</h3>
           <ul>
-            {courses.map(({ title, href, discontinued }) => (
+            {courses.map(({ title, href, code, credits, discontinued }) => (
               <li>
                 <a href={href} target="_blank" rel="noopener">
-                  <span class="course-name">{title}{discontinued && <small>Discontinued</small>}</span>
-                  <span aria-hidden="true">↗</span>
+                  <span class="course-name">{title}</span>
+                  <small>{code} · {credits} cr{discontinued && ' · Discontinued'}</small>
                 </a>
               </li>
             ))}
@@ -37,10 +45,6 @@ const courseGroups = [
         </section>
       ))}
     </nav>
-    <section class="study-overview prose" aria-labelledby="study-title">
-      <h1 id="study-title" class="section-title">{intro.data.title}</h1>
-      <StudyingIntro />
-    </section>
   </div>
   <CourseMap {catalogue} />
 </SiteLayout>

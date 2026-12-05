@@ -1,6 +1,6 @@
 .teaching-layout {
   display: grid;
-  grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
   align-items: start;
   gap: var(--space-section);
   margin-block: var(--space-page) var(--space-section);
@@ -31,23 +31,19 @@
   border-top: 1px solid var(--line);
 }
 .course-directory a {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-3);
+  display: block;
   padding-block: var(--space-2);
   font-size: var(--text-sm);
   text-decoration: none;
 }
-.course-directory a:hover {
+.course-directory a:hover .course-name {
   text-decoration: underline;
 }
-.course-directory a [aria-hidden] {
-  color: var(--accent);
-}
-.course-name small {
+.course-directory small {
   display: block;
   color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Overview */

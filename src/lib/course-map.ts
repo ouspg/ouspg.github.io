@@ -44,6 +44,11 @@ function initialize(map: HTMLElement) {
     output.value = Math.round(scale * 100) + '%';
   }
 
+  function fit() {
+    zoom(Math.min(viewport.clientWidth / plane.offsetWidth, viewport.clientHeight / plane.offsetHeight), 0, 0);
+    viewport.scrollTo(0, 0);
+  }
+
   picker.addEventListener('change', () => {
     select(picker.value);
     const node = nodes.find(n => n.dataset['code'] === picker.value);
@@ -54,10 +59,8 @@ function initialize(map: HTMLElement) {
   for (const button of map.querySelectorAll<HTMLButtonElement>('[data-zoom]')) {
     button.addEventListener('click', () => {
       const action = button.dataset['zoom'];
-      if (action === 'fit') {
-        zoom(Math.min(viewport.clientWidth / plane.offsetWidth, viewport.clientHeight / plane.offsetHeight), 0, 0);
-        viewport.scrollTo(0, 0);
-      } else zoom(action === 'in' ? scale * 1.25 : scale / 1.25);
+      if (action === 'fit') fit();
+      else zoom(action === 'in' ? scale * 1.25 : scale / 1.25);
     });
   }
   viewport.addEventListener('wheel', event => {
@@ -82,5 +85,5 @@ function initialize(map: HTMLElement) {
     viewport.classList.remove('dragging');
   });
   select(picker.value);
-  zoom(Math.max(0.9, Math.min(1, viewport.clientWidth / plane.offsetWidth)), 0, 0);
+  fit();
 }

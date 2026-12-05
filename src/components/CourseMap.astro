@@ -48,8 +48,8 @@ const edges = courses.flatMap(target => target.connections.map(({ from, kind }) 
 const initial = courses.find(course => course.code === initialMapCourse)?.code ?? courses[0]?.code;
 ---
 <section class="wrap section" aria-labelledby="course-map-heading" id="course-map">
-  <h2 id="course-map-heading" class="section-title">Course pathways</h2>
-  <p class="map-intro">The map below shows the courses in the {studyPathName} curriculum and how do they connect. It is automatically updated based on the data in Peppi. Each course is placed in the semester in which the plan recommends taking it. A line between two courses means that the first prepares students for the second. Select a course to highlight its connections and see its details below the map.</p>
+  <h2 id="course-map-heading" class="section-title">Course pathways and timeline</h2>
+  <p class="map-intro">The map below shows the courses in the {studyPathName} curriculum and how they connect. Each course is placed in the semester in which the plan recommends taking it. A line between two courses means that the first prepares students for the second. Select a course to highlight its connections and see its details below the map.</p>
   <div class="course-atlas">
     <div class="atlas-toolbar">
       <small>Select a course to see more information and how it relates to other courses.</small>
