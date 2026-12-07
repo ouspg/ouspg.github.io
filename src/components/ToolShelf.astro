@@ -1,0 +1,68 @@
+---
+import { themes, tools, type Theme } from '../data/tools';
+
+// The featured tool first, then the newest.
+const shelf = [...tools].sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false) || b.since - a.since || a.name.localeCompare(b.name));
+const filters = (Object.entries(themes) as [Theme, string][])
+  .map(([theme, name]) => ({ theme, name, count: tools.filter(tool => tool.theme === theme).length }))
+  .filter(({ count }) => count > 0);
+---
+
+<section class="research-tools section" aria-labelledby="tools-title">
+  <div class="tools-header">
+    <h2 id="tools-title" class="section-title">Tools</h2>
+    {/* Shown by the script below, so the page works the same without it. */}
+    <div class="tool-filter" role="group" aria-label="Show tools by theme" hidden>
+      <button type="button" class="control" aria-pressed="true" data-theme="">All <span>{tools.length}</span></button>
+      {filters.map(({ theme, name, count }) => (
+        <button type="button" class="control" aria-pressed="false" data-theme={theme}>{name} <span>{count}</span></button>
+      ))}
+    </div>
+  </div>
+  <slot />
+  <ul class="tool-grid" role="list">
+    {shelf.map(({ id, name, theme, since, summary, input, output, language, licence, source, links = [], example, featured }) => (
+      <li class:list={['tool-card panel', { featured }]} id={`tool-${id}`} data-theme={theme}>
+        <div class="tool-text">
+          <p class="tool-meta meta"><span>{themes[theme]}</span><span>Since {since}</span></p>
+          <h3 class="item-title">{name}</h3>
+          <p class="tool-summary">{summary}</p>
+          <dl class="tool-flow">
+            <dt>In</dt><dd>{input}</dd>
+            <dt>Out</dt><dd>{output}</dd>
+          </dl>
+          <p class="tool-foot meta">
+            <span>{[language, licence].filter(Boolean).join(' · ')}</span>
+            <span class="tool-links">
+              {[{ label: 'Source', href: source }, ...links].map(link => (
+                <a href={link.href} aria-label={`${name}: ${link.label}`}>{link.label} <span aria-hidden="true">↗</span></a>
+              ))}
+            </span>
+          </p>
+        </div>
+        {example && (
+          <pre class="tool-terminal" aria-label={`Example: ${name} on the command line`}><code><span class="prompt" aria-hidden="true">$ </span>{example.command}{'\n'}<samp>{example.output}</samp></code></pre>
+        )}
+      </li>
+    ))}
+  </ul>
+  <p class="tools-more meta">More projects, including course material, are on <a href="https://github.com/ouspg">GitHub</a>.</p>
+</section>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('.tool-filter');
+  const buttons = [...(filter?.querySelectorAll<HTMLButtonElement>('button') ?? [])];
+  const cards = [...document.querySelectorAll<HTMLElement>('.tool-card')];
+
+  function show(theme: string) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.getAttribute('data-theme') === theme));
+    for (const card of cards) card.hidden = theme !== '' && card.getAttribute('data-theme') !== theme;
+  }
+
+  if (filter) filter.hidden = false;
+  for (const button of buttons) button.addEventListener('click', () => show(button.getAttribute('data-theme') ?? ''));
+  // A link to a tool, such as one in a theme's projects, shows every card first so the browser can scroll to it.
+  document.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a[href^="#tool-"]')) show('');
+  });
+</script>

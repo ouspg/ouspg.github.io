@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# WebAssembly build output (the built module is src/assets/mutator.wasm)
+wasm/mutator/target/

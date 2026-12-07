@@ -350,6 +350,18 @@ a:where([href]):hover {
 .page-intro {
   margin-top: var(--space-page);
 }
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  max-width: var(--content-width);
+  margin-bottom: var(--space-4);
+}
+.page-heading .page-title {
+  margin: 0;
+}
 .page-title strong {
   font-weight: inherit;
 }

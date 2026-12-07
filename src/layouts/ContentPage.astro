@@ -12,6 +12,7 @@ const { title, description, headingSuffix } = Astro.props.frontmatter;
 <SiteLayout title={`${title} · OUSPG`} description={description}>
   <PageIntro>
     <Fragment slot="title">{title}{headingSuffix && <> <strong>{headingSuffix}</strong></>}</Fragment>
+    <slot name="title-action" slot="title-action" />
     <slot />
   </PageIntro>
 </SiteLayout>

@@ -2,6 +2,16 @@
 .people-startups {
   max-width: var(--content-width);
 }
+.people-jump {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+.people-jump + .people-section {
+  margin-top: var(--space-6);
+}
+.people-section h2 {
+  scroll-margin-block-start: var(--space-4);
+}
 .people-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
@@ -11,17 +21,52 @@
   list-style: none;
 }
 .person-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  display: grid;
+  grid-template-columns: var(--space-8) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
 }
-.person-card p {
-  margin: 0;
+.person-details {
+  overflow-wrap: anywhere;
 }
-/* The profile link sits at the foot of the card, level across a row. */
-.person-link {
-  margin-top: auto;
-  padding-top: var(--space-3);
+.person-details p {
+  margin-top: var(--space-1);
+}
+/* Initials, or an opening quote mark for an anonymous statement. */
+.person-mark {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+  background: var(--surface-subtle);
+  font: var(--weight-medium) var(--text-sm)/1 var(--font-heading);
+  letter-spacing: var(--tracking-caps);
+}
+.person-mark.quote {
+  padding-top: 0.45em;
+  font-size: 2rem;
+}
+.person-statement {
+  font-size: var(--text-sm);
+}
+.person-details :is(.person-statement, .person-link) {
+  margin-top: var(--space-2);
+}
+@media (max-width: 767px) {
+  .people-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .person-card {
+    padding: var(--space-3) 0;
+    background: transparent;
+  }
+  .person-card + .person-card {
+    border-top: 1px solid var(--line);
+  }
 }
 .people-startups .panel p {
   max-width: var(--measure);

@@ -11,36 +11,73 @@ function siteName(url: string) {
   const host = new URL(url).hostname.replace(/^www\./, '');
   return Object.entries(sites).find(([site]) => host === site || host.endsWith(`.${site}`))?.[1] ?? host;
 }
+// First and last initial, e.g. "Aava Lehtola" → "AL". A photo can later take the same square.
+function initials(name: string) {
+  const parts = name.split(/\s+/);
+  return `${parts[0]?.[0] ?? ''}${parts.length > 1 ? parts.at(-1)?.[0] ?? '' : ''}`;
+}
 
 const groups = [
   { id: 'current-members', heading: 'Current team', members: people.filter(p => p.status === 'current') },
   { id: 'alumni-and-affiliates', heading: 'Alumni and affiliates', members: people.filter(p => p.status !== 'current') },
-];
+].filter(group => group.members.length > 0);
 ---
 
-{groups.map(({ id, heading, members }) => members.length > 0 && (
-    <section class="people-section section" aria-labelledby={id}>
-      <h2 id={id} class="section-title">{heading} ({members.length})</h2>
-      <ul class="people-grid" role="list">
-        {members.map(({ name = 'Anonymous', title, url, statement }) => (
-            <li class="person-card panel">
-              <h3 class="item-title">{name}</h3>
-              {title && <p class="meta">{title}</p>}
-              {statement && <p>{statement}</p>}
-              {/* One profile link per person, always at the foot of the card. */}
-              {url && <p class="person-link meta"><a href={url} aria-label={`${siteName(url)} profile of ${name}`}>{siteName(url)} <span aria-hidden="true">↗</span></a></p>}
-            </li>
-        ))}
-      </ul>
-    </section>
+{groups.length > 1 && (
+  <p class="people-jump"><a href="#alumni-and-affiliates">Jump to alumni and affiliates</a></p>
+)}
+
+{groups.map(({ id, heading, members }) => (
+  <section class="people-section section" aria-labelledby={id}>
+    <h2 id={id} class="section-title" tabindex="-1">{heading} ({members.length})</h2>
+    <ul class="people-grid" role="list">
+      {members.map(({ name, title, url, statement }) => (
+        <li class="person-card">
+          <span class:list={['person-mark', { quote: !name }]} aria-hidden="true">{name ? initials(name) : '“'}</span>
+          <div class="person-details">
+            <h3 class="item-title">{name ?? 'Anonymous'}</h3>
+            {title ? <p class="meta">{title}</p> : <p class="meta person-status">Alumni</p>}
+            {statement && <p class="person-statement">{statement}</p>}
+            {url && <p class="person-link meta"><a href={url} aria-label={`${siteName(url)} profile of ${name ?? 'Anonymous'}`}>{siteName(url)} <span aria-hidden="true">↗</span></a></p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
 ))}
 
-<script>
-  for (const list of document.querySelectorAll('.people-section .people-grid')) {
-    // The undrawn cards stay at the front of their own list.
-    for (let remaining = list.children.length; remaining > 1; remaining--) {
-      const card = list.children.item(Math.floor(Math.random() * remaining));
-      if (card) list.append(card);
+<script is:inline>
+  // Inline, so it runs as soon as the lists exist and the first paint is already shuffled.
+  (() => {
+    const lists = [...document.querySelectorAll('.people-section .people-grid')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const easing = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
+
+    function shuffle() {
+      for (const list of lists) {
+        // The undrawn cards stay at the front of their own list.
+        for (let remaining = list.children.length; remaining > 1; remaining--) {
+          const card = list.children.item(Math.floor(Math.random() * remaining));
+          if (card) list.append(card);
+        }
+      }
     }
-  }
+    shuffle();
+    document.querySelector('[data-shuffle]')?.addEventListener('click', () => {
+      const cards = lists.flatMap(list => [...list.children]);
+      const before = cards.map(card => card.getBoundingClientRect());
+      shuffle();
+      if (still.matches) return;
+      cards.forEach((card, i) => {
+        const start = before[i];
+        if (!start) return;
+        const to = card.getBoundingClientRect();
+        const shift = `translate(${start.left - to.left}px, ${start.top - to.top}px)`;
+        card.animate([
+          { opacity: 1, transform: shift },
+          { opacity: 1, transform: 'none' },
+        ], { duration: 500, delay: i * 12, easing, fill: 'backwards' });
+      });
+    });
+  })();
 </script>

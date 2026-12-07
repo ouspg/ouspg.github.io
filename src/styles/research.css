@@ -1,0 +1,714 @@
+/* Research page: themes, the fuzzing demonstration and the tool shelf.
+   Display sizes here are specific to this page and stay out of the type scale. */
+
+.research-themes,
+.research-tools {
+  max-width: var(--content-width);
+}
+
+/* Themes: number and name, the question and text beside them, and the theme's projects by year. */
+
+.theme-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.research-theme {
+  display: grid;
+  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "head body"
+    "thread body";
+  gap: var(--space-5) clamp(var(--space-5), 4vw, var(--space-8));
+  padding-block: var(--space-7);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--space-4);
+}
+.research-theme:first-child {
+  border-top: var(--rule-accent);
+}
+.theme-head {
+  grid-area: head;
+}
+.theme-number {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--accent);
+  font: var(--weight-medium) clamp(2.5rem, 4.5vw, 3.5rem)/1 var(--font-heading);
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+.theme-body {
+  grid-area: body;
+}
+.theme-body > p:not([class]) {
+  max-width: var(--measure);
+}
+.theme-question {
+  max-width: 34ch;
+  margin-bottom: var(--space-4);
+  color: var(--ink);
+  font: var(--weight-medium) clamp(1.25rem, 2.4vw, 1.625rem)/var(--leading-heading) var(--font-heading);
+  letter-spacing: var(--tracking-snug);
+  text-wrap: balance;
+}
+.theme-thread {
+  grid-area: thread;
+}
+.theme-thread > p {
+  margin: 0 0 var(--space-3);
+}
+.theme-thread ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+/* A dot for each year, joined by a line; the latest year is filled. */
+.theme-thread li {
+  position: relative;
+  padding: 0 0 var(--space-3) var(--space-5);
+}
+.theme-thread li::before,
+.theme-thread li:not(:last-child)::after {
+  position: absolute;
+  content: "";
+}
+.theme-thread li::before {
+  left: 0;
+  top: 0.35em;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.theme-thread li:last-child::before {
+  background: var(--accent);
+}
+.theme-thread li::after {
+  left: 3px;
+  top: calc(0.35em + 7px);
+  bottom: -0.35em;
+  border-left: 1px solid var(--line-strong);
+}
+.theme-thread li > .meta {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fuzzing demonstration: a console with an input and its variants */
+
+.fuzz-demo {
+  margin: var(--space-6) 0 0;
+}
+.fuzz-console {
+  --console-muted: color-mix(in srgb, var(--paper) 62%, var(--ink));
+  --console-line: color-mix(in srgb, var(--paper) 20%, var(--ink));
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  color: var(--paper);
+  background: var(--ink);
+  font: var(--text-sm)/1.7 var(--font-mono);
+}
+.fuzz-input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--console-line);
+}
+.fuzz-input label {
+  flex: none;
+  color: var(--console-muted);
+}
+.fuzz-input input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-1) 0;
+  border: 0;
+  border-bottom: 1px dashed var(--console-muted);
+  color: inherit;
+  background: none;
+  font: inherit;
+}
+.fuzz-input :is(input, button):focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+.fuzz-input button {
+  flex: none;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--console-muted);
+  border-radius: var(--radius);
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.fuzz-input button:hover {
+  background: var(--console-line);
+}
+.fuzz-variants {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fuzz-variants li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+.fuzz-variants code {
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+  font: inherit;
+}
+.fuzz-variants mark {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 45%, var(--paper));
+}
+.fuzz-variants li > span {
+  color: var(--console-muted);
+  font-size: var(--text-xs);
+}
+.fuzz-demo figcaption {
+  max-width: var(--measure);
+  margin-top: var(--space-2);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+/* Tool shelf */
+
+.tools-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-6);
+}
+.tool-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.tool-filter[hidden] {
+  display: none;
+}
+.tool-filter .control {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+.tool-filter [aria-pressed="true"] {
+  --control-ink: var(--paper);
+  --control-border: var(--ink);
+  background: var(--ink);
+}
+.tool-filter .control span {
+  margin-left: var(--space-1);
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-3);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: var(--space-4);
+}
+.tool-card[hidden] {
+  display: none;
+}
+.tool-card:target {
+  outline: var(--rule-accent);
+  outline-offset: 2px;
+}
+.tool-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.tool-text p {
+  margin: 0;
+}
+.tool-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+.tool-meta span:last-child {
+  white-space: nowrap;
+}
+.tool-summary {
+  font-size: var(--text-sm);
+}
+/* What goes in and what comes out, as two labelled lines. */
+.tool-flow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--paper);
+  font: var(--text-xs)/1.5 var(--font-mono);
+}
+.tool-flow dt {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+}
+.tool-flow dd {
+  margin: 0;
+}
+.tool-text .tool-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.tool-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.tool-links a {
+  color: var(--ink);
+}
+.tool-links a span {
+  color: var(--accent);
+}
+.tool-card.featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5) var(--space-8);
+}
+.tool-card.featured .item-title {
+  font-size: var(--text-lg);
+}
+.tool-terminal {
+  margin: 0;
+  padding: var(--space-5);
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  color: var(--paper);
+  background: var(--ink);
+  font: var(--text-sm)/1.8 var(--font-mono);
+}
+.tool-terminal code,
+.tool-terminal samp {
+  font: inherit;
+}
+.tool-terminal .prompt {
+  color: color-mix(in srgb, var(--paper) 62%, var(--ink));
+}
+.tool-terminal samp {
+  color: color-mix(in srgb, var(--accent) 35%, var(--paper));
+}
+.tools-more {
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 767px) {
+  .research-theme {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "head" "body" "thread";
+  }
+  .theme-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+  .theme-number {
+    margin: 0;
+    font-size: 2rem;
+  }
+  .tool-card.featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .fuzz-input {
+    flex-wrap: wrap;
+  }
+  .fuzz-input input {
+    flex-basis: 100%;
+    order: 1;
+  }
+  .fuzz-input button {
+    margin-left: auto;
+  }
+  .fuzz-variants li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: var(--space-1);
+  }
+  .fuzz-variants li > span {
+    order: -1;
+  }
+}
+
+/* SVG fuzzing demonstration: the original image beside a mutant, and the round of mutants to pick from */
+
+.svg-fuzz {
+  margin: var(--space-6) 0 0;
+}
+.svg-fuzz-panel {
+  --pad: var(--space-5);
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--pad);
+  background: var(--surface);
+}
+/* On the corner of the mutant's frame, half in the panel's padding and half in the frame's, so it covers no picture. */
+.control.svg-fuzz-info {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border-radius: 50%;
+  translate: 50% -50%;
+}
+.svg-fuzz-info svg,
+.svg-fuzz-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+.control.svg-fuzz-info[aria-expanded="true"] {
+  --control-ink: var(--paper);
+  --control-border: var(--ink);
+  background: var(--ink);
+}
+.svg-fuzz-about {
+  position: absolute;
+  top: calc(var(--pad) + 1.25rem);
+  right: var(--pad);
+  z-index: 1;
+  width: min(24rem, calc(100% - 2 * var(--pad)));
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 12%, transparent);
+  font-size: var(--text-sm);
+}
+.svg-fuzz-about p {
+  margin: 0;
+}
+.svg-fuzz-about p + p {
+  margin-top: var(--space-2);
+}
+/* A raised power without opening up its line. */
+.svg-fuzz-about sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+.svg-fuzz-about .svg-fuzz-about-title {
+  margin-bottom: var(--space-3);
+  padding-right: var(--space-6);
+}
+.svg-fuzz-close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  background: none;
+  cursor: pointer;
+}
+.svg-fuzz-close:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+.svg-fuzz-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.svg-fuzz-frame {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  margin: 0;
+}
+/* Two lines are kept for the label, so a long one does not push the rest down. */
+.svg-fuzz-frame figcaption {
+  min-height: 2lh;
+  font-variant-numeric: tabular-nums;
+}
+.svg-fuzz-view {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.svg-fuzz-view img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.svg-fuzz-note {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.svg-fuzz-note strong {
+  color: var(--accent);
+  font: var(--weight-semibold) var(--text-lg)/var(--leading-heading) var(--font-heading);
+}
+.svg-fuzz-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.svg-fuzz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+/* Options are joined buttons, the chosen one filled as in the tool filter. */
+.svg-fuzz-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+.svg-fuzz-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.svg-fuzz-segments {
+  display: inline-flex;
+}
+.svg-fuzz-segments .control {
+  min-width: 2.5rem;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.svg-fuzz-segments .control:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.svg-fuzz-segments .control:not(:first-child) {
+  margin-inline-start: -1px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+/* Ten digits, the largest seed. */
+.svg-fuzz-seed.control {
+  width: 7.5rem;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+}
+.svg-fuzz-segments [aria-pressed="true"] {
+  --control-ink: var(--paper);
+  --control-border: var(--ink);
+  position: relative;
+  background: var(--ink);
+}
+/* Wide enough for both labels, so the buttons stay put when it changes to Stop. */
+.svg-fuzz-actions [data-run] {
+  min-width: 11rem;
+}
+/* Six thumbnails in a row, narrower on small screens. */
+.svg-fuzz-thumbs {
+  flex: 1 1 18rem;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 3.5rem));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Square whatever the mutant's own proportions, which a change can stretch. */
+.svg-fuzz-thumbs button {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  background: var(--paper);
+  cursor: pointer;
+}
+.svg-fuzz-thumbs button[aria-pressed="true"] {
+  outline: var(--rule-accent);
+  outline-offset: 1px;
+}
+.svg-fuzz-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* The mutator's rate against the browser's, on one linear scale. */
+.svg-fuzz-throughput {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-2);
+}
+.svg-fuzz-meter {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+.svg-fuzz-meter div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+.svg-fuzz-meter dt,
+.svg-fuzz-meter dd {
+  margin: 0;
+}
+.svg-fuzz-meter dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.svg-fuzz-meter dd > span:last-child {
+  min-width: 8rem;
+  min-height: 1lh;
+  text-align: end;
+}
+.svg-fuzz-bar {
+  flex: 1;
+  height: 0.625rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.svg-fuzz-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.6s ease-out;
+}
+.svg-fuzz-bar [data-bar="testing"] {
+  background: var(--accent);
+  transition: none;
+}
+.svg-fuzz-ratio {
+  height: 1lh;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+/* The sentence needs about 28rem on one line. Narrower, it gets two, whatever the width of the screen. */
+@container (max-width: 30rem) {
+  .svg-fuzz-ratio {
+    height: 2lh;
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svg-fuzz-bar span {
+    transition: none;
+  }
+}
+/* The counts and the changed text have room of their own, so the figure keeps its height while they change. */
+.svg-fuzz-log {
+  display: grid;
+  gap: var(--space-1);
+}
+.svg-fuzz-stats {
+  height: 1lh;
+  margin: 0;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.svg-fuzz-change {
+  display: -webkit-box;
+  height: 2lh;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.svg-fuzz-change code {
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+.svg-fuzz-change mark {
+  color: var(--paper);
+  background: var(--accent);
+}
+@media (max-width: 640px) {
+  .svg-fuzz-panel {
+    --pad: var(--space-4);
+  }
+  .control.svg-fuzz-info {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .svg-fuzz-view {
+    padding: var(--space-3);
+  }
+  .svg-fuzz-meter div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .svg-fuzz-change {
+    height: 3lh;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}

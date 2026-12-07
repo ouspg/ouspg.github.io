@@ -1,6 +1,9 @@
 <div class="wrap">
   <div class="page-intro">
-    <h1 class="page-title"><slot name="title" /></h1>
+    <div class="page-heading">
+      <h1 class="page-title"><slot name="title" /></h1>
+      <slot name="title-action" />
+    </div>
     <div class="prose"><slot /></div>
   </div>
 </div>

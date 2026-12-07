@@ -1,0 +1,11 @@
+---
+import type { ComponentProps } from 'astro/types';
+import ContentPage from './ContentPage.astro';
+
+type Props = ComponentProps<typeof ContentPage>;
+---
+
+<ContentPage {...Astro.props}>
+  <button slot="title-action" type="button" class="control" data-shuffle>Shuffle</button>
+  <slot />
+</ContentPage>
