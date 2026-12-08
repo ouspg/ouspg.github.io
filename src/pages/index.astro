@@ -1,10 +1,20 @@
 ---
 import GroupFigures from '../components/GroupFigures.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { slug, themes, type Theme } from '../data/tools';
+import research from './research.mdx?raw';
 import '../styles/home.css';
 
 const foundingYear = 1996;
 const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Europe/Helsinki' }).format(new Date());
+
+// Each question is written once, as a ResearchTheme prop on the research page.
+const questions = new Map([...research.matchAll(/\btheme="(\w+)"\s+question="([^"]+)"/g)].map(([, theme, question]) => [theme, question]));
+const researchThemes = (Object.keys(themes) as Theme[]).map((theme, i) => {
+  const question = questions.get(theme);
+  if (!question) throw new Error(`research.mdx has no question for the ${theme} theme`);
+  return { number: String(i + 1).padStart(2, '0'), name: themes[theme], href: `/research/#${slug(themes[theme])}`, question };
+});
 ---
 
 <SiteLayout
@@ -12,7 +22,10 @@ const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Europe/
   description="Oulu University Secure Programming Group researches software security and software testing at the University of Oulu in Finland."
 >
   <header class="wrap home-intro">
-    <h1 class="page-title">We break things<br /><strong>to make them better.</strong></h1>
+    <div>
+      <h1 class="page-title">We break things<br /><strong>to make them better.</strong></h1>
+      <p class="home-summary">We study how software and complex networked systems behave under unexpected conditions, and we teach cybersecurity at the University of Oulu.</p>
+    </div>
     <a class="research-counter" href="/about/">
       <strong class="research-years">{Number(year) - foundingYear}</strong>
       <span class="research-caption">years of academic research</span>
@@ -22,5 +35,21 @@ const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Europe/
       </span>
     </a>
   </header>
+  <section class="wrap section home-themes" aria-labelledby="home-themes-title">
+    <header class="home-themes-header">
+      <h2 id="home-themes-title" class="subsection-title">Research themes</h2>
+      <a href="/research/">Research and tools <span aria-hidden="true">→</span></a>
+    </header>
+    <ol role="list">
+      {researchThemes.map(({ number, name, href, question }) => (
+        <li>
+          <a href={href}>
+            <span class="meta"><span class="home-theme-number">{number}</span> {name}</span>
+            <span class="home-theme-question">{question}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
   <GroupFigures />
 </SiteLayout>

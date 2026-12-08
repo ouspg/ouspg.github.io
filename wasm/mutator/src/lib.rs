@@ -10,7 +10,9 @@
 //! with the format's own parts, as a fuzzer with a dictionary of the format would: 5 rotate, 6 scale,
 //! 7 skew, 8 mirror, 9 recolour, 10 hide, 11 fade, 12 outline, 13 animate, 14 duplicate, 15 dash,
 //! 16 fill rule, 17 gradient, 18 pattern, 19 broken reference, 20 blur, 21 distort, 22 clip,
-//! 23 path command, 24 arc, 25 reorder, 26 zoom, 27 text on path, 28 style rule. Build with `vp run wasm`.
+//! 23 path command, 24 arc, 25 reorder, 26 zoom, 27 text on path, 28 style rule, 29 translate, 30 swap fills,
+//! 31 drop shadow. The additional blind changes are 32 delete byte, 33 repeat byte and 34 delete sequence.
+//! Build with `vp run wasm`.
 
 #![no_std]
 
@@ -34,6 +36,7 @@ static mut AT: usize = 0;
 static mut SPAN: usize = 0;
 static mut AWARE: bool = false;
 static mut MOTION: bool = true;
+static mut ENABLED: u64 = u64::MAX;
 /// The seed file's view box, x, y, width and height, which every zoom is measured from. A width of 0 means none.
 static mut VIEW: [f64; 4] = [0.0; 4];
 
@@ -124,7 +127,7 @@ fn replace(start: usize, end: usize, insert: &[u8]) -> bool {
         return false;
     }
     unsafe {
-        copy(doc().add(end), doc().add(start + insert.len()), n - end);
+        if grown != n { copy(doc().add(end), doc().add(start + insert.len()), n - end); }
         copy_nonoverlapping(insert.as_ptr(), doc().add(start), insert.len());
         LEN = grown;
         AT = start;
@@ -184,6 +187,27 @@ fn bit_flip() -> bool {
 fn overlong_field() -> bool {
     let Some((start, end)) = find_run(is_word) else { return false };
     replace(start, end, &[b'A'; 239][..40 + below(200)])
+}
+
+fn delete_byte() -> bool {
+    if len() == 0 { return false; }
+    let at = below(len());
+    replace(at, at + 1, &[])
+}
+
+fn repeat_byte() -> bool {
+    let room = CAP - len();
+    if len() == 0 || room == 0 { return false; }
+    let at = below(len());
+    let copies = 1 + below(room.min(8));
+    replace(at, at, &[byte(at); 8][..copies])
+}
+
+fn delete_sequence() -> bool {
+    if len() < 2 { return false; }
+    let size = 2 + below(len().min(64) - 1);
+    let at = below(len() - size + 1);
+    replace(at, at + size, &[])
 }
 
 // SVG-aware changes.
@@ -532,12 +556,111 @@ fn mirror() -> bool {
     }))
 }
 
+fn translate() -> bool {
+    let Some(root) = root_tag() else { return false };
+    let extent = |name, default| {
+        attribute(root, name)
+            .and_then(|(start, end)| svg_number(document()[start..end].trim_ascii()))
+            .filter(|(n, unit)| *n > 0.0 && (unit.is_empty() || *unit == b"px"))
+            .map_or(default, |(n, _)| n)
+    };
+    let [_, _, w, h] = view_box(root).unwrap_or([0.0; 4]);
+    let width = if w > 0.0 { w } else { extent(b"width", 300.0) };
+    let height = if h > 0.0 { h } else { extent(b"height", 150.0) };
+    let dx = width * (f64::from(signed(6, 18)) / 100.0);
+    let dy = height * (f64::from(signed(6, 18)) / 100.0);
+    transform(|text, _, _| {
+        text.push(b"translate(").coordinate(dx).push(b" ").coordinate(dy).push(b")");
+    })
+}
+
 fn recolour() -> bool {
     let Some(tag) = find_tag() else { return false };
     let colour = pick(&COLOURS);
     set_attribute(tag, b"fill", |text| {
         text.push(colour);
     })
+}
+
+/// A literal colour, as opposed to a paint server, an inherited value, or no fill.
+fn solid_colour(value: &[u8]) -> bool {
+    if let Some(hex) = value.strip_prefix(b"#") {
+        return matches!(hex.len(), 3 | 4 | 6 | 8) && hex.iter().all(u8::is_ascii_hexdigit);
+    }
+    if value.is_empty() || value.len() > 64 { return false; }
+    if value.iter().all(u8::is_ascii_alphabetic) {
+        return ![&b"none"[..], b"currentColor", b"inherit", b"initial", b"unset", b"revert", b"transparent"]
+            .iter().any(|keyword| value.eq_ignore_ascii_case(keyword));
+    }
+    [b"rgb(".as_slice(), b"rgba(", b"hsl(", b"hsla(", b"hwb(", b"lab(", b"lch(", b"oklab(", b"oklch(", b"color("]
+        .iter().any(|prefix| value.starts_with(prefix))
+        && value.ends_with(b")")
+        && value[..value.len() - 1].iter().all(|b| b.is_ascii_alphanumeric() || b"( .,%/+-".contains(b))
+}
+
+fn next_fill(mut from: usize, root: Tag) -> Option<Range<usize>> {
+    let svg = document();
+    while let Some(offset) = svg[from..].iter().position(|&b| b == b'<') {
+        let at = from + offset;
+        from = at + 1;
+        let tag = if at == root.start { Some(root) } else { tag_at(at) };
+        let Some(tag) = tag else { continue };
+        from = tag.close + 1;
+        if let Some((start, end)) = attribute(tag, b"fill") {
+            let value = svg[start..end].trim_ascii_start();
+            let start = end - value.len();
+            if solid_colour(value.trim_ascii_end()) {
+                return Some(start..start + value.trim_ascii_end().len());
+            }
+        }
+    }
+    None
+}
+
+fn pick_fill(root: Tag, except: &[u8]) -> Option<Text> {
+    let (mut from, mut seen, mut chosen) = (0, 0, None);
+    while let Some(range) = next_fill(from, root) {
+        from = range.end;
+        if document()[range.clone()].eq_ignore_ascii_case(except) { continue; }
+        seen += 1;
+        if below(seen) == 0 { chosen = Some(range); }
+    }
+    let range = chosen?;
+    let mut colour = Text::new();
+    colour.copy(range.start, range.end);
+    Some(colour)
+}
+
+/// Exchange the actual fill values so a second swap can restore the original palette.
+fn swap_fills() -> bool {
+    let Some(root) = root_tag() else { return false };
+    let Some(a) = pick_fill(root, &[]) else { return false };
+    let a = &a.bytes[..a.len];
+    let Some(b) = pick_fill(root, a) else { return false };
+    let b = &b.bytes[..b.len];
+    let replacement = |value: &[u8]| {
+        if value.eq_ignore_ascii_case(a) { Some(b) }
+        else if value.eq_ignore_ascii_case(b) { Some(a) }
+        else { None }
+    };
+    // Check every intermediate length before touching the document.
+    let (mut from, mut size) = (0, len());
+    while let Some(range) = next_fill(from, root) {
+        from = range.end;
+        if let Some(colour) = replacement(&document()[range.clone()]) {
+            size = size - range.len() + colour.len();
+            if size > CAP { return false; }
+        }
+    }
+    from = 0;
+    while let Some(range) = next_fill(from, root) {
+        from = range.end;
+        if let Some(colour) = replacement(&document()[range.clone()]) {
+            replace(range.start, range.end, colour);
+            from = range.start + colour.len();
+        }
+    }
+    true
 }
 
 fn hide() -> bool {
@@ -717,6 +840,17 @@ fn blur() -> bool {
     })
 }
 
+/// Fractions of the shape's own bounds keep the shadow in proportion at any drawing scale.
+fn drop_shadow() -> bool {
+    let offset = pick(&[&b".04"[..], b".08", b".12"]);
+    define(b"filter", |text, id| {
+        text.push(b"<filter id=\"fz").number(id);
+        text.push(b"\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\" primitiveUnits=\"objectBoundingBox\">");
+        text.push(b"<feDropShadow dx=\"").push(offset).push(b"\" dy=\"").push(offset);
+        text.push(b"\" stdDeviation=\".035\" flood-opacity=\".65\"/></filter>");
+    })
+}
+
 /// Noise that pushes the element's pixels aside.
 fn distort() -> bool {
     let frequency = pick(&[&b"0.01"[..], b"0.03", b"0.08"]);
@@ -823,8 +957,8 @@ fn reorder() -> bool {
 }
 
 /// The four numbers of the root's view box.
-fn view_box() -> Option<[f64; 4]> {
-    let (start, end) = attribute(root_tag()?, b"viewBox")?;
+fn view_box(root: Tag) -> Option<[f64; 4]> {
+    let (start, end) = attribute(root, b"viewBox")?;
     let mut values = [0.0; 4];
     let mut rest = document()[start..end].trim_ascii_start();
     for (i, value) in values.iter_mut().enumerate() {
@@ -959,7 +1093,7 @@ fn duplicate(from: *const [u8; CAP], to: *mut [u8; CAP], n: usize) -> usize {
 pub extern "C" fn keep_original() {
     unsafe {
         ORIGINAL_LEN = duplicate(addr_of!(DOC), addr_of_mut!(ORIGINAL), LEN);
-        VIEW = view_box().unwrap_or([0.0; 4]);
+        VIEW = root_tag().and_then(view_box).unwrap_or([0.0; 4]);
     }
 }
 
@@ -978,7 +1112,7 @@ pub extern "C" fn rollback() {
     unsafe { LEN = duplicate(addr_of!(BACK), addr_of_mut!(DOC), BACK_LEN) }
 }
 
-/// Chooses SVG-aware changes (1) or blind ones (0).
+/// Allows SVG effects alongside blind mutations (1), or blind mutations alone (0).
 #[unsafe(no_mangle)]
 pub extern "C" fn set_aware(on: i32) {
     unsafe { AWARE = on != 0 }
@@ -990,25 +1124,40 @@ pub extern "C" fn set_motion(on: i32) {
     unsafe { MOTION = on != 0 }
 }
 
-/// The first kind from a random one on that applies.
-fn first_applying(kinds: &[fn() -> bool]) -> Option<usize> {
-    let first = below(kinds.len());
-    (0..kinds.len()).map(|step| (first + step) % kinds.len()).find(|&kind| kinds[kind]())
+// The indices are the published kind numbers, including the original blind kinds at 0..5.
+const KINDS: [fn() -> bool; 35] = [
+    boundary_value, repetition, special_characters, bit_flip, overlong_field,
+    rotate, scale, skew, mirror, recolour, hide, fade, outline, animate, copy_part, dash, fill_rule, gradient,
+    pattern, broken_reference, blur, distort, clip, path_command, arc, reorder, zoom, text_on_path, style_rule,
+    translate, swap_fills, drop_shadow, delete_byte, repeat_byte, delete_sequence,
+];
+const SVG_KINDS: u64 = (1_u64 << 32) - (1 << 5);
+const ALL_KINDS: u64 = (1_u64 << KINDS.len()) - 1;
+
+/// Enable or disable a kind independently of the current mode.
+#[unsafe(no_mangle)]
+pub extern "C" fn set_enabled(kind: usize, on: i32) {
+    if kind >= KINDS.len() { return; }
+    let bit = 1_u64 << kind;
+    unsafe {
+        if on != 0 { ENABLED |= bit; } else { ENABLED &= !bit; }
+    }
 }
 
 /// Makes one change of a random kind and returns the kind, or -1 if no kind applied.
 #[unsafe(no_mangle)]
 pub extern "C" fn mutate() -> i32 {
-    let found = if unsafe { AWARE } {
-        let kinds: [fn() -> bool; 24] = [
-            rotate, scale, skew, mirror, recolour, hide, fade, outline, animate, copy_part, dash, fill_rule, gradient,
-            pattern, broken_reference, blur, distort, clip, path_command, arc, reorder, zoom, text_on_path, style_rule,
-        ];
-        first_applying(&kinds).map(|kind| kind + 5)
-    } else {
-        first_applying(&[boundary_value, repetition, special_characters, bit_flip, overlong_field])
-    };
-    found.map_or(-1, |kind| kind as i32)
+    let mode = if unsafe { AWARE } { ALL_KINDS } else { ALL_KINDS & !SVG_KINDS };
+    let mut remaining = unsafe { ENABLED } & mode;
+    while remaining != 0 {
+        // Pick uniformly from the enabled kinds. An inapplicable kind is tried only once.
+        let mut choices = remaining;
+        for _ in 0..below(choices.count_ones() as usize) { choices &= choices - 1; }
+        let kind = choices.trailing_zeros() as usize;
+        if KINDS[kind]() { return kind as i32; }
+        remaining &= !(1 << kind);
+    }
+    -1
 }
 
 /// Where the last change starts in the document, in bytes.

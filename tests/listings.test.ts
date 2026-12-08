@@ -1,6 +1,6 @@
 import { expect, test } from 'vite-plus/test';
 import type { ListingPerson } from '../src/lib/listings/config';
-import { checkBaseline } from '../src/lib/listings/baseline';
+import { checkBaseline, reviewReorder } from '../src/lib/listings/baseline';
 import { collectWorks } from '../src/lib/listings/model';
 import { repositories } from '../src/lib/listings/github/repositories';
 import { publications } from '../src/lib/listings/oulurepo/publications';
@@ -105,6 +105,26 @@ test('baseline rejects removals and reordering even during explicit updates', ()
   const additions = { publications: ['new', 'a', 'b'] };
   expect(() => checkBaseline(old, additions)).toThrow(/listings:update/);
   expect(() => checkBaseline(old, additions, true)).not.toThrow();
+});
+
+test('reorder review groups shifted neighbours and reports one-based positions', () => {
+  const old = { publications: ['a', 'b', 'c', 'd'], theses: ['x'] };
+  expect(reviewReorder(old, old)).toEqual([]);
+  expect(reviewReorder(old, { ...old, publications: ['a', 'd', 'b', 'c'] })).toEqual([
+    { listing: 'publications', from: 2, to: 3, ids: ['b', 'c'] },
+    { listing: 'publications', from: 4, to: 2, ids: ['d'] },
+  ]);
+});
+
+test('reorder review cannot approve changes to listing membership', () => {
+  const old = { publications: ['a', 'b'], theses: ['x'] };
+  const reordered = { ...old, publications: ['b', 'a'] };
+  for (const theses of [[], ['x', 'y'], ['x', 'x'], ['y']]) {
+    expect(() => reviewReorder(old, { ...reordered, theses })).toThrow();
+  }
+  expect(() => reviewReorder(old, { ...reordered, other: [] })).toThrow();
+  expect(() => reviewReorder(old, { publications: reordered.publications })).toThrow();
+  expect(() => reviewReorder({ publications: ['a', 'a'] }, { publications: ['a', 'b'] })).toThrow(/Duplicate/);
 });
 
 test('GitHub fetches only listed repositories and groups live metadata by topic', async () => {

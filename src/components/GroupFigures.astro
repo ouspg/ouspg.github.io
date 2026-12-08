@@ -3,8 +3,7 @@ import { getCatalogue } from '../lib/peppi/catalogue';
 import baseline from '../data/listings-baseline.json';
 import '../styles/group-figures.css';
 
-const { courses, capacity, checkedAt } = await getCatalogue();
-const checkedDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'Europe/Helsinki' }).format(new Date(checkedAt));
+const { courses } = await getCatalogue();
 const active = courses.filter(course => !course.discontinued);
 const bachelorCount = active.filter(course => course.degree === 'BSc').length;
 const credits = active.reduce((sum, course) => sum + course.credits, 0);
@@ -12,6 +11,10 @@ const measures = [
   { value: active.length, label: 'Active courses', detail: `${bachelorCount} bachelor’s · ${active.length - bachelorCount} master’s`, href: '/studying/#courses-title' },
   { value: credits, label: 'Available credits', detail: 'ECTS across active courses', href: '/studying/#courses-title' },
   { value: baseline.supervisedTheses.length, label: 'Supervised theses', detail: 'Browse the OuluREPO records', href: '/theses/#thesis-heading' },
+];
+const roster = [
+  { label: 'Current members', href: '/people/#current-members' },
+  { label: 'Alumni', href: '/people/#alumni-and-affiliates' },
 ];
 ---
 <section class="wrap section figures" aria-labelledby="figures-title">
@@ -28,13 +31,12 @@ const measures = [
       </a>
     ))}
   </div>
-  <div class="figures-secondary">
-    <div class="capacity">
-      <div class="capacity-heading"><strong>{capacity.total ?? '—'}</strong><h3>Estimated students to be taught per year</h3></div>
-      <p class="meta">Assumes one full run per course each year. <span>{capacity.coverage}</span> of {active.length} courses reported a seat limit for their latest completed run. Students taking multiple courses can count more than once.</p>
-      <small class="meta">Peppi · <time datetime={checkedAt}>{checkedDate}</time></small>
-    </div>
-    <div class="roster-figure"><h3>Current members</h3><span aria-label="Count pending">—</span><small class="meta">Roster pending</small></div>
-    <div class="roster-figure"><h3>Alumni</h3><span aria-label="Count pending">—</span><small class="meta">Roster pending</small></div>
+  <div class="roster">
+    {roster.map(({ label, href }) => (
+      <a class="roster-figure" href={href}>
+        <span class="figure-label">{label} <span aria-hidden="true">↗</span></span>
+        <small class="meta">Roster in preparation</small>
+      </a>
+    ))}
   </div>
 </section>

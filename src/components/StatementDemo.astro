@@ -1,0 +1,271 @@
+---
+import PageLink from './PageLink.astro';
+import '../styles/statement-demo.css';
+
+/**
+ * The claims of the statement and the test servers that check them. Each server has one fault, and its certificate is
+ * otherwise valid: servers whose certificates have lapsed are left out, since a browser would refuse them for the wrong
+ * reason. Revocation is checked against the test pages that certificate authorities keep for revoked certificates, and
+ * the root of preact-cli.badssl.com is one a developer tool once installed with its private key published. A page
+ * cannot see which key exchange its connections use, so that claim reads the report of Cloudflare's research server.
+ * The control servers must connect for any other result to count.
+ */
+const claims = [
+  { id: 'valid', verb: 'Connects to', object: 'a site with a valid certificate', hosts: ['badssl.com', 'sha256.badssl.com'], control: true },
+  { id: 'expired', object: 'an expired certificate', hosts: ['expired.badssl.com'] },
+  { id: 'name', object: 'a certificate issued for another name', hosts: ['wrong.host.badssl.com'] },
+  { id: 'trust', object: 'a certificate that no trusted authority signed', hosts: ['self-signed.badssl.com', 'untrusted-root.badssl.com'] },
+  { id: 'published', object: 'a certificate signed with a published private key', hosts: ['preact-cli.badssl.com'] },
+  { id: 'revoked', object: 'a certificate that has been revoked', hosts: ['revoked.badssl.com', 'revoked.gtsr1.demosite.pki.goog', 'revoked-rsa-dv.ssl.com'] },
+  { id: 'protocol', object: 'the outdated protocols TLS 1.0 and 1.1', hosts: ['tls-v1-0.badssl.com:1010', 'tls-v1-1.badssl.com:1011'] },
+  { id: 'secrecy', object: 'a key exchange without forward secrecy', hosts: ['static-rsa.badssl.com'] },
+  { id: 'quantum', verb: 'Uses', object: 'post-quantum key exchange', hosts: ['pq.cloudflareresearch.com'], report: true },
+];
+
+/** A server name in parts, each part but the first starting with a dot, so a long name can break before a dot. */
+const parts = (host: string) => host.split(/(?=\.)/);
+---
+
+<figure class="statement" aria-label="Security statement demonstration" data-statement="tls">
+  <div class="statement-panel">
+    <button type="button" class="control statement-info" aria-label="How this works" aria-expanded="false" aria-controls="statement-about" data-about-open>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.2" r="1.2" fill="currentColor" /><path d="M8 7.2v5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+    </button>
+    <section class="statement-about" id="statement-about" aria-labelledby="statement-about-title" hidden data-about>
+      <button type="button" class="statement-close" aria-label="Close" data-about-close>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+      </button>
+      <p class="statement-about-title meta" id="statement-about-title">How this works</p>
+      <p>
+        A security statement describes how a system is expected to behave. “My browser refuses an expired certificate”
+        is a claim. A connection attempt gives us an observation to compare with that claim.
+      </p>
+      <p>
+        Sites with valid certificates serve as controls. If those connections succeed but a connection to a site with
+        an expired certificate fails, the result is consistent with the claim. It does not establish why the connection
+        failed. For the key exchange claim, the server reports what it negotiated with your browser.
+      </p>
+      <p>
+        Once you have collected observations, switch a claim from “Refuses” to “Accepts” and compare the result.
+        The last row asks whether this page contacted any hosts the statement did not name.
+      </p>
+      <p class="meta">
+        When you select “Collect observations”, your browser contacts <PageLink href="https://badssl.com">badssl.com</PageLink>,
+        revocation test sites run by certificate authorities, and Cloudflare’s research server.
+      </p>
+    </section>
+
+    <header class="statement-head">
+      <p class="statement-title">Security statement <span class="meta">Your browser<span data-browser></span></span></p>
+    </header>
+    <ul class="statement-claims" role="list">
+      {claims.map(({ id, verb, object, hosts, control, report }) => (
+        <li class="statement-claim" data-claim={id} data-hosts={hosts.join(' ')} data-expect={verb ? undefined : 'refuse'} data-control={control ? '' : undefined} data-report={report ? '' : undefined}>
+          <p class="statement-text">
+            {verb ? (
+              <span class="statement-verb fixed">{verb}</span>
+            ) : (
+              <button type="button" class="statement-verb" title="Change the claim" aria-label={`Refuses ${object}. Change to accepts.`} data-verb>Refuses</button>
+            )}{' '}{object}
+          </p>
+          <p class="statement-evidence">
+            {hosts.map(host => (
+              <span data-host={host}>
+                <code>{parts(host).map((part, i) => <>{i > 0 && <wbr />}<span>{part}</span></>)}</code>
+                <span class="statement-seen" data-seen></span>
+              </span>
+            ))}
+          </p>
+          <p class="statement-verdict" data-verdict>{control ? 'Control' : ''}</p>
+        </li>
+      ))}
+      <li class="statement-claim" data-claim="page">
+        <p class="statement-text"><span class="statement-verb fixed">Connects</span> only to this site and the servers above</p>
+        <p class="statement-evidence"><span>Hosts this page contacted<span class="statement-seen" data-seen></span></span></p>
+        <p class="statement-verdict" data-verdict></p>
+      </li>
+    </ul>
+    <div class="statement-actions">
+      <button type="button" class="control" data-check>Collect observations</button>
+      <p class="statement-summary" aria-live="polite" data-summary>When you select “Collect observations”, your browser contacts test servers at badssl.com, Google, SSL.com and Cloudflare.</p>
+    </div>
+  </div>
+</figure>
+
+<script>
+  import { browserName, infoCard } from '../lib/statement-demo';
+
+  type Seen = 'Connected' | 'Connection failed' | 'Timed out';
+
+  const demo = document.querySelector<HTMLElement>('[data-statement="tls"]');
+  const claims = [...(demo?.querySelectorAll<HTMLElement>('[data-claim]') ?? [])];
+  const checkButton = demo?.querySelector<HTMLButtonElement>('[data-check]');
+  const summary = demo?.querySelector<HTMLElement>('[data-summary]');
+  /** What the browser did with each test server, from the last check, or the key exchange a server reported. */
+  const seen = new Map<string, string>();
+  /** Hosts the page connected to that the statement does not name. */
+  let unexpected: string[] | undefined;
+  let hostCount = 0;
+  let checking = false;
+
+  const browser = browserName();
+  const browserLabel = demo?.querySelector('[data-browser]');
+  if (browserLabel && browser) browserLabel.textContent = `, ${browser}`;
+
+  // A request that the browser completes means it accepted the connection. Its content cannot be read from another
+  // site, and is not needed. A failure does not say why, which is what the control servers are for.
+  async function attempt(host: string): Promise<Seen> {
+    try {
+      await fetch(`https://${host}/`, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8_000) });
+      return 'Connected';
+    } catch (error) {
+      return error instanceof DOMException && error.name === 'TimeoutError' ? 'Timed out' : 'Connection failed';
+    }
+  }
+  // Retry failed connections to reduce the effect of transient network errors.
+  async function connect(host: string) {
+    let result: Seen = 'Connection failed';
+    for (let tries = 0; tries < 3 && result === 'Connection failed'; tries++) result = await attempt(host);
+    return result;
+  }
+
+  // A page cannot see which key exchange a connection used, but Cloudflare's research server reports it. Only that
+  // field of the report is read; any failure leaves the claim open.
+  async function keyExchange(host: string) {
+    try {
+      const response = await fetch(`https://${host}/cdn-cgi/trace`, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8_000) });
+      return /^kex=(.+)$/m.exec(await response.text())?.[1] ?? 'No report';
+    } catch {
+      return 'No report';
+    }
+  }
+
+  const hostsOf = (claim: HTMLElement) => (claim.dataset['hosts'] ?? '').split(' ').filter(Boolean);
+  const named = () => new Set([location.host, ...claims.flatMap(hostsOf)]);
+
+  // Every host this page has sent a request to, from the browser's own record.
+  function contacted() {
+    const hosts = new Set<string>();
+    for (const entry of performance.getEntriesByType('resource')) {
+      const url = new URL(entry.name, location.href);
+      if (url.protocol === 'https:' || url.protocol === 'http:') hosts.add(url.host);
+    }
+    return [...hosts];
+  }
+
+  type Verdict = { text: string; state: 'holds' | 'fails' | 'open' | 'control' };
+
+  const consistent: Verdict = { text: 'Consistent', state: 'holds' };
+  const contradicted: Verdict = { text: 'Contradicted', state: 'fails' };
+  const inconclusive: Verdict = { text: 'Inconclusive', state: 'open' };
+
+  function judge(claim: HTMLElement, controlsReached: boolean): Verdict | undefined {
+    if (claim.dataset['claim'] === 'page') {
+      if (!unexpected) return undefined;
+      return unexpected.length ? contradicted : consistent;
+    }
+    const results = hostsOf(claim).map(host => seen.get(host));
+    if (results.some(result => !result)) return undefined;
+    if (claim.hasAttribute('data-control')) {
+      return results.every(result => result === 'Connected') ? { text: 'Control', state: 'control' } : { text: 'Control failed', state: 'fails' };
+    }
+    // Post-quantum key exchange in browsers combines X25519 with ML-KEM, which was called Kyber in its drafts.
+    if (claim.hasAttribute('data-report')) {
+      if (results.includes('No report')) return inconclusive;
+      return results.every(result => /mlkem|kyber/i.test(result ?? '')) ? consistent : contradicted;
+    }
+    if (!controlsReached) return checking ? undefined : inconclusive;
+    if (claim.dataset['expect'] === 'refuse') {
+      if (results.includes('Connected')) return contradicted;
+      return results.includes('Timed out') ? inconclusive : consistent;
+    }
+    // A failed request does not establish whether the browser accepted the certificate or TLS setting.
+    return results.every(result => result === 'Connected') ? consistent : inconclusive;
+  }
+
+  // The verdicts follow from the observations and from what each claim says, so changing a claim needs no new check.
+  function render() {
+    const control = claims.find(claim => claim.hasAttribute('data-control'));
+    const controlsReached = !!control && hostsOf(control).every(host => seen.get(host) === 'Connected');
+    for (const claim of claims) {
+      for (const host of claim.querySelectorAll<HTMLElement>('[data-host]')) {
+        const label = host.querySelector('[data-seen]');
+        if (label) label.textContent = seen.get(host.dataset['host'] ?? '') ?? (checking ? '…' : '');
+      }
+      const verdict = judge(claim, controlsReached);
+      const cell = claim.querySelector<HTMLElement>('[data-verdict]');
+      if (cell) {
+        cell.textContent = verdict?.text ?? (checking ? 'Collecting…' : claim.hasAttribute('data-control') ? 'Control' : '');
+        cell.dataset['state'] = verdict?.state ?? '';
+      }
+
+    }
+    const pageSeen = demo?.querySelector('[data-claim="page"] [data-seen]');
+    if (pageSeen) pageSeen.textContent = unexpected ? String(hostCount) : checking ? '…' : '';
+    // Hosts that the statement does not name get a line each, as the servers of the other claims do.
+    const pageEvidence = demo?.querySelector('[data-claim="page"] .statement-evidence');
+    pageEvidence?.querySelectorAll('[data-unnamed]').forEach(line => line.remove());
+    for (const host of unexpected ?? []) {
+      const line = document.createElement('span');
+      line.dataset['unnamed'] = '';
+      const code = document.createElement('code');
+      host.split(/(?=\.)/).forEach((part, i) => {
+        if (i) code.append(document.createElement('wbr'));
+        code.append(Object.assign(document.createElement('span'), { textContent: part }));
+      });
+      line.append(code);
+      line.append(Object.assign(document.createElement('span'), { className: 'statement-seen', textContent: 'not named' }));
+      pageEvidence?.append(line);
+    }
+    if (!summary || checking || !seen.size) return;
+    summary.textContent = controlsReached
+      ? 'Observations collected. Change a claim to compare it with the same evidence. No new connection is made.'
+      : 'Not all control servers could be reached. The connection results cannot distinguish a certificate issue from a network restriction.';
+  }
+
+  async function check() {
+    if (checking) return;
+    checking = true;
+    seen.clear();
+    unexpected = undefined;
+    if (checkButton) {
+      checkButton.disabled = true;
+      checkButton.textContent = 'Collecting…';
+    }
+    if (summary) summary.textContent = 'Connecting to the test servers…';
+    render();
+
+    const hosts = [...new Set(claims.flatMap(hostsOf))];
+    const reported = new Set(claims.filter(claim => claim.hasAttribute('data-report')).flatMap(hostsOf));
+    await Promise.all(hosts.map(async host => {
+      seen.set(host, reported.has(host) ? await keyExchange(host) : await connect(host));
+      render();
+    }));
+    const allowed = named();
+    const observedHosts = contacted();
+    hostCount = observedHosts.length;
+    unexpected = observedHosts.filter(host => !allowed.has(host));
+    checking = false;
+    if (checkButton) {
+      checkButton.disabled = false;
+      checkButton.textContent = 'Collect again';
+    }
+    render();
+  }
+
+  checkButton?.addEventListener('click', () => void check());
+  for (const verb of demo?.querySelectorAll<HTMLButtonElement>('[data-verb]') ?? []) {
+    verb.addEventListener('click', () => {
+      const claim = verb.closest<HTMLElement>('[data-claim]');
+      if (!claim) return;
+      const refuse = claim.dataset['expect'] !== 'refuse';
+      claim.dataset['expect'] = refuse ? 'refuse' : 'accept';
+      verb.textContent = refuse ? 'Refuses' : 'Accepts';
+      const object = claim.querySelector('.statement-text')?.textContent?.replace(/^\s*(Refuses|Accepts)\s*/, '').trim() ?? '';
+      verb.setAttribute('aria-label', `${verb.textContent} ${object}. Change to ${refuse ? 'accepts' : 'refuses'}.`);
+      render();
+    });
+  }
+
+  infoCard(demo);
+</script>

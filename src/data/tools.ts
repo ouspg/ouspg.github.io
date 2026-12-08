@@ -1,11 +1,11 @@
-// Research themes in page order, and the open-source tools the group has built.
+// Research themes in page order and selected open-source tools from OUSPG research and collaborations.
 // A tool's `since` is the year its repository began, or for Radamsa and Blab their first public commit.
 
 export const themes = {
   fuzzing: 'Fuzz testing',
+  systems: 'Systems and network security',
   ai: 'AI vulnerability research',
   quantum: 'Quantum computing',
-  systems: 'Systems and network security',
 } as const;
 
 export type Theme = keyof typeof themes;
@@ -15,13 +15,19 @@ export interface Tool {
   name: string;
   theme: Theme;
   since: number;
+  /** Editorial label for earlier or superseded work, independent of live repository metadata. */
+  historical?: boolean;
   summary: string;
   /** What the tool reads and what it gives back, a few words each. */
   input: string;
   output: string;
+  /** Used when the primary repository does not report a language. */
   language: string;
+  /** Use instead of the detected language when it reflects packaging rather than the tool. */
+  languageOverride?: string;
   licence?: string;
   source: string;
+  githubMirror?: string;
   links?: { label: string; href: string }[];
   /** A real command and its output, shown on a featured tool. */
   example?: { command: string; output: string };
@@ -40,6 +46,7 @@ export const tools: Tool[] = [
     language: 'Scheme',
     licence: 'MIT',
     source: 'https://gitlab.com/akihe/radamsa',
+    githubMirror: 'https://github.com/ouspg/radamsa',
     example: { command: 'echo "Fuzztron 2000" | radamsa --seed 4', output: 'Fuzztron 4294967296' },
     featured: true,
   },
@@ -56,7 +63,33 @@ export const tools: Tool[] = [
     source: 'https://gitlab.com/akihe/blab',
   },
   {
+    id: 'nodefuzz',
+    historical: true,
+    name: 'NodeFuzz',
+    theme: 'fuzzing',
+    since: 2013,
+    summary: 'A browser fuzzing harness that lets researchers change the test case generator or the browser under test without changing the harness.',
+    input: 'generated browser test cases',
+    output: 'browser test results',
+    language: 'JavaScript',
+    source: 'https://github.com/attekett/NodeFuzz',
+    links: [{ label: 'OUSPG fork', href: 'https://github.com/ouspg/NodeFuzz' }],
+  },
+  {
+    id: 'swissfuzz',
+    historical: true,
+    name: 'swissfuzz',
+    theme: 'fuzzing',
+    since: 2016,
+    summary: 'A Python toolkit for fuzz testing network clients and servers with sample protocol messages.',
+    input: 'sample requests and responses',
+    output: 'network test traffic',
+    language: 'Python',
+    source: 'https://github.com/ouspg/swissfuzz',
+  },
+  {
     id: 'libfuzzerfication',
+    historical: true,
     name: 'libFuzzerfication',
     theme: 'fuzzing',
     since: 2016,
@@ -69,6 +102,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'cloudfuzzer',
+    historical: true,
     name: 'Cloudfuzzer',
     theme: 'fuzzing',
     since: 2016,
@@ -97,6 +131,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'trytls',
+    historical: true,
     name: 'TryTLS',
     theme: 'systems',
     since: 2016,
@@ -109,6 +144,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'urlhandlers',
+    historical: true,
     name: 'URL handlers',
     theme: 'systems',
     since: 2016,
@@ -120,7 +156,19 @@ export const tools: Tool[] = [
     source: 'https://github.com/ouspg/urlhandlers',
   },
   {
+    id: 'cincan',
+    name: 'CinCan',
+    theme: 'systems',
+    since: 2020,
+    summary: 'Packages information security tools as Docker images so analysts can run the same tools without installing each one separately.',
+    input: 'tool definitions and Dockerfiles',
+    output: 'tested container images',
+    language: 'Python',
+    source: 'https://github.com/cincanproject/tools',
+  },
+  {
     id: 'tcsfw',
+    historical: true,
     name: 'Tcsfw',
     theme: 'systems',
     since: 2023,

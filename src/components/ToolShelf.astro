@@ -1,7 +1,9 @@
 ---
-import { themes, tools, type Theme } from '../data/tools';
+import { themes, type Theme } from '../data/tools';
+import PageLink from './PageLink.astro';
+import { getResearchTools } from '../lib/research-tools';
 
-// The featured tool first, then the newest.
+const tools = await getResearchTools();
 const shelf = [...tools].sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false) || b.since - a.since || a.name.localeCompare(b.name));
 const filters = (Object.entries(themes) as [Theme, string][])
   .map(([theme, name]) => ({ theme, name, count: tools.filter(tool => tool.theme === theme).length }))
@@ -11,7 +13,6 @@ const filters = (Object.entries(themes) as [Theme, string][])
 <section class="research-tools section" aria-labelledby="tools-title">
   <div class="tools-header">
     <h2 id="tools-title" class="section-title">Tools</h2>
-    {/* Shown by the script below, so the page works the same without it. */}
     <div class="tool-filter" role="group" aria-label="Show tools by theme" hidden>
       <button type="button" class="control" aria-pressed="true" data-theme="">All <span>{tools.length}</span></button>
       {filters.map(({ theme, name, count }) => (
@@ -21,10 +22,10 @@ const filters = (Object.entries(themes) as [Theme, string][])
   </div>
   <slot />
   <ul class="tool-grid" role="list">
-    {shelf.map(({ id, name, theme, since, summary, input, output, language, licence, source, links = [], example, featured }) => (
+    {shelf.map(({ id, name, theme, since, historical, summary, input, output, language, licence, source, githubMirror, links = [], example, featured }) => (
       <li class:list={['tool-card panel', { featured }]} id={`tool-${id}`} data-theme={theme}>
         <div class="tool-text">
-          <p class="tool-meta meta"><span>{themes[theme]}</span><span>Since {since}</span></p>
+          <p class="tool-meta meta"><span>{themes[theme]}</span><span>{historical && 'Historical · '}Since {since}</span></p>
           <h3 class="item-title">{name}</h3>
           <p class="tool-summary">{summary}</p>
           <dl class="tool-flow">
@@ -34,8 +35,8 @@ const filters = (Object.entries(themes) as [Theme, string][])
           <p class="tool-foot meta">
             <span>{[language, licence].filter(Boolean).join(' · ')}</span>
             <span class="tool-links">
-              {[{ label: 'Source', href: source }, ...links].map(link => (
-                <a href={link.href} aria-label={`${name}: ${link.label}`}>{link.label} <span aria-hidden="true">↗</span></a>
+              {[{ label: 'Source', href: source }, ...(githubMirror ? [{ label: 'GitHub mirror', href: githubMirror }] : []), ...links].map(link => (
+                <PageLink href={link.href} aria-label={`${name}: ${link.label}`}>{link.label} <span aria-hidden="true">↗</span></PageLink>
               ))}
             </span>
           </p>
@@ -46,7 +47,7 @@ const filters = (Object.entries(themes) as [Theme, string][])
       </li>
     ))}
   </ul>
-  <p class="tools-more meta">More projects, including course material, are on <a href="https://github.com/ouspg">GitHub</a>.</p>
+  <p class="tools-more meta">More projects, including course material, are on <PageLink href="https://github.com/ouspg">GitHub</PageLink>.</p>
 </section>
 
 <script>
@@ -61,7 +62,7 @@ const filters = (Object.entries(themes) as [Theme, string][])
 
   if (filter) filter.hidden = false;
   for (const button of buttons) button.addEventListener('click', () => show(button.getAttribute('data-theme') ?? ''));
-  // A link to a tool, such as one in a theme's projects, shows every card first so the browser can scroll to it.
+  // Reveal filtered cards before the browser follows a project link.
   document.addEventListener('click', event => {
     if (event.target instanceof Element && event.target.closest('a[href^="#tool-"]')) show('');
   });

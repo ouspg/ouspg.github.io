@@ -1,0 +1,234 @@
+/* The security statement demonstration on the research page: claims about the visitor's browser, checked against
+   test servers. The panel and the info card follow the fuzzing demonstration. */
+
+.statement {
+  margin: var(--space-6) 0 0;
+}
+.statement-panel {
+  --pad: var(--space-5);
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--pad);
+  background: var(--surface);
+}
+
+/* The info button sits on the panel's corner, half in its padding. */
+.control.statement-info {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border-radius: 50%;
+  translate: 50% -50%;
+}
+.statement-info svg,
+.statement-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+.control.statement-info[aria-expanded="true"] {
+  --control-ink: var(--paper);
+  --control-border: var(--ink);
+  background: var(--ink);
+}
+.statement-about {
+  position: absolute;
+  top: calc(var(--pad) + 1.25rem);
+  right: var(--pad);
+  z-index: 1;
+  width: min(26rem, calc(100% - 2 * var(--pad)));
+  max-height: calc(100% - var(--pad) - 1.25rem - var(--space-2));
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 12%, transparent);
+  font-size: var(--text-sm);
+}
+.statement-about p {
+  margin: 0;
+}
+.statement-about p + p {
+  margin-top: var(--space-2);
+}
+.statement-about .statement-about-title {
+  margin-bottom: var(--space-3);
+  padding-right: var(--space-6);
+}
+.statement-close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  background: none;
+  cursor: pointer;
+}
+.statement-close:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.statement-title {
+  margin: 0;
+  padding-right: var(--space-6);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+.statement-title .meta {
+  display: inline-block;
+  margin-left: var(--space-2);
+  font-weight: var(--weight-regular);
+  white-space: nowrap;
+}
+
+
+/* Each claim, the servers that check it with what the browser did, and the verdict. */
+.statement-claims {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  list-style: none;
+}
+.statement-claim {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content 6.5rem;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+.statement-claim + .statement-claim {
+  border-top: 1px solid var(--line);
+}
+.statement-claim p {
+  margin: 0;
+}
+.statement-verb {
+  padding: 0 var(--space-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+.statement-verb:hover {
+  border-color: var(--ink);
+}
+.statement-verb.fixed {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: auto;
+}
+/* A server a line, with room kept for what the browser did, so nothing moves when the results come in. */
+.statement-evidence {
+  display: grid;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+.statement-evidence > span {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.statement-evidence code {
+  font-family: var(--font-mono);
+}
+/* A server name breaks only before a dot, and only on a panel too narrow for it. */
+.statement-evidence code > span {
+  white-space: nowrap;
+}
+.statement-seen {
+  flex: none;
+  min-width: 4rem;
+  color: var(--ink);
+}
+/* Room for a reported key exchange such as X25519MLKEM768, below the server name if the line is too narrow. */
+.statement-claim[data-report] .statement-evidence > span {
+  flex-wrap: wrap;
+}
+.statement-claim[data-report] .statement-seen {
+  min-width: 9em;
+  min-height: 1lh;
+}
+.statement-verdict {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.statement-verdict[data-state="holds"] {
+  font-weight: var(--weight-semibold);
+}
+.statement-verdict[data-state="fails"] {
+  color: var(--accent);
+  font-weight: var(--weight-semibold);
+}
+.statement-verdict[data-state="open"],
+.statement-verdict[data-state="control"],
+.statement-verdict:not([data-state]),
+.statement-verdict[data-state=""] {
+  color: var(--ink-muted);
+}
+
+.statement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+/* Wide enough for every label, so the summary beside it stays put. */
+.statement-actions .control {
+  min-width: 11.5rem;
+}
+.statement-summary {
+  flex: 1 1 16rem;
+  min-height: 2lh;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  align-content: center;
+}
+
+/* On a narrow panel each claim takes two lines: what it says with its verdict, then its servers. */
+@container (max-width: 34rem) {
+  .statement-claim {
+    grid-template: "text verdict" "evidence evidence" / minmax(0, 1fr) 6.5rem;
+    padding: var(--space-2) var(--space-3);
+  }
+  .statement-text {
+    grid-area: text;
+  }
+  .statement-evidence {
+    grid-area: evidence;
+  }
+  .statement-verdict {
+    grid-area: verdict;
+    text-align: end;
+  }
+}
+@media (max-width: 640px) {
+  .statement-panel {
+    --pad: var(--space-4);
+  }
+  .control.statement-info {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}

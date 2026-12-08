@@ -1,19 +1,23 @@
 ---
 layout: ../layouts/ContentPage.astro
 title: Research
-description: OUSPG research themes, from fuzz testing to AI and quantum computing, and the open-source tools the group has built.
+description: OUSPG research themes, from fuzz testing to AI and quantum computing, and open-source tools associated with that research.
 ---
 
+import PageLink from '../components/PageLink.astro';
 import ResearchTheme from '../components/ResearchTheme.astro';
-import FuzzDemo from '../components/FuzzDemo.astro';
-import SvgFuzzDemo from '../components/SvgFuzzDemo.astro';
+import SvgFuzzDemo from '../components/fuzzing/SvgFuzzDemo.astro';
 import ToolShelf from '../components/ToolShelf.astro';
+import StatementDemo from '../components/StatementDemo.astro';
 import '../styles/research.css';
 
-{/* Draft copy: the theme texts are a skeleton for the researchers to confirm and extend.
-    Theme names, numbering and tools come from src/data/tools.ts. */}
+export const components = { a: PageLink };
 
-We look for the ways software and systems fail before attackers find them. Our work began in 1999 with black-box testing of protocol implementations, and it now extends to AI systems and quantum computing. We publish most of our methods as open-source tools.
+{/* Theme descriptions await researcher review. */}
+
+We study how software and networked systems behave under unexpected conditions, and how to test claims about their security. This approach grew out of our work on protocol implementations and informs our research in fuzz testing, systems and network security, AI security, and quantum computing.
+
+The [research themes](#themes-title) below are organised around the questions we investigate. The [open-source tool catalogue](#tools-title) at the end brings together software from current and earlier work.
 
 <section class="research-themes section" aria-labelledby="themes-title">
 
@@ -31,12 +35,31 @@ We look for the ways software and systems fail before attackers find them. Our w
 
 Fuzz testing feeds a program large numbers of unexpected, malformed or random inputs and watches for crashes, hangs and other failures. We began this work with the [PROTOS project](/about/#history), which tested protocol implementations as black boxes, and continued it in the Protocol Genome Project, which inferred the structure of unknown data formats from examples.
 
-Below, you can try fuzzing your own browser by feeding it altered versions of our logo, an SVG image.
+While fuzz testing originated with Barton Miller's random-input experiments in 1988, its emergence as a systematic, model-based and industrially viable methodology for discovering security vulnerabilities in communication protocol implementations can largely be attributed to the PROTOS research conducted at the University of Oulu and VTT between 1999 and 2001.
+
+The PROTOS-project concept was originally proposed by Marko Laakso, who is the founder of the Oulu University Secure Programming Group (OUSPG).
+Rauli Kaksonen described the PROTOS testing method in his [2001 licentiate thesis, *A Functional Method for Assessing Protocol Implementation Security*](https://publications.vtt.fi/pdf/publications/2001/P448.pdf). Later tools included Aki Helin’s [Radamsa](#tool-radamsa), which mutates sample inputs, and Atte Kettunen’s [NodeFuzz](#tool-nodefuzz), a browser-testing harness.
+
+Public Firefox and Chrome advisories credit Aki Helin and Atte Kettunen with findings covering more than 150 distinct CVEs. In 2010, Mozilla credited Helin with reporting [a Firefox bug triggered by malformed PNG images](https://www.mozilla.org/en-US/security/advisories/mfsa2010-41/). A [December 2011 Chrome release](https://chromereleases.googleblog.com/2011/12/stable-channel-update.html) credited both researchers: Helin found bugs in PDF and SVG parsing, and Kettunen found bugs in PDF font and cross-reference handling. In 2012, Mozilla credited Kettunen with finding [two Firefox bugs in SVG animation and filters](https://www.mozilla.org/en-US/security/advisories/mfsa2012-14/).
+
+Below, you can try fuzzing your current browser by feeding it altered versions of our logo, an SVG image.
 
 <SvgFuzzDemo />
 
-{/* The previous HTML version of the demonstration. To compare, put it in place of <SvgFuzzDemo />. */}
-{/* <FuzzDemo /> */}
+{/* FuzzDemo.astro is the text-only alternative. */}
+
+</ResearchTheme>
+<ResearchTheme theme="systems" question="What evidence tells us whether a system behaves as it should?">
+
+A TLS client should reject a server certificate that does not match the hostname it requested. [TryTLS](https://github.com/ouspg/trytls) tested that expectation across client libraries by comparing observed connection results with expected outcomes. Rauli Kaksonen’s [2024 doctoral thesis](https://oulurepo.oulu.fi/handle/11111/30662) addresses a broader question: how can others verify the security claims made about an IoT product as its software and configuration change? His prototype, [Tcsfw](https://github.com/ouspg/tcsfw), compares the claims in a product’s *security statement* with evidence from security tools. Development continues under the name [Toolsaf](https://github.com/testofthings/toolsaf).
+
+Some discrepancies become apparent only when an expected response or restriction is missing. A service may receive a request but never reply. A firewall policy may leave a service unrestricted. In [*Observing what is not there*](https://oulurepo.oulu.fi/items/62ac3e10-8ea9-452e-ac29-504ae00d9ebb), Pekka Pietikäinen describes an assessment of an operational voice over IP system. By combining interviews, documentation, network traffic and scan results, the researchers identified nine security issues. No single source revealed all nine. The [firru](https://github.com/ouspg/firru) tool applies a related idea to firewalls: it compares the intended policy with the rules deployed on each host and the traffic observed on the network.
+
+Other analysts should be able to repeat an assessment. In the [CinCan project](https://cincan.io/), the University of Oulu, JAMK University of Applied Sciences and the National Cyber Security Centre Finland worked together on repeatable methods for digital forensics. CinCan provides [analysis tools packaged in containers](https://github.com/cincanproject/tools) that analysts can combine into [pipelines](https://gitlab.com/CinCan/minion). This lets an analyst repeat the same sequence of steps on new evidence.
+
+**What can a connection attempt tell us about a security claim?** Record what happens when your browser tries to reach the test sites below. Then change one claim. Do the same observations support the revised claim?
+
+<StatementDemo />
 
 </ResearchTheme>
 <ResearchTheme theme="ai" question="How can AI systems be misled, manipulated or made to reveal what they should not?">
@@ -49,17 +72,12 @@ Machine-learning systems, and large language models in particular, bring new kin
 Quantum computers are used through cloud services, compilers and software kits, and each of these layers can fail or be attacked. Programs from different users can share the same hardware, a compiler can change what a circuit does, and results come back from machines that users cannot inspect. We study how quantum software and platforms can be tested, misused and protected.
 
 </ResearchTheme>
-<ResearchTheme theme="systems" question="Do systems behave the way their owners believe they do?">
-
-Systems often do more than their owners know: services listen where no one expects them, libraries skip certificate checks, and research datasets carry faults from the tools that made them. We build tools that measure what systems actually do and compare it with what they are meant to do.
-
-</ResearchTheme>
 </ol>
 
 </section>
 
 <ToolShelf>
 
-Our tools are open source, so that others can repeat our results and test their own systems with them. Each card shows what a tool reads and what it gives back.
+This catalogue brings together open-source tools from OUSPG research and collaborations. Some researchers continued developing their tools independently after leaving the group. Each card shows what the tool takes as input, what it produces, and where to find its source.
 
 </ToolShelf>

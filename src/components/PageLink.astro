@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+const { href, target, rel, ...attrs } = Astro.props;
+const base = Astro.site ?? Astro.url;
+const url = href ? URL.parse(href, base) : null;
+const external = /^\/research\/?$/.test(Astro.url.pathname) && url &&
+  (url.protocol === 'https:' || url.protocol === 'http:') && url.origin !== base.origin;
+---
+
+<a {...attrs} href={href} target={external ? '_blank' : target} rel={external ? [rel, 'noopener'].filter(Boolean).join(' ') : rel}><slot /></a>

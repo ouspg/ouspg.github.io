@@ -1,0 +1,201 @@
+---
+import { mutationKinds } from '../../lib/mutator';
+
+interface Props { mode: 'svg' | 'blind' }
+const { mode } = Astro.props;
+const svg = mode === 'svg';
+const title = svg ? 'SVG effects' : 'Mutation methods';
+const id = `svg-fuzz-picker-${mode}`;
+const groups = svg ? ['Transforms', 'Paint', 'Paths', 'Layers', 'Effects'] : ['Blind'];
+const kinds = mutationKinds.map(([kind, group, description], id) => ({
+  id, kind, group, description, label: kind === 'repetition' ? 'Repeat word' : kind.charAt(0).toUpperCase() + kind.slice(1),
+})).filter(({ group }) => svg === (group !== 'Blind'));
+
+function wedge(index: number, total: number) {
+  const angle = 2 * Math.PI / total;
+  const middle = index * angle - Math.PI / 2;
+  const point = (r: number, a: number) => [r * Math.cos(a), r * Math.sin(a)].map(n => n.toFixed(2)).join(' ');
+  const start = middle - angle / 2;
+  const end = middle + angle / 2;
+  return {
+    d: `M${point(112, start)} A112 112 0 0 1 ${point(112, end)} L${point(37, end)} A37 37 0 0 0 ${point(37, start)} Z`,
+    x: 78 * Math.cos(middle), y: 78 * Math.sin(middle),
+  };
+}
+---
+
+<details class="mutation-picker" id={id} data-picker={mode}>
+  <summary class="picker-heading" title={svg ? undefined : 'These methods are available in both modes.'}>
+    <svg class="picker-chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <strong>{title}</strong>
+    <span data-total>{kinds.length} of {kinds.length} selected</span>
+    {svg && <span class="picker-mode-hint">Requires SVG-aware mode</span>}
+  </summary>
+  <fieldset class="picker-options" aria-label={title}>
+    <div class="picker-tools">
+      {svg ? <label>Effect group
+        <select class="control" data-group>
+          {groups.map(group => <option>{group}</option>)}
+        </select>
+      </label> : <span class="meta">Both modes support all {kinds.length} methods.</span>}
+      <div class="picker-actions" role="group" aria-label={`Select across all ${title.toLowerCase()}`}>
+        <button type="button" class="control" data-all="true">Select all</button>
+        <button type="button" class="control" data-all="false">Clear all</button>
+      </div>
+    </div>
+    {groups.map((group, i) => {
+      const members = kinds.filter(kind => kind.group === group);
+      return <div class="picker-group" data-panel={group} hidden={i !== 0}>
+        <svg class="wheel" viewBox="-115 -115 230 230" role="group" aria-label={svg ? `${group} effects` : title}>
+          {members.map(({ id, kind, label, description }, index) => {
+            const { d, x, y } = wedge(index, members.length);
+            const lines = label === 'Text on path' ? ['Text on', 'path'] : label.split(' ');
+            const descriptionId = `svg-fuzz-description-${id}`;
+            return <g data-slice={id} data-motion={kind === 'animate' ? '' : undefined} role="button" tabindex="0"
+              aria-label={label} aria-pressed="true" aria-describedby={descriptionId}>
+              <desc id={descriptionId}>{description}</desc>
+              <path d={d} />
+              <text text-anchor="middle" dominant-baseline="central" aria-hidden="true">
+                {lines.map((line, n) => <tspan x={x} y={y + 13 * (n - (lines.length - 1) / 2)}>{line}</tspan>)}
+              </text>
+            </g>;
+          })}
+          <text class="wheel-count" text-anchor="middle" y="1" data-count aria-hidden="true">{members.length}/{members.length}</text>
+          <text class="wheel-unit" text-anchor="middle" y="16" aria-hidden="true">selected</text>
+        </svg>
+        <p class="picker-description">
+          <strong data-description-label>{members[0]?.label}</strong>
+          <span data-description-text>{members[0]?.description}</span>
+        </p>
+      </div>;
+    })}
+  </fieldset>
+</details>
+
+<script>
+  for (const picker of document.querySelectorAll<HTMLElement>('[data-picker]')) {
+    const options = picker.querySelector('fieldset')!;
+    const panels = [...picker.querySelectorAll<HTMLElement>('[data-panel]')];
+    const total = picker.querySelector<HTMLElement>('[data-total]')!;
+    const groupSelect = picker.querySelector<HTMLSelectElement>('[data-group]');
+
+    function refresh() {
+      let selected = 0;
+      let available = 0;
+      for (const panel of panels) {
+        const choices = panel.querySelectorAll('[data-slice]:not([aria-disabled="true"])');
+        const pressed = [...choices].filter(slice => slice.ariaPressed === 'true').length;
+        panel.querySelector('[data-count]')!.textContent = `${pressed}/${choices.length}`;
+        selected += pressed;
+        available += choices.length;
+      }
+      total.textContent = `${selected} of ${available} selected`;
+      picker.dispatchEvent(new Event('pickerchange', { bubbles: true }));
+    }
+
+    const sliceAt = (event: Event) => event.target instanceof Element && event.target.closest<SVGGElement>('[data-slice]');
+    function describe(slice: SVGGElement) {
+      const panel = slice.closest('[data-panel]')!;
+      panel.querySelector('[data-description-label]')!.textContent = slice.ariaLabel;
+      panel.querySelector('[data-description-text]')!.textContent = slice.querySelector('desc')!.textContent;
+    }
+    function toggle(slice: SVGGElement) {
+      if (options.disabled) return;
+      describe(slice);
+      if (slice.ariaDisabled === 'true') return;
+      slice.ariaPressed = String(slice.ariaPressed !== 'true');
+      refresh();
+    }
+    options.addEventListener('pointerover', event => {
+      const slice = sliceAt(event);
+      if (slice && !(event.relatedTarget instanceof Node && slice.contains(event.relatedTarget))) describe(slice);
+    });
+    options.addEventListener('focusin', event => {
+      const slice = sliceAt(event);
+      if (slice) describe(slice);
+    });
+    options.addEventListener('keydown', event => {
+      const slice = sliceAt(event);
+      if (!slice || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      if (!event.repeat) toggle(slice);
+    });
+    options.addEventListener('click', event => {
+      const slice = sliceAt(event);
+      if (slice) return toggle(slice);
+      const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>('[data-all]');
+      if (!button || options.disabled) return;
+      const pressed = button.dataset['all']!;
+      const changes = options.querySelectorAll(`[data-slice]:not([aria-disabled="true"]):not([aria-pressed="${pressed}"])`);
+      if (!changes.length) return;
+      for (const item of changes) item.ariaPressed = pressed;
+      refresh();
+    });
+
+    const animated = options.querySelector<SVGGElement>('[data-motion]');
+    if (animated) {
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const description = animated.querySelector('desc')!;
+      const original = description.textContent;
+      const update = () => {
+        animated.ariaDisabled = String(motion.matches);
+        description.textContent = motion.matches ? 'Animation is disabled by your reduced-motion preference.' : original;
+        if (animated.closest('[data-panel]')!.querySelector('[data-description-label]')!.textContent === animated.ariaLabel) describe(animated);
+        refresh();
+      };
+      motion.addEventListener('change', update);
+      if (motion.matches) update();
+    }
+    groupSelect?.addEventListener('change', () => {
+      for (const panel of panels) panel.hidden = panel.dataset['panel'] !== groupSelect.value;
+    });
+  }
+</script>
+
+<style is:global>
+  .mutation-picker {
+    container-type: inline-size;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-sm);
+    &[open] { padding-bottom: var(--space-3); }
+    .picker-group[hidden] { display: none; }
+    .picker-heading { display: flex; align-items: center; gap: var(--space-2); min-height: 2.5rem; padding-block: var(--space-2); list-style: none; cursor: pointer; }
+    .picker-heading::-webkit-details-marker { display: none; }
+    .picker-heading strong { font: var(--weight-semibold) var(--text-sm)/var(--leading-heading) var(--font-heading); }
+    .picker-heading [data-total] { margin-inline-start: auto; white-space: nowrap; }
+    .picker-heading span { color: var(--ink-muted); font-size: var(--text-xs); }
+    .picker-mode-hint { display: none; margin-inline-start: auto; }
+    &:has(> fieldset:disabled) .picker-mode-hint { display: inline; }
+    &:has(> fieldset:disabled) [data-total] { display: none; }
+    &:has(> fieldset:disabled) summary strong { color: var(--ink-muted); }
+    .picker-options { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .picker-options:disabled { opacity: .55; pointer-events: none; }
+    .picker-chevron { flex: 0 0 1rem; width: 1rem; height: 1rem; }
+    &[open] > summary .picker-chevron { transform: rotate(90deg); }
+    .picker-tools, .picker-tools label, .picker-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+    .picker-tools { justify-content: space-between; padding-block: var(--space-1) var(--space-2); }
+    .picker-actions { margin-inline-start: auto; }
+    .picker-tools .control { padding: var(--space-1) var(--space-2); font-size: var(--text-xs); }
+    .picker-group { display: grid; grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr); align-items: center; gap: var(--space-5); }
+    .wheel { display: block; width: 100%; }
+    .wheel g { cursor: pointer; }
+    .wheel path { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+    .wheel g text { fill: var(--paper); font: var(--weight-semibold) 12px var(--font-body); pointer-events: none; }
+    .wheel [aria-pressed="false"] path, .wheel [aria-disabled="true"] path { fill: var(--paper); stroke: var(--line-strong); }
+    .wheel [aria-pressed="false"] text, .wheel [aria-disabled="true"] text { fill: var(--ink-muted); }
+    .wheel [aria-disabled="true"] { cursor: default; opacity: .55; }
+    .wheel g:not([aria-disabled="true"]):hover path, .wheel g:focus-visible path { stroke: var(--ink); stroke-width: 3; }
+    .wheel g:focus-visible { outline: none; }
+    .wheel-count { fill: var(--ink); font: var(--weight-semibold) 18px var(--font-heading); }
+    .wheel-unit { fill: var(--ink-muted); font: 11px var(--font-body); }
+    .picker-description { max-width: 34ch; margin: 0; color: var(--ink-muted); }
+    .picker-description strong { display: block; color: var(--ink); }
+    @container (max-width: 27rem) {
+      .picker-group { grid-template-columns: 1fr; gap: var(--space-2); }
+      .wheel { width: min(15.5rem, 100%); justify-self: center; }
+      .picker-description { justify-self: center; width: 100%; min-height: 3lh; }
+    }
+  }
+</style>

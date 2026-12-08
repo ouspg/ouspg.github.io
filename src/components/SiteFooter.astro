@@ -1,4 +1,6 @@
 ---
+import PageLink from './PageLink.astro';
+
 const profiles = [
   { label: 'GitHub', url: 'https://github.com/ouspg' },
   { label: 'LinkedIn', url: 'https://linkedin.com/in/ouspg' },
@@ -12,11 +14,11 @@ const profiles = [
       <p>© {new Date().getFullYear()} OUSPG <span>University of Oulu, Finland</span></p>
       <p class="content-license">
         Original website content is licensed under
-        <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/"> CC BY-NC 4.0</a>.
+        <PageLink rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/"> CC BY-NC 4.0</PageLink>.
       </p>
     </div>
     <ul class="profiles" aria-label="Group profiles">
-      {profiles.map(({ label, url }) => <li><a href={url}>{label}</a></li>)}
+      {profiles.map(({ label, url }) => <li><PageLink href={url}>{label}</PageLink></li>)}
     </ul>
   </div>
 </footer>

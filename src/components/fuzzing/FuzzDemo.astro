@@ -1,0 +1,168 @@
+---
+import { fuzz, seeded } from '../../lib/mutate';
+
+const seed = 'GET /index.html HTTP/1.1';
+// Keep the initial examples reproducible across builds.
+const variants = fuzz(seed, 6, seeded(1996));
+---
+
+<figure class="fuzz-demo" aria-labelledby="fuzz-demo-caption">
+  <div class="fuzz-console">
+    <div class="fuzz-input">
+      <label for="fuzz-seed">Valid input</label>
+      <input id="fuzz-seed" type="text" value={seed} maxlength="60" spellcheck="false" autocomplete="off" />
+      <button type="button" data-fuzz>Fuzz again</button>
+    </div>
+    <ol class="fuzz-variants" role="list">
+      {variants.map(({ before, changed, after, kind }) => (
+        <li><code>{before}<mark>{changed}</mark>{after}</code><span>{kind}</span></li>
+      ))}
+    </ol>
+  </div>
+  <figcaption id="fuzz-demo-caption">
+    Each line changes the valid input in one way that a careless program might not expect. A fuzzer makes thousands of
+    such inputs and records which ones make the program fail. These are made in your browser, for illustration.
+  </figcaption>
+</figure>
+
+<script>
+  import { fuzz } from '../../lib/mutate';
+
+  const demo = document.querySelector<HTMLElement>('.fuzz-demo');
+  const input = demo?.querySelector<HTMLInputElement>('#fuzz-seed');
+  const list = demo?.querySelector<HTMLOListElement>('.fuzz-variants');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function update(animate: boolean) {
+    if (!input || !list) return;
+    const items = fuzz(input.value, 6, Math.random).map(({ before, changed, after, kind }) => {
+      const code = document.createElement('code');
+      const mark = document.createElement('mark');
+      const label = document.createElement('span');
+      const item = document.createElement('li');
+      mark.textContent = changed;
+      label.textContent = kind;
+      code.append(before, mark, after);
+      item.append(code, label);
+      return item;
+    });
+    list.replaceChildren(...items);
+    if (!animate || still.matches) return;
+    items.forEach((item, i) =>
+      item.animate([{ opacity: 0, transform: 'translateX(-0.5rem)' }, { opacity: 1, transform: 'none' }], {
+        duration: 280,
+        delay: i * 45,
+        easing: 'ease-out',
+        fill: 'backwards',
+      }),
+    );
+  }
+
+  input?.addEventListener('input', () => update(false));
+  demo?.querySelector('[data-fuzz]')?.addEventListener('click', () => update(true));
+</script>
+
+<style is:global>
+  .fuzz-demo {
+    margin: var(--space-6) 0 0;
+  }
+  .fuzz-console {
+    --console-muted: color-mix(in srgb, var(--paper) 62%, var(--ink));
+    --console-line: color-mix(in srgb, var(--paper) 20%, var(--ink));
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-lg);
+    color: var(--paper);
+    background: var(--ink);
+    font: var(--text-sm)/1.7 var(--font-mono);
+  }
+  .fuzz-input {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--console-line);
+  }
+  .fuzz-input label {
+    flex: none;
+    color: var(--console-muted);
+  }
+  .fuzz-input input {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-1) 0;
+    border: 0;
+    border-bottom: 1px dashed var(--console-muted);
+    color: inherit;
+    background: none;
+    font: inherit;
+  }
+  .fuzz-input :is(input, button):focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+  }
+  .fuzz-input button {
+    flex: none;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--console-muted);
+    border-radius: var(--radius);
+    color: inherit;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  .fuzz-input button:hover {
+    background: var(--console-line);
+  }
+  .fuzz-variants {
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fuzz-variants li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+  .fuzz-variants code {
+    overflow: hidden;
+    white-space: pre;
+    text-overflow: ellipsis;
+    font: inherit;
+  }
+  .fuzz-variants mark {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 45%, var(--paper));
+  }
+  .fuzz-variants li > span {
+    color: var(--console-muted);
+    font-size: var(--text-xs);
+  }
+  .fuzz-demo figcaption {
+    max-width: var(--measure);
+    margin-top: var(--space-2);
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 640px) {
+    .fuzz-input {
+      flex-wrap: wrap;
+    }
+    .fuzz-input input {
+      flex-basis: 100%;
+      order: 1;
+    }
+    .fuzz-input button {
+      margin-left: auto;
+    }
+    .fuzz-variants li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding-block: var(--space-1);
+    }
+    .fuzz-variants li > span {
+      order: -1;
+    }
+  }
+</style>

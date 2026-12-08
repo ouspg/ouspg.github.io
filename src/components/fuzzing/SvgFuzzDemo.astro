@@ -1,16 +1,16 @@
 ---
-import groupMark from '../assets/ouspg.svg?url';
-import groupMarkText from '../assets/ouspg.svg?raw';
+import groupMark from '../../assets/ouspg.svg?url';
+import groupMarkText from '../../assets/ouspg.svg?raw';
+import MutationPicker from './MutationPicker.astro';
 
-// Each byte of a file can take 256 values, so there are 256 to the power of its length of files that size.
 const bytes = new TextEncoder().encode(groupMarkText).length;
 const digits = Math.floor(bytes * Math.log10(256)) + 1;
-// Rounded down to two significant figures, as in "over 190,000".
+// Round down so the “over” claim stays true.
 const step = 10 ** (Math.floor(Math.log10(digits)) - 1);
 const count = (n: number) => n.toLocaleString('en-GB');
 ---
 
-<figure class="svg-fuzz" data-source={groupMark} aria-label="Fuzzing demonstration">
+<figure class="svg-fuzz" aria-label="Fuzzing demonstration">
   <div class="svg-fuzz-panel">
     <button type="button" class="control svg-fuzz-info" aria-label="How this works" aria-expanded="false" aria-controls="svg-fuzz-about" data-about-open>
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.2" r="1.2" fill="currentColor" /><path d="M8 7.2v5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
@@ -25,8 +25,9 @@ const count = (n: number) => n.toLocaleString('en-GB');
         Here the file is our logo, an SVG image, and the program is your browser.
       </p>
       <p>
-        Blind mutations change bytes without knowing the format. SVG-aware mutations change shapes, colours, filters and
-        other parts of the image. A mutant that the browser cannot read is rejected.
+        Both modes use the selected mutation methods to change bytes. SVG-aware mode also draws from the selected SVG effects.
+        This demo explores a subset of SVG through visible changes to our logo, such as reshaping paths, changing fills and applying filters.
+        A mutant that the browser cannot read is rejected.
       </p>
       <p>
         The number of possible inputs grows exponentially with their size. For a file the size of this logo, there are
@@ -41,7 +42,7 @@ const count = (n: number) => n.toLocaleString('en-GB');
     </section>
     <div class="svg-fuzz-pair">
       <figure class="svg-fuzz-frame">
-        <div class="svg-fuzz-view"><img src={groupMark} alt="The OUSPG group mark, drawn from its original file" /></div>
+        <div class="svg-fuzz-view"><img data-original src={groupMark} alt="The OUSPG group mark, drawn from its original file" /></div>
         <figcaption class="meta">Original</figcaption>
       </figure>
       <figure class="svg-fuzz-frame">
@@ -73,10 +74,10 @@ const count = (n: number) => n.toLocaleString('en-GB');
         </span>
       </div>
       <div class="svg-fuzz-option" role="group" aria-labelledby="svg-fuzz-aware-label">
-        <span class="meta" id="svg-fuzz-aware-label">Mutations</span>
+        <span class="meta" id="svg-fuzz-aware-label">Mutation mode</span>
         <span class="svg-fuzz-segments">
-          <button type="button" class="control" aria-pressed="false" data-aware="blind">Blind</button>
-          <button type="button" class="control" aria-pressed="true" data-aware="svg">SVG-aware</button>
+          <button type="button" class="control" aria-pressed="false" aria-controls="svg-fuzz-picker-blind svg-fuzz-picker-svg" title="Uses the selected mutation methods." data-aware="blind">Blind</button>
+          <button type="button" class="control" aria-pressed="true" aria-controls="svg-fuzz-picker-blind svg-fuzz-picker-svg" title="Adds selected SVG effects to the mutation methods." data-aware="svg">SVG-aware</button>
         </span>
       </div>
       <div class="svg-fuzz-option" role="group" aria-labelledby="svg-fuzz-seed-label">
@@ -87,6 +88,11 @@ const count = (n: number) => n.toLocaleString('en-GB');
         </span>
         <input class="control svg-fuzz-seed" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="10" aria-label="Seed of this round" data-seed />
       </div>
+    </div>
+    <div class="svg-fuzz-pickers">
+      <MutationPicker mode="svg" />
+      <MutationPicker mode="blind" />
+      <p class="meta" hidden data-empty-selection></p>
     </div>
     <div class="svg-fuzz-throughput">
       <dl class="svg-fuzz-meter">
@@ -109,48 +115,43 @@ const count = (n: number) => n.toLocaleString('en-GB');
 </figure>
 
 <script>
-  import { loadMutator, type Change, type Excerpt, type Mutator } from '../lib/mutator';
+  import { loadMutator, type Change, type Excerpt, type Mutator } from '../../lib/mutator';
 
   type Mode = 'original' | 'previous';
 
-  /** A file the browser could read, kept so that a chain of changes can start from it. */
   interface Drawn {
     url: string;
     image: HTMLImageElement;
     blob: Blob;
   }
 
-  /** The changes stacked on one mutant. */
+  // The excerpt and kind describe the final change in a batch.
   interface Changes {
-    /** The kind of the last change. */
     kind: string;
     made: number;
-    /** The last change in its place in the file. */
     excerpt: Excerpt;
   }
 
   interface Mutant {
     changes: Changes;
-    /** Absent when the browser rejected the file. */
+    // Rejected files have no image.
     drawn?: Drawn;
-    /** How many pixels of the small comparison image changed. */
+    // Changed pixels in the comparison raster.
     impact: number;
   }
 
-  /** A continuous run, kept while it is on show so that it can be paused and continued. */
   interface Run {
     mode: Mode;
     tried: number;
     rejected: number;
-    /** Changes kept in a row, when each mutant starts from the previous one. */
+    // Accepted changes in the current chain.
     steps: number;
-    /** The address of the picture on show. */
     url?: string;
   }
 
   interface Painted extends Drawn {
     changes: Changes;
-    /** The mutant's number, or the length of the chain. */
+    // Attempt number in original mode, chain length otherwise.
     number: number;
   }
 
@@ -168,19 +169,19 @@ const count = (n: number) => n.toLocaleString('en-GB');
   const button = demo?.querySelector<HTMLButtonElement>('[data-fuzz]');
   const runButton = demo?.querySelector<HTMLButtonElement>('[data-run]');
   const seedField = demo?.querySelector<HTMLInputElement>('[data-seed]');
+  const pickers = [...(demo?.querySelectorAll<HTMLElement>('[data-picker]') ?? [])];
+  const emptySelection = demo?.querySelector<HTMLElement>('[data-empty-selection]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const perRound = 6;
-  // Mutants of the original do not depend on each other, so a few are with the browser at once. It reads SVG images
-  // on its main thread, so this is about as fast as one at a time.
+  // Only independent decodes may overlap.
   const lanes = 3;
-  const count = (n: number) => n.toLocaleString('en-GB');
-  // Two significant figures, for numbers that are estimates.
+  const count = new Intl.NumberFormat('en-GB').format;
   const roughly = (n: number) => {
     const step = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1);
     return Math.round(n / step) * step;
   };
 
-  // A round's mutants are compared with the original at a small size, and only those that change enough to see are kept.
+  // A fixed raster keeps gallery selection independent of the viewport.
   const size = 80;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
@@ -190,28 +191,28 @@ const count = (n: number) => n.toLocaleString('en-GB');
   let original: Uint8ClampedArray | undefined;
   let mutants: Mutant[] = [];
   let roundStats = '';
-  // A seed from 1 to 4,294,967,295. A random seed gives each round new mutants; a fixed one repeats the round.
+  // Zero is the PRNG’s reserved state.
   const randomSeed = () => 1 + Math.floor(Math.random() * 0xffff_ffff);
   let seeding: 'random' | 'fixed' = 'random';
   let seed = randomSeed();
   let mode: Mode = 'original';
   let perMutant = 1;
   let aware = Boolean(demo?.querySelector('[data-aware="svg"][aria-pressed="true"]'));
-  /** Inputs the mutator can make in a second, and the browser can test. */
+  let enabled = true;
+  let inRound = false;
+  let roundId = 0;
   let making = 0;
   let tested = 0;
-  /** The file of the mutant on show and its number of changes, for a chain to start from. */
+  // A new chain starts from the displayed image.
   let shown: { blob: Blob; made: number } | undefined;
-  /** The continuous run on show. Choosing a mutant of the round or making a new round ends it. */
   let active: Run | undefined;
-  /** The address of the view's own copy of a round's mutant. */
+  // The preview owns its URL independently of the thumbnails.
   let viewUrl: string | undefined;
   let running = false;
-  // Each start and stop gets a new number, so a loop from an earlier run never carries on.
+  // Invalidate pending decodes when a run stops or restarts.
   let generation = 0;
 
-  // A task of its own, so the browser can paint and handle input between slices of a run.
-  // A rejected file can fail at once, and a loop of those alone would never let the page update.
+  // Immediately rejected files still need to yield to input and paint.
   const channel = new MessageChannel();
   const waiting: (() => void)[] = [];
   channel.port1.onmessage = () => waiting.shift()?.();
@@ -235,8 +236,7 @@ const count = (n: number) => n.toLocaleString('en-GB');
     }
   }
 
-  // Lets a picture go at once: its address, and the image's hold on the file. An animated SVG keeps its own
-  // clock running, on screen or not, until the browser frees it, which can take many seconds after a run.
+  // Clearing the source also stops offscreen SVG animation clocks.
   function release(image?: HTMLImageElement | null) {
     image?.removeAttribute('src');
   }
@@ -245,7 +245,6 @@ const count = (n: number) => n.toLocaleString('en-GB');
     release(drawn.image);
   }
 
-  // Puts a picture or a note in the view and lets the previous picture go.
   function place(content: Element) {
     if (!view) return;
     const previous = view.querySelector('img');
@@ -278,22 +277,30 @@ const count = (n: number) => n.toLocaleString('en-GB');
   const appear = (element: Element, delay = 0) =>
     still.matches || element.animate([{ opacity: 0, transform: 'scale(0.9)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay, easing: 'ease-out', fill: 'backwards' });
 
-  // The last changed text in its place in the file.
-  function describe({ made, excerpt: { at, before, changed, after } }: Changes) {
+  const prefix = new Text();
+  const beforeText = new Text();
+  const highlighted = new Text();
+  const afterText = new Text();
+  const code = document.createElement('code');
+  const mark = document.createElement('mark');
+  mark.append(highlighted);
+  code.append(beforeText, mark, afterText);
+  const flat = (text: string) => text.replace(/\s+/g, ' ');
+  // Unicode control pictures keep inserted control bytes visible.
+  const visible = (text: string) => text.replace(/[\0-\x1f]/g, character => String.fromCharCode(0x2400 + character.charCodeAt(0)));
+
+  function describe({ made, excerpt: { at, before, changed, after, deleted } }: Changes) {
     if (!change) return;
-    const flat = (text: string) => text.replace(/\s+/g, ' ');
-    // Inserted control characters, such as a null byte or a line break, are shown as ␀ and ␍␊.
-    const visible = (text: string) => text.replace(/[\0-\x1f]/g, character => String.fromCharCode(0x2400 + character.charCodeAt(0)));
-    const code = document.createElement('code');
-    code.append(`…${flat(before)}`, Object.assign(document.createElement('mark'), { textContent: visible(changed) }), `${flat(after)}…`);
-    change.replaceChildren(`${made > 1 ? `Last of ${made} changes, at byte` : 'At byte'} ${count(at)}: `, code);
+    prefix.data = `${made > 1 ? `Last of ${made} changes, at byte` : 'At byte'} ${count(at)}: `;
+    beforeText.data = `…${flat(before)}`;
+    highlighted.data = deleted ? `[removed ${count(deleted)} ${deleted === 1 ? 'byte' : 'bytes'}]` : visible(changed);
+    afterText.data = `${flat(after)}…`;
+    if (code.parentNode !== change) change.replaceChildren(prefix, code);
   }
 
-  // "boundary value" for one change, "4 changes" for more.
   const what = ({ kind, made }: Changes) => (made === 1 ? kind : `${made} changes`);
   const alt = ({ kind, made }: Changes) => `The group mark after ${made === 1 ? `one change: ${kind}` : `${made} changes`}`;
 
-  // Several changes on one file, as in the havoc stage of AFL.
   function stack(fuzzer: Mutator): Changes | undefined {
     let last: Change | undefined;
     let made = 0;
@@ -306,28 +313,30 @@ const count = (n: number) => n.toLocaleString('en-GB');
     return last && { kind: last.kind, made, excerpt: fuzzer.excerpt(last) };
   }
 
-  // A single mutant is too quick to time, so the mutator is timed over a short burst of mutants of the original.
-  // This changes the file, so a chain puts its own back before it continues. The random choices are put back
-  // too, since the length of the burst depends on the machine and the same seed must make the same mutants.
-  function timeMaking(fuzzer: Mutator) {
+  // Restore the PRNG so calibration cannot change seeded results.
+  function sampleMakingRate(fuzzer: Mutator) {
     const place = fuzzer.state();
     const started = performance.now();
     let made = 0;
     do {
-      for (let i = 0; i < 200; i++) {
-        fuzzer.reset();
-        for (let c = 0; c < perMutant; c++) fuzzer.mutate();
-      }
-      made += 200;
+      fuzzer.reset();
+      for (let c = 0; c < perMutant; c++) fuzzer.mutate();
+      made++;
     } while (performance.now() - started < 20);
-    making = made / ((performance.now() - started) / 1000);
+    const elapsed = performance.now() - started;
     fuzzer.restore(place);
+    return made * 1000 / elapsed;
+  }
+
+  const makingRates = new Map<number, number>();
+  function updateMakingRate(fuzzer: Mutator) {
+    making = makingRates.get(perMutant) ?? sampleMakingRate(fuzzer);
+    makingRates.set(perMutant, making);
     if (makingBar) makingBar.style.width = '100%';
     if (makingRate) makingRate.textContent = `${count(roughly(making))} a second`;
     measure();
   }
 
-  // The browser's rate against the mutator's: the testing bar is a sliver of the making bar.
   function measure(rate = tested) {
     tested = rate;
     if (!making || !tested || !testingBar || !testingRate || !ratio) return;
@@ -336,7 +345,6 @@ const count = (n: number) => n.toLocaleString('en-GB');
     ratio.textContent = `The browser tests about 1 in ${count(roughly(making / tested))} of the inputs the mutator could make.`;
   }
 
-  // Gives the view its own address, or none, and lets the previous one go.
   function own(url?: string) {
     if (viewUrl) URL.revokeObjectURL(viewUrl);
     viewUrl = url;
@@ -351,8 +359,7 @@ const count = (n: number) => n.toLocaleString('en-GB');
 
     if (mutant.drawn) {
       const image = document.createElement('img');
-      // A new address gives the picture a timeline of its own, so an animated mutant plays from the start
-      // whenever it is chosen. Animations stop after ten seconds, so a picture left on show goes still.
+      // A fresh URL restarts the SVG timeline on each selection.
       image.src = own(URL.createObjectURL(mutant.drawn.blob)) ?? '';
       image.alt = alt(mutant.changes);
       place(image);
@@ -379,23 +386,21 @@ const count = (n: number) => n.toLocaleString('en-GB');
     change?.setAttribute('aria-live', 'polite');
   }
 
-  // Continues a paused run of the chosen kind, or starts a new one.
   async function play() {
-    if (!mutator) return;
+    if (!mutator || !enabled || inRound) return;
     const id = ++generation;
     running = true;
     if (runButton) runButton.textContent = 'Stop';
-    // Announcing every change would drown out everything else.
+    // Suppress live announcements during continuous playback.
     change?.setAttribute('aria-live', 'off');
 
     const wanted = mode;
     let current = active;
     if (current?.mode === wanted) {
-      // A paused chain may have stopped in the middle of a change.
+      // Discard any edit whose decode was interrupted by a pause.
       if (wanted === 'previous') mutator.rollback();
     } else {
       let steps = 0;
-      // A chain starts from the mutant on show, or from the original if the browser rejected that one.
       if (wanted === 'previous') {
         const from = shown;
         const bytes = from && new Uint8Array(await from.blob.arrayBuffer());
@@ -409,7 +414,7 @@ const count = (n: number) => n.toLocaleString('en-GB');
         }
       }
       current = { mode: wanted, tried: 0, rejected: 0, steps };
-      // The picture on show stays until the new run has one of its own.
+      // Keep the previous preview URL alive until the first new frame.
       if (active?.url) current.url = active.url;
       active = current;
       for (const thumb of thumbs?.querySelectorAll('button') ?? []) thumb.setAttribute('aria-pressed', 'false');
@@ -417,8 +422,6 @@ const count = (n: number) => n.toLocaleString('en-GB');
     void run(id, current);
   }
 
-  // As fast as the browser can read the files: change one, let the browser read it, repeat.
-  // The picture on screen shows the latest mutant once a frame.
   async function run(id: number, current: Run) {
     const fuzzer = mutator;
     if (!fuzzer) return;
@@ -427,6 +430,19 @@ const count = (n: number) => n.toLocaleString('en-GB');
     let latest: Painted | undefined;
     let frame = 0;
     let slice = performance.now();
+    let misses = 0;
+    const missLimit = 32;
+
+    // A chain can exhaust the targets for its selected effects.
+    const nextChanges = () => {
+      const changes = stack(fuzzer);
+      if (changes) misses = 0;
+      else if (++misses === missLimit && id === generation) {
+        stop();
+        if (stats) stats.textContent = 'The selected operations could not change this drawing.';
+      }
+      return changes;
+    };
 
     const paint = () => {
       frame = 0;
@@ -454,10 +470,9 @@ const count = (n: number) => n.toLocaleString('en-GB');
         if (latest) discard(latest);
         latest = next;
       }
-      frame ||= requestAnimationFrame(paint);
+      frame ||= requestAnimationFrame(() => { if (id === generation) paint(); });
     };
 
-    // Lets the browser paint and handle input every few milliseconds, and says whether the run should go on.
     const going = async () => {
       if (performance.now() - slice > 8) {
         await nextTask();
@@ -469,7 +484,7 @@ const count = (n: number) => n.toLocaleString('en-GB');
     const fromOriginal = async () => {
       while (await going()) {
         fuzzer.reset();
-        const changes = stack(fuzzer);
+        const changes = nextChanges();
         if (!changes) continue;
         const number = ++current.tried;
         const drawn = await draw(fuzzer.bytes());
@@ -482,10 +497,9 @@ const count = (n: number) => n.toLocaleString('en-GB');
       }
     };
 
-    // The changes are kept only if the browser can still read the file.
     const fromPrevious = async () => {
       while (await going()) {
-        const changes = stack(fuzzer);
+        const changes = nextChanges();
         if (!changes) {
           await new Promise(requestAnimationFrame);
           continue;
@@ -509,27 +523,31 @@ const count = (n: number) => n.toLocaleString('en-GB');
     };
 
     await (current.mode === 'original' ? Promise.all(Array.from({ length: lanes }, fromOriginal)) : fromPrevious());
-    // A paused run shows where it stopped.
     cancelAnimationFrame(frame);
-    paint();
+    // Flush the last frame only if the pause still owns the preview.
+    if (id + 1 === generation && !running && !inRound && enabled && misses < missLimit) paint();
     if (latest) discard(latest);
   }
 
+  function updateActions() {
+    const disabled = !mutator || !enabled || inRound;
+    if (button) {
+      button.disabled = disabled;
+      button.textContent = inRound ? 'Fuzzing…' : 'Fuzz again';
+    }
+    if (runButton) runButton.disabled = disabled;
+    if (seedField) seedField.disabled = inRound;
+  }
+
   async function round() {
-    if (!button || !thumbs || !mutator) return;
+    if (!button || !thumbs || !mutator || !enabled) return;
     stop();
-    if (runButton) runButton.disabled = true;
-    button.disabled = true;
-    button.textContent = 'Fuzzing…';
-    // Each round starts from its own seed, which is shown so that the round can be repeated.
+    const id = ++roundId;
+    inRound = true;
+    updateActions();
     if (seeding === 'random') seed = randomSeed();
     mutator.seed(seed);
     if (seedField) seedField.value = String(seed);
-    // A new seed mid-round would mix two seeds' mutants.
-    if (seedField) seedField.disabled = true;
-    for (const { drawn } of mutants) if (drawn) URL.revokeObjectURL(drawn.url);
-    for (const image of thumbs.querySelectorAll('img')) release(image);
-
     const next: Mutant[] = [];
     let tried = 0;
     let rejected = 0;
@@ -542,17 +560,21 @@ const count = (n: number) => n.toLocaleString('en-GB');
       tried++;
       const sent = performance.now();
       const drawn = await draw(mutator.bytes());
+      if (id !== roundId) {
+        if (drawn) discard(drawn);
+        for (const item of next) if (item.drawn) discard(item.drawn);
+        return;
+      }
       testing += performance.now() - sent;
       if (!drawn) {
-        // Keep a few rejected files: a parser that refuses bad input is a result too.
+        // Reserve up to two gallery slots for parser rejections.
         if (rejected < 2) next.push({ changes, impact: 0 });
         rejected++;
         continue;
       }
-      // About 1.5% of the picture.
+      // 100 pixels cover about 1.6% of the comparison raster.
       const changed = impact(original, pixels(drawn.image));
       if (changed > 100) {
-        // The thumbnail and the view draw the file from its address, so this image is no longer needed.
         release(drawn.image);
         next.push({ changes, drawn, impact: changed });
       } else {
@@ -560,8 +582,10 @@ const count = (n: number) => n.toLocaleString('en-GB');
         unseen++;
       }
     }
+    for (const { drawn } of mutants) if (drawn) URL.revokeObjectURL(drawn.url);
+    for (const image of thumbs.querySelectorAll('img')) release(image);
     mutants = next;
-    measure(tried / (testing / 1000));
+    if (testing > 0) measure(tried / (testing / 1000));
     roundStats = `${count(tried)} tested · ${count(rejected)} rejected · ${count(unseen)} too small to see`;
 
     thumbs.replaceChildren(...mutants.map(({ changes, drawn }, i) => {
@@ -575,30 +599,43 @@ const count = (n: number) => n.toLocaleString('en-GB');
       appear(item, i * 50);
       return item;
     }));
-    // The mutant that changed the most is shown first.
     const most = Math.max(...mutants.map(mutant => mutant.impact));
-    select(Math.max(0, mutants.findIndex(mutant => mutant.impact === most)));
-    button.disabled = false;
-    button.textContent = 'Fuzz again';
-    if (runButton) runButton.disabled = false;
-    if (seedField) seedField.disabled = false;
+    if (mutants.length) {
+      select(mutants.findIndex(mutant => mutant.impact === most));
+    } else {
+      if (active?.url) URL.revokeObjectURL(active.url);
+      active = undefined;
+      shown = undefined;
+      place(Object.assign(document.createElement('p'), { className: 'svg-fuzz-note', textContent: 'No visible mutant this round.' }));
+      own();
+      if (label) label.textContent = 'Mutant';
+      if (stats) stats.textContent = roundStats;
+      change?.replaceChildren();
+    }
+    inRound = false;
+    updateActions();
   }
 
   async function start() {
-    const url = demo?.getAttribute('data-source');
-    if (!url) return;
-    const [loaded, file] = await Promise.all([loadMutator(), fetch(url).then(response => response.arrayBuffer())]);
+    const image = demo?.querySelector<HTMLImageElement>('[data-original]');
+    if (!image) return;
+    const [loaded, file] = await Promise.all([loadMutator(), fetch(image.src).then(response => response.arrayBuffer())]);
     const bytes = new Uint8Array(file);
+    // Cross-origin images need a local blob URL for canvas readback.
+    if (new URL(image.src).origin === location.origin) {
+      original = await image.decode().then(() => pixels(image), () => undefined);
+    }
+    if (!original) {
+      const base = await draw(bytes);
+      if (base) {
+        original = pixels(base.image);
+        discard(base);
+      }
+    }
     mutator = loaded;
     mutator.load(bytes, true);
-    mutator.aware(aware);
-    mutator.motion(!still.matches);
-    timeMaking(mutator);
-    const base = await draw(bytes);
-    if (base) {
-      original = pixels(base.image);
-      discard(base);
-    }
+    applySelection();
+    if (enabled) updateMakingRate(mutator);
     await round();
   }
 
@@ -607,48 +644,76 @@ const count = (n: number) => n.toLocaleString('en-GB');
     if (running) stop();
     else void play();
   });
-  // An option is a group of buttons with one pressed.
   function choose(attribute: string, chosen: (value: string) => void) {
     const options = [...(demo?.querySelectorAll<HTMLButtonElement>(`[${attribute}]`) ?? [])];
+    function select(value: string) {
+      for (const option of options) option.ariaPressed = String(option.getAttribute(attribute) === value);
+      chosen(value);
+    }
     for (const option of options) {
       option.addEventListener('click', () => {
         if (option.getAttribute('aria-pressed') === 'true') return;
-        for (const other of options) other.setAttribute('aria-pressed', String(other === option));
-        chosen(option.getAttribute(attribute) ?? '');
+        select(option.getAttribute(attribute) ?? '');
       });
     }
+    return select;
   }
-  // A run that is going carries on with the new choice at once.
   choose('data-start', value => {
     mode = value === 'previous' ? 'previous' : 'original';
     if (!running) return;
     stop();
     void play();
   });
-  // Changes that take longer to make are timed again.
   function reconfigure(apply: () => void) {
     const resume = running;
+    const restart = inRound;
     if (resume) stop();
+    if (restart) {
+      roundId++;
+      inRound = false;
+    }
     apply();
-    if (mutator) timeMaking(mutator);
-    if (resume) void play();
+    updateActions();
+    if (!enabled || !mutator) return;
+    updateMakingRate(mutator);
+    if (restart) void round();
+    else if (resume) void play();
   }
   choose('data-changes', value => reconfigure(() => (perMutant = Number(value) || 1)));
+  function applySelection() {
+    // Each operation set has at most three batch-size estimates.
+    makingRates.clear();
+    mutator?.aware(aware);
+    mutator?.motion(!still.matches);
+    enabled = false;
+    for (const picker of pickers) {
+      const options = picker.querySelector('fieldset')!;
+      options.disabled = picker.dataset['picker'] === 'svg' && !aware;
+      options.inert = options.disabled;
+      if (options.disabled) picker.title = 'Switch to SVG-aware mode to use these effects.';
+      else picker.removeAttribute('title');
+      for (const slice of picker.querySelectorAll<SVGGElement>('[data-slice]')) {
+        const selected = slice.getAttribute('aria-pressed') === 'true' && slice.getAttribute('aria-disabled') !== 'true';
+        mutator?.enable(Number(slice.dataset['slice']), selected);
+        if (selected && !options.disabled) enabled = true;
+      }
+    }
+    if (emptySelection) {
+      emptySelection.hidden = enabled;
+      emptySelection.textContent = aware ? 'Select a mutation method or an SVG effect.' : 'Select a mutation method.';
+    }
+  }
   choose('data-aware', value => reconfigure(() => {
     aware = value === 'svg';
-    mutator?.aware(aware);
+    applySelection();
   }));
-  // Animated mutants move for ten seconds, so they are left out when the visitor asks for less motion.
-  still.addEventListener('change', () => mutator?.motion(!still.matches));
+  demo?.addEventListener('pickerchange', event => {
+    if (event.target instanceof HTMLElement && !event.target.querySelector('fieldset')?.disabled) reconfigure(applySelection);
+  });
 
-  // Fixing the seed keeps the one on show, so the next round repeats this one.
-  const seedings = [...(demo?.querySelectorAll<HTMLButtonElement>('[data-seeding]') ?? [])];
-  function fix(fixed: boolean) {
-    seeding = fixed ? 'fixed' : 'random';
-    for (const option of seedings) option.setAttribute('aria-pressed', String(option.getAttribute('data-seeding') === seeding));
-  }
-  choose('data-seeding', value => fix(value === 'fixed'));
-  // An entered seed is fixed, and its round is made at once.
+  const selectSeeding = choose('data-seeding', value => {
+    seeding = value === 'fixed' ? 'fixed' : 'random';
+  });
   seedField?.addEventListener('change', () => {
     const value = seedField.value.trim();
     const entered = Number(value);
@@ -657,10 +722,9 @@ const count = (n: number) => n.toLocaleString('en-GB');
       return;
     }
     seed = entered;
-    fix(true);
+    selectSeeding('fixed');
     void round();
   });
-  // The explanation opens from the info button and closes from its own button, with Escape, or by a click elsewhere.
   const about = demo?.querySelector<HTMLElement>('[data-about]');
   const aboutOpen = demo?.querySelector<HTMLButtonElement>('[data-about-open]');
   function explain(open: boolean, refocus = false) {
@@ -679,7 +743,6 @@ const count = (n: number) => n.toLocaleString('en-GB');
     if (about && !about.hidden && target instanceof Node && !about.contains(target) && !aboutOpen?.contains(target)) explain(false);
   });
 
-  // The first round is made when the figure is about to come into view.
   if (demo) {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return;
@@ -687,7 +750,6 @@ const count = (n: number) => n.toLocaleString('en-GB');
       void start();
     }, { rootMargin: '200px' });
     observer.observe(demo);
-    // Continuous mode stops when the figure is scrolled away or the page is hidden.
     new IntersectionObserver(([entry]) => {
       if (entry && !entry.isIntersecting) stop();
     }).observe(demo);

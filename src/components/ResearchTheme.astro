@@ -4,22 +4,19 @@ import { slug, themes, tools, type Theme } from '../data/tools';
 interface Props {
   theme: Theme;
   question: string;
-  /** Earlier projects that the theme's tools build on. */
   origins?: { year: number; label: string; href: string }[];
 }
 
 const { theme, question, origins = [] } = Astro.props;
 const name = themes[theme];
 const id = slug(name);
-// Numbered in the order of `themes`, which is also the page order.
 const number = String(Object.keys(themes).indexOf(theme) + 1).padStart(2, '0');
 
-// The theme's projects and tools by year, oldest first. Tools link to their cards in the tool shelf.
-const steps = [
+const stepsByYear = Map.groupBy([
   ...origins,
   ...tools.filter(tool => tool.theme === theme).map(tool => ({ year: tool.since, label: tool.name, href: `#tool-${tool.id}` })),
-].sort((a, b) => a.year - b.year);
-const years = [...new Set(steps.map(step => step.year))].map(year => ({ year, steps: steps.filter(step => step.year === year) }));
+], step => step.year);
+const years = [...stepsByYear].sort(([a], [b]) => a - b);
 ---
 
 <li class="research-theme" id={id}>
@@ -33,9 +30,9 @@ const years = [...new Set(steps.map(step => step.year))].map(year => ({ year, st
   </div>
   {years.length > 0 && (
     <div class="theme-thread">
-      <p id={`${id}-thread`} class="meta">Projects and tools</p>
+      <p id={`${id}-thread`} class="meta">Selected projects and tools</p>
       <ol role="list" aria-labelledby={`${id}-thread`}>
-        {years.map(({ year, steps }) => (
+        {years.map(([year, steps]) => (
           <li>
             <span class="meta">{year}</span>
             {steps.map(({ label, href }, i) => <>{i > 0 && ', '}<a href={href}>{label}</a></>)}
