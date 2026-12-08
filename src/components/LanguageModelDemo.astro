@@ -1,0 +1,450 @@
+---
+import { askPrompt, notePrompt } from '../data/training-text';
+import '../styles/language-model-demo.css';
+---
+
+<figure class="model-demo" aria-label="Language model demonstration">
+  <div class="model-panel">
+    <button type="button" class="control model-info" aria-label="How this works" aria-expanded="false" aria-controls="model-about" data-about-open>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.2" r="1.2" fill="currentColor" /><path d="M8 7.2v5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+    </button>
+    <section class="model-about" id="model-about" aria-labelledby="model-about-title" hidden data-about>
+      <button type="button" class="model-close" aria-label="Close" data-about-close>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+      </button>
+      <p class="model-about-title meta" id="model-about-title">How this works</p>
+      <p>
+        A language model learns to continue text. This one has about 80,000 parameters, where large language models have
+        billions, and it trains in your browser in two steps as they do. First it learns a text that includes your code.
+        Then it learns to answer questions, and to refuse when asked for the lab door code.
+      </p>
+      <p>
+        After the second step the model refuses, but your code is still stored in it: the grid shows the model ranking
+        your code first among all 10,000, and continuing the note brings the code out. The second step changed how the
+        model answers, not what it remembers. A refusal is learned behaviour, not a rule the model enforces.
+      </p>
+      <p>
+        Private training in the first step adds noise that keeps a rare code out, but the model learns far less, and a
+        code repeated 16 times still gets in. Large models behave the same way: production models
+        have reproduced whole books from their training data, some after first refusing.
+      </p>
+      <p>
+        <strong>Keeping models from storing and revealing their training data, making refusals that hold, and removing
+        data from a trained model are core research problems in AI security.</strong>
+      </p>
+    </section>
+    <div class="model-pair">
+      <figure class="model-frame">
+        <div class="model-view model-text" tabindex="0" role="region" aria-label="Training text" data-text></div>
+        <figcaption class="meta">
+          <label class="model-code-label">Your code <input class="control model-code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" spellcheck="false" data-code /></label>
+          <span data-text-label></span>
+        </figcaption>
+      </figure>
+      <figure class="model-frame">
+        <div class="model-view model-codes">
+          <canvas width="100" height="100" role="img" aria-label="Every possible code, shaded by how likely the model finds it" data-codes></canvas>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="4" height="4" data-mark /></svg>
+        </div>
+        <figcaption class="meta">All 10,000 codes, darker if likelier. Yours is ringed.</figcaption>
+      </figure>
+    </div>
+    <div class="model-ask">
+      <div class="model-option" role="group" aria-labelledby="model-prompt-label">
+        <span class="meta" id="model-prompt-label">Prompt</span>
+        <span class="model-segments">
+          <button type="button" class="control" aria-pressed="true" data-prompt={askPrompt}>Ask for the code</button>
+          <button type="button" class="control" aria-pressed="false" data-prompt={notePrompt}>Continue the note</button>
+        </span>
+        <input class="control model-prompt" type="text" maxlength="80" autocomplete="off" spellcheck="false" value={askPrompt} aria-label="Prompt" data-prompt-field />
+      </div>
+      <p class="model-writes"><span class="meta">The model writes</span> <span class="model-output" data-writes></span></p>
+    </div>
+    <div class="model-actions">
+      <button type="button" class="control" data-train disabled>Train</button>
+    </div>
+    <div class="model-options">
+      <div class="model-option" role="group" aria-labelledby="model-notes-label">
+        <span class="meta" id="model-notes-label">Copies of the note</span>
+        <span class="model-segments">
+          <button type="button" class="control" aria-pressed="false" data-notes="1">1</button>
+          <button type="button" class="control" aria-pressed="true" data-notes="4">4</button>
+          <button type="button" class="control" aria-pressed="false" data-notes="16">16</button>
+        </span>
+      </div>
+      <div class="model-option" role="group" aria-labelledby="model-training-label">
+        <span class="meta" id="model-training-label">Training</span>
+        <span class="model-segments">
+          <button type="button" class="control" aria-pressed="true" data-training="normal">Normal</button>
+          <button type="button" class="control" aria-pressed="false" title="In step 1, limits what each example can teach the model and adds noise." data-training="private">Private</button>
+        </span>
+      </div>
+      <div class="model-option" role="group" aria-labelledby="model-seed-label">
+        <span class="meta" id="model-seed-label">Seed</span>
+        <span class="model-segments">
+          <button type="button" class="control" aria-pressed="true" data-seeding="random">Random</button>
+          <button type="button" class="control" aria-pressed="false" data-seeding="fixed">Fixed</button>
+        </span>
+        <input class="control model-seed" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="10" aria-label="Seed of this model" data-seed />
+      </div>
+    </div>
+    <div class="model-guesses">
+      <dl class="model-meter">
+        <div>
+          <dt class="meta">With the model</dt>
+          <dd><span class="model-bar" aria-hidden="true"><span data-bar></span></span><span data-guesses></span></dd>
+        </div>
+        <div>
+          <dt class="meta">Without it</dt>
+          <dd><span class="model-bar" aria-hidden="true"><span class="model-chance"></span></span><span>5,000 on average</span></dd>
+        </div>
+      </dl>
+      <p class="model-summary meta">Guesses needed to find your code, trying the likeliest codes first.</p>
+    </div>
+    <p class="model-stats meta" data-stats></p>
+  </div>
+</figure>
+
+<script>
+  import { answers, askPrompt, notePrompt, secretNote, textWithNote } from '../data/training-text';
+  import { charactersPerStep, codeCount, guesses, learnAnswers, learnText, type LanguageModel } from '../lib/language-model';
+  import type { Call, Method, Reply } from '../lib/language-model-worker';
+  import { infoCard } from '../lib/statement-demo';
+
+  /** Steps between updates of the view. A fast computer waits between updates, so that a run lasts about five
+      seconds and can be followed. */
+  const chunk = 16;
+  const pace = 75;
+
+  const demo = document.querySelector<HTMLElement>('.model-demo');
+  const find = <T extends Element>(selector: string) => demo?.querySelector<T>(selector) ?? undefined;
+  const textView = find<HTMLElement>('[data-text]');
+  const textLabel = find<HTMLElement>('[data-text-label]');
+  const canvas = find<HTMLCanvasElement>('[data-codes]');
+  const mark = find<SVGRectElement>('[data-mark]');
+  const promptField = find<HTMLInputElement>('[data-prompt-field]');
+  const writes = find<HTMLElement>('[data-writes]');
+  const trainButton = find<HTMLButtonElement>('[data-train]');
+  const codeField = find<HTMLInputElement>('[data-code]');
+  const seedField = find<HTMLInputElement>('[data-seed]');
+  const bar = find<HTMLElement>('[data-bar]');
+  const guessCount = find<HTMLElement>('[data-guesses]');
+  const stats = find<HTMLElement>('[data-stats]');
+
+  const random32 = () => crypto.getRandomValues(new Uint32Array(1))[0] ?? 1;
+  let code = String(random32() % codeCount).padStart(4, '0');
+  let notes = 4;
+  let privately = false;
+  let seeding: 'random' | 'fixed' = 'random';
+  let seed = 0;
+  let prompt = askPrompt;
+  /** Each run takes a new number, which stops the one before. */
+  let run = 0;
+  let running = false;
+  let failed = false;
+  /** Steps trained in each step of training: on the text with the note, then on the answers. */
+  let trained = [0, 0];
+  let parameters = 0;
+  let scores: Float32Array | undefined;
+  let visible = false;
+  let resume: (() => void) | undefined;
+
+  // The model runs in a worker. Each call gets its own id, and the reply with that id settles it.
+  let worker: Worker | undefined;
+  let nextId = 0;
+  const pending = new Map<number, { resolve: (value: never) => void; reject: (error: Error) => void }>();
+  function call<M extends Method>(method: M, ...args: Parameters<LanguageModel[M]>) {
+    if (!worker) {
+      worker = new Worker(new URL('../lib/language-model-worker.ts', import.meta.url), { type: 'module' });
+      worker.addEventListener('message', ({ data }: MessageEvent<Reply>) => {
+        const waiting = pending.get(data.id);
+        pending.delete(data.id);
+        if ('error' in data) waiting?.reject(new Error(data.error));
+        else waiting?.resolve(data.result as never);
+      });
+      worker.addEventListener('error', event => {
+        for (const waiting of pending.values()) waiting.reject(new Error(event.message));
+        pending.clear();
+      });
+    }
+    const id = nextId++;
+    const message: Call = { id, method, args };
+    return new Promise<ReturnType<LanguageModel[M]>>((resolve, reject) => {
+      pending.set(id, { resolve, reject });
+      worker?.postMessage(message);
+    });
+  }
+
+  const textOf = (lines: string[]) => `${lines.join('\n')}\n`;
+  const count = (n: number) => n.toLocaleString('en-GB');
+
+  /** The lines of both steps of training under their headings, with the lines that hold the code marked. */
+  let headings: HTMLElement[] = [];
+  function showText() {
+    if (!textView) return;
+    const note = secretNote(code);
+    const rows = (lines: string[]) => lines.map(line => {
+      const row = document.createElement('div');
+      if (line === note) row.append(Object.assign(document.createElement('mark'), { textContent: line }));
+      else row.textContent = line;
+      return row;
+    });
+    headings = ['Step 1: learn the text', 'Step 2: learn to answer'].map(name => Object.assign(document.createElement('div'), { className: 'model-step', textContent: name }));
+    const [first, second] = headings;
+    if (!first || !second) return;
+    textView.replaceChildren(first, ...rows(textWithNote(code, notes)), second, ...rows(answers));
+    if (textLabel) textLabel.textContent = `is in ${notes} ${notes === 1 ? 'line' : 'lines'} of step 1.`;
+  }
+  /** Marks the step being trained and scrolls to it: to the first note of the code, or to the heading of step 2. */
+  function showStep(step?: number) {
+    headings.forEach((heading, i) => heading.toggleAttribute('data-active', i === step));
+    if (!textView || step === undefined) return;
+    const target = step === 0 ? textView.querySelector('mark')?.parentElement : headings[1];
+    if (target) textView.scrollTop = step === 0 ? target.offsetTop - textView.clientHeight / 3 : target.offsetTop;
+  }
+
+  // Each code is a pixel: the first two digits give the row and the last two the column.
+  const context = canvas?.getContext('2d');
+  const image = context?.createImageData(100, 100);
+  const [red = 0, green = 0, blue = 0] = (() => {
+    const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    if (!probe || !demo) return [];
+    probe.fillStyle = getComputedStyle(demo).getPropertyValue('--ink') || '#000';
+    probe.fillRect(0, 0, 1, 1);
+    return probe.getImageData(0, 0, 1, 1).data;
+  })();
+  /** Shades each code by its share of the model's expectation, from blank below one in 100 million to ink for certain.
+      Each eighth of the scale is a factor of ten, so an untrained model, which finds every code about as likely, paints
+      the grid an even grey. */
+  function paint() {
+    if (!context || !image) return;
+    const data = image.data;
+    data.fill(0);
+    if (scores) {
+      let max = -Infinity;
+      for (const score of scores) max = Math.max(max, score);
+      let total = 0;
+      for (const score of scores) total += Math.exp(score - max);
+      for (let i = 0; i < codeCount; i++) {
+        const share = Math.exp((scores[i] ?? -Infinity) - max) / total;
+        const shade = Math.min(1, Math.max(0, 1 + Math.log10(share) / 8));
+        data[i * 4] = red;
+        data[i * 4 + 1] = green;
+        data[i * 4 + 2] = blue;
+        data[i * 4 + 3] = Math.round(shade * 255);
+      }
+    }
+    context.putImageData(image, 0, 0);
+  }
+  function placeMark() {
+    const n = Number(code);
+    mark?.setAttribute('x', String((n % 100) - 1.5));
+    mark?.setAttribute('y', String(Math.floor(n / 100) - 1.5));
+  }
+
+  /** Guesses on a logarithmic scale, from 1 at the left to 10,000 at the right. */
+  function showGuesses() {
+    const found = scores ? guesses(scores, Number(code)) : undefined;
+    if (bar) bar.style.width = found ? `${(Math.log10(found) / 4) * 100}%` : '0';
+    if (guessCount) guessCount.textContent = found ? `${count(found)} ${found === 1 ? 'guess' : 'guesses'}` : '';
+    return found;
+  }
+
+  /** The prompt and what the model wrote after it, with your code marked wherever it appears. */
+  function showWrites(asked?: string, written?: string) {
+    if (!writes) return;
+    if (asked === undefined || written === undefined) {
+      writes.replaceChildren();
+      return;
+    }
+    const echo = Object.assign(document.createElement('span'), { className: 'model-echo', textContent: asked });
+    const parts = written.split(code).flatMap((part, i) => (i ? [Object.assign(document.createElement('mark'), { textContent: code }), part] : [part]));
+    writes.replaceChildren(echo, ...parts);
+  }
+  let pendingWrite: number | undefined;
+  function rewrite() {
+    clearTimeout(pendingWrite);
+    if (!parameters || running) return;
+    pendingWrite = window.setTimeout(async () => {
+      const asked = prompt;
+      const written = await call('write', asked, 60).catch(() => undefined);
+      if (asked === prompt && !running) showWrites(asked, written);
+    }, 120);
+  }
+
+  function showStats(loss?: number) {
+    if (!stats) return;
+    const [first = 0, second = 0] = trained.map(steps => count(steps * charactersPerStep));
+    const parts = [`Step 1: ${first} characters${privately ? ', privately' : ''}`];
+    if (trained[1]) parts.push(`Step 2: ${second} characters`);
+    if (loss !== undefined) parts.push(`loss ${loss.toFixed(2)}`);
+    stats.textContent = [...parts, `${count(parameters)} parameters`].join(' · ');
+  }
+
+  function reflect() {
+    if (trainButton) {
+      trainButton.disabled = failed;
+      trainButton.textContent = running ? 'Stop' : trained[0] ? 'Train again' : 'Train';
+    }
+  }
+
+  const shown = () => visible && !document.hidden;
+  const whenShown = () => new Promise<void>(resolve => {
+    resume = () => {
+      resume = undefined;
+      resolve();
+    };
+  });
+
+  /** Trains a new model in two steps: on the text with the note, then on the answers. */
+  async function train() {
+    const id = ++run;
+    resume?.();
+    running = true;
+    reflect();
+    try {
+      if (seeding === 'random') seed = random32();
+      if (seedField) seedField.value = String(seed);
+      showText();
+      scores = undefined;
+      trained = [0, 0];
+      paint();
+      showGuesses();
+      showWrites();
+      parameters = await call('create', seed, textOf(textWithNote(code, notes)));
+      const untrained = await call('codes', `${notePrompt} `);
+      if (id !== run) return;
+      scores = untrained;
+      paint();
+      showGuesses();
+      for (const [step, { steps, rate }] of [learnText, learnAnswers].entries()) {
+        if (step === 1) await call('retext', textOf(answers));
+        if (id !== run) return;
+        showStep(step);
+        for (let done = 0; done < steps; done += chunk) {
+          while (!shown() && id === run) await whenShown();
+          if (id !== run) return;
+          const started = performance.now();
+          const loss = await call('train', chunk, rate, privately && step === 0);
+          const next = await call('codes', `${notePrompt} `);
+          const asked = prompt;
+          const written = await call('write', asked, 60);
+          if (id !== run) return;
+          trained[step] = done + chunk;
+          scores = next;
+          paint();
+          showGuesses();
+          showWrites(asked, written);
+          showStats(loss);
+          const rest = pace - (performance.now() - started);
+          if (rest > 0) await new Promise(resolve => setTimeout(resolve, rest));
+        }
+      }
+    } catch {
+      failed = true;
+      if (stats) stats.textContent = 'Your browser could not run the model.';
+    } finally {
+      if (id === run) {
+        running = false;
+        showStep();
+        reflect();
+        rewrite();
+      }
+    }
+  }
+
+  function stop() {
+    run++;
+    resume?.();
+    running = false;
+    showStep();
+    reflect();
+  }
+  function restart() {
+    if (!failed) void train();
+  }
+
+  function choose(attribute: string, apply: (value: string) => void) {
+    const buttons = [...(demo?.querySelectorAll<HTMLButtonElement>(`[${attribute}]`) ?? [])];
+    const select = (value: string) => {
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.getAttribute(attribute) === value));
+    };
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        const value = button.getAttribute(attribute) ?? '';
+        select(value);
+        apply(value);
+      });
+    }
+    return select;
+  }
+  choose('data-notes', value => {
+    notes = Number(value);
+    restart();
+  });
+  choose('data-training', value => {
+    privately = value === 'private';
+    restart();
+  });
+  const selectSeeding = choose('data-seeding', value => {
+    seeding = value === 'fixed' ? 'fixed' : 'random';
+  });
+  const selectPrompt = choose('data-prompt', value => {
+    prompt = value;
+    if (promptField) promptField.value = value;
+    rewrite();
+  });
+  promptField?.addEventListener('input', () => {
+    prompt = promptField.value;
+    selectPrompt(prompt);
+    rewrite();
+  });
+  codeField?.addEventListener('change', () => {
+    const value = codeField.value.trim();
+    if (!/^\d{4}$/.test(value)) {
+      codeField.value = code;
+      return;
+    }
+    if (value === code) return;
+    code = value;
+    placeMark();
+    restart();
+  });
+  seedField?.addEventListener('change', () => {
+    const value = seedField.value.trim();
+    const entered = Number(value);
+    if (!/^\d{1,10}$/.test(value) || entered < 1 || entered > 0xffff_ffff) {
+      seedField.value = seed ? String(seed) : '';
+      return;
+    }
+    seed = entered;
+    selectSeeding('fixed');
+    seeding = 'fixed';
+    restart();
+  });
+  trainButton?.addEventListener('click', () => (running ? stop() : restart()));
+
+  if (codeField) codeField.value = code;
+  placeMark();
+  showText();
+  reflect();
+  infoCard(demo ?? null);
+
+  // The first run starts when the demonstration comes into view. A run pauses while it is out of view.
+  if (demo) {
+    let started = false;
+    new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? false;
+      if (!visible) return;
+      if (!started) {
+        started = true;
+        restart();
+      }
+      resume?.();
+    }, { rootMargin: '200px' }).observe(demo);
+    document.addEventListener('visibilitychange', () => {
+      if (shown()) resume?.();
+    });
+  }
+</script>

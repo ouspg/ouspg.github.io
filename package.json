@@ -12,6 +12,7 @@
     "theses:review": "node scripts/review-theses.ts",
     "listings:update": "node scripts/update-listings.ts",
     "wasm": "cargo build --release --offline --target wasm32-unknown-unknown --manifest-path wasm/mutator/Cargo.toml && cp wasm/mutator/target/wasm32-unknown-unknown/release/svg_mutator.wasm src/assets/mutator.wasm",
+    "wasm:model": "cargo rustc --release --offline --target wasm32-unknown-unknown --manifest-path wasm/language-model/Cargo.toml -- -C target-feature=+simd128 && cp wasm/language-model/target/wasm32-unknown-unknown/release/language_model.wasm src/assets/language-model.wasm",
     "preview": "astro preview",
     "typecheck": "astro sync && tsc --noEmit && tsrs --project tsconfig.astro.json --noEmit --runExternalCode",
     "check": "vp run typecheck && vp test run && vp run news:check && vp run theses:review --check",

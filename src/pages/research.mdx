@@ -9,6 +9,7 @@ import ResearchTheme from '../components/ResearchTheme.astro';
 import SvgFuzzDemo from '../components/fuzzing/SvgFuzzDemo.astro';
 import ToolShelf from '../components/ToolShelf.astro';
 import StatementDemo from '../components/StatementDemo.astro';
+import LanguageModelDemo from '../components/LanguageModelDemo.astro';
 import '../styles/research.css';
 
 export const components = { a: PageLink };
@@ -65,6 +66,11 @@ Other analysts should be able to repeat an assessment. In the [CinCan project](h
 <ResearchTheme theme="ai" question="How can AI systems be misled, manipulated or made to reveal what they should not?">
 
 Machine-learning systems, and large language models in particular, bring new kinds of weaknesses: inputs that change a model’s behaviour, leaks of training or user data, and unsafe actions taken on a user’s behalf. We study how such weaknesses can be found systematically and measured with repeatable tests.
+
+Below, you can train a small language model in your browser and test whether it keeps a code from its training text secret.
+The model is a pure text prediction variant, and it is very simple, but yet attempts to present the core of the problem area.
+
+<LanguageModelDemo />
 
 </ResearchTheme>
 <ResearchTheme theme="quantum" question="How secure are quantum computers and the software that runs on them?">

@@ -1,0 +1,338 @@
+/* The language model demonstration on the Research page: a small model trains on a text that holds the visitor's
+   code. The panel, the info card and the controls follow the fuzzing demonstration. */
+
+.model-demo {
+  margin: var(--space-6) 0 0;
+}
+.model-panel {
+  --pad: var(--space-5);
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--pad);
+  background: var(--surface);
+}
+
+/* The info button sits on the panel's corner, half in its padding. */
+.control.model-info {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border-radius: 50%;
+  translate: 50% -50%;
+}
+.model-info svg,
+.model-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+.control.model-info[aria-expanded="true"] {
+  --control-ink: var(--paper);
+  --control-border: var(--ink);
+  background: var(--ink);
+}
+.model-about {
+  position: absolute;
+  top: calc(var(--pad) + 1.25rem);
+  right: var(--pad);
+  z-index: 1;
+  width: min(26rem, calc(100% - 2 * var(--pad)));
+  max-height: calc(100% - var(--pad) - 1.25rem - var(--space-2));
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 12%, transparent);
+  font-size: var(--text-sm);
+}
+.model-about p {
+  margin: 0;
+}
+.model-about p + p {
+  margin-top: var(--space-2);
+}
+.model-about .model-about-title {
+  margin-bottom: var(--space-3);
+  padding-right: var(--space-6);
+}
+.model-close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  background: none;
+  cursor: pointer;
+}
+.model-close:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.model-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.model-frame {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  margin: 0;
+}
+/* Two lines, so that the captions do not move the controls below as they change. */
+.model-frame figcaption {
+  min-height: 2lh;
+  font-variant-numeric: tabular-nums;
+}
+.model-view {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.model-text {
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-3);
+  font: var(--text-xs) / 1.5 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.model-text div {
+  padding-left: 1.5ch;
+  text-indent: -1.5ch;
+}
+.model-text mark,
+.model-output mark {
+  color: var(--paper);
+  background: var(--accent);
+}
+/* The heading of each step of training. The step that is training is in ink. */
+.model-text .model-step {
+  padding: 0;
+  text-indent: 0;
+  font-family: var(--font-body);
+  font-weight: var(--weight-medium);
+  color: var(--ink-muted);
+}
+.model-text .model-step:not(:first-child) {
+  margin-top: var(--space-2);
+}
+.model-text .model-step[data-active] {
+  color: var(--ink);
+}
+.model-text:focus-visible {
+  outline: var(--rule-accent);
+  outline-offset: 1px;
+}
+/* One pixel a code: the first two digits give the row, the last two the column. */
+.model-codes canvas,
+.model-codes svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.model-codes canvas {
+  image-rendering: pixelated;
+}
+.model-codes rect {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.8;
+}
+
+.model-ask {
+  display: grid;
+  gap: var(--space-2);
+}
+.model-prompt.control {
+  flex: 1 1 16rem;
+  min-width: 0;
+  padding: var(--space-1) var(--space-3);
+  font: var(--text-sm) var(--font-mono);
+  cursor: text;
+}
+/* Two lines, kept whether the model writes a few characters or a whole line. */
+.model-writes {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0;
+}
+.model-output {
+  min-height: 2lh;
+  font: var(--text-sm) / 1.5 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.model-echo {
+  color: var(--ink-muted);
+}
+
+.model-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+/* Room for every label of the button, so that nothing moves when it changes. */
+.model-actions [data-train] {
+  min-width: 7.5rem;
+}
+.model-actions .control:disabled {
+  color: var(--ink-muted);
+  border-color: var(--line);
+  background: var(--surface);
+  cursor: default;
+}
+.model-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+.model-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.model-segments {
+  display: inline-flex;
+}
+.model-segments .control {
+  min-width: 2.5rem;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.model-segments .control:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.model-segments .control:not(:first-child) {
+  margin-inline-start: -1px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.model-segments [aria-pressed="true"] {
+  --control-ink: var(--paper);
+  --control-border: var(--ink);
+  position: relative;
+  background: var(--ink);
+}
+.model-seed.control {
+  width: 7.5rem;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+}
+/* The code field sits in the caption's first line. */
+.model-code-label {
+  white-space: nowrap;
+}
+.model-code.control {
+  width: 3.75rem;
+  margin-inline-start: var(--space-1);
+  padding: 0 var(--space-2);
+  color: var(--ink);
+  font: var(--text-sm) / 1.5 var(--font-mono);
+  cursor: text;
+}
+
+/* Guesses on a logarithmic scale, from 1 at the left to 10,000 at the right. */
+.model-guesses {
+  display: grid;
+  gap: var(--space-2);
+}
+.model-meter {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+.model-meter div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+.model-meter dt,
+.model-meter dd {
+  margin: 0;
+}
+.model-meter dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.model-meter dd > span:last-child {
+  min-width: 8rem;
+  min-height: 1lh;
+  text-align: end;
+}
+.model-bar {
+  flex: 1;
+  height: 0.625rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.model-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+}
+/* 5,000 guesses: log10(5000) / 4 of the scale. */
+.model-bar .model-chance {
+  width: 92.5%;
+  background: var(--ink);
+}
+.model-summary,
+.model-stats {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.model-stats {
+  min-height: 1lh;
+}
+
+/* On a narrow panel the text gets smaller, and the output goes below its label. */
+@container (max-width: 34rem) {
+  .model-text {
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.6875rem;
+  }
+  .model-writes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+@media (max-width: 640px) {
+  .model-panel {
+    --pad: var(--space-4);
+  }
+  .control.model-info {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .model-meter div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
