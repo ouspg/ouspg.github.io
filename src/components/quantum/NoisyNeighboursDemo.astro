@@ -1,0 +1,310 @@
+---
+import DemoInfoButton from '../DemoInfoButton.astro';
+import AnswerHistogram from './AnswerHistogram.astro';
+import { SYNTHETIC_PARAMS, answer } from '../../lib/noisy-neighbours';
+import '../../styles/noisy-neighbours-demo.css';
+
+const qubits = Array.from({ length: SYNTHETIC_PARAMS.QUBITS_TOTAL }, (_, i) => i);
+const spacing = 40;
+const radius = 12;
+---
+
+<figure class="neighbour-demo" aria-label="Shared quantum chip demonstration">
+  <div class="neighbour-panel">
+    <DemoInfoButton controls="neighbour-about" />
+    <section class="neighbour-about" id="neighbour-about" aria-labelledby="neighbour-about-title" hidden data-about>
+      <button type="button" class="neighbour-close" aria-label="Close" data-about-close>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+      </button>
+      <p class="neighbour-about-title meta" id="neighbour-about-title">How this works</p>
+      <p>
+        A quantum chip holds its qubits physically close together, and gates on one qubit can disturb its neighbours. If
+        programs from different users ran side by side on the same chip, as has been proposed to use scarce hardware
+        better, one user’s gates could add errors to another user’s results, and an attacker could do this on purpose.
+      </p>
+      <p>
+        In this demo the neighbour’s gates make your program return the wrong answer more often. Your results do not say
+        why: chips are recalibrated regularly and their error rates change from day to day, so extra errors from a
+        neighbour can look like an ordinary bad day.
+      </p>
+      <p>
+        Mitigations exist, and each has a cost. Leaving unused qubits between users protects them but leaves hardware idle.
+        Running users at different times removes the problem but brings back the queues that sharing was meant to
+        shorten. Extra control pulses on waiting qubits (dynamical decoupling) reduce the disturbance but add operations
+        of their own and do not suit every program. Users have to trust that the provider applied them.
+      </p>
+      <p>
+        The numbers in this demo are made up for illustration, and real chips have many kinds of interference.
+      </p>
+      <p>
+        <strong>Sharing quantum hardware safely without wasting it, telling interference from ordinary noise, and
+        trusting results from machines users cannot inspect are open problems in quantum computing security.</strong>
+      </p>
+    </section>
+
+    <figure class="neighbour-chip">
+      <svg viewBox={`0 0 ${qubits.length * spacing} 40`} role="img" aria-label="A row of nine connected qubits" data-chip>
+        {qubits.slice(1).map(i => <line x1={spacing / 2 + (i - 1) * spacing + radius} x2={spacing / 2 + i * spacing - radius} y1="20" y2="20" data-coupler />)}
+        {qubits.map(i => <circle cx={spacing / 2 + i * spacing} cy="20" r={radius} data-qubit={i} />)}
+      </svg>
+      <figcaption class="neighbour-legend meta">
+        <span><i data-role="you"></i>You</span>
+        <span><i data-role="neighbour"></i>Other user</span>
+        <span><i data-role="unused"></i>Unused</span>
+        <span><i data-role="free"></i>Free for others</span>
+      </figcaption>
+    </figure>
+
+    <div class="neighbour-options">
+      <div class="neighbour-option" id="neighbour-level-group" role="group" aria-labelledby="neighbour-level-label">
+        <span class="meta" id="neighbour-level-label">Other user’s program</span>
+        <span class="neighbour-segments">
+          <button type="button" class="control" aria-pressed="true" data-level="off">Off</button>
+          <button type="button" class="control" aria-pressed="false" data-level="light" title="Fewer two-qubit gates">Light</button>
+          <button type="button" class="control" aria-pressed="false" data-level="heavy" title="More two-qubit gates">Heavy</button>
+        </span>
+      </div>
+      <div class="neighbour-option" role="group" aria-labelledby="neighbour-mitigation-label" data-mitigations>
+        <span class="meta" id="neighbour-mitigation-label">Mitigations</span>
+        <span class="neighbour-gap" role="group" aria-labelledby="neighbour-gap-label">
+          <span class="meta" id="neighbour-gap-label">Empty qubits between you</span>
+          <span class="neighbour-segments">
+            <button type="button" class="control" aria-pressed="true" data-gap="0">0</button>
+            <button type="button" class="control" aria-pressed="false" data-gap="1">1</button>
+            <button type="button" class="control" aria-pressed="false" data-gap="2">2</button>
+          </span>
+        </span>
+        <span class="neighbour-toggles">
+          <button type="button" class="control" aria-pressed="false" data-toggle="separateTimes">Run at different times</button>
+          <button type="button" class="control" aria-pressed="false" data-toggle="decoupling" title="Extra control pulses on waiting qubits">Dynamical decoupling</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="neighbour-result">
+      <div class="neighbour-actions">
+        <button type="button" class="control neighbour-primary" data-run>Run my program</button>
+        <p class="neighbour-hint meta" aria-live="polite" data-hint>Your program should return {answer} every time. Run it on a typical day.</p>
+      </div>
+      <AnswerHistogram name="main" label={`Answers from ${SYNTHETIC_PARAMS.SHOTS.toLocaleString('en-GB')} runs.`} />
+      <dl class="neighbour-costs">
+        <div><dt class="meta">Usable qubits</dt><dd data-cost="usable"></dd></div>
+        <div><dt class="meta">Your waiting time</dt><dd data-cost="wait"></dd></div>
+        <div><dt class="meta">Extra operations</dt><dd data-cost="extra"></dd></div>
+      </dl>
+    </div>
+
+    <section class="neighbour-game" aria-labelledby="neighbour-game-title">
+      <div class="neighbour-actions">
+        <p class="neighbour-game-title" id="neighbour-game-title">Spot the noisy neighbour</p>
+        <button type="button" class="control" data-round>New round</button>
+        <button type="button" class="neighbour-goto" aria-controls="neighbour-level-group" data-goto hidden>Choose Light or Heavy for the other user’s program</button>
+      </div>
+      <p class="meta neighbour-game-settings" aria-live="polite" data-game-settings></p>
+      <p class="meta neighbour-game-intro">
+        Two runs on two different days. One of them had the other user’s program running next to yours, with the
+        settings above. Which one?
+      </p>
+      <div class="neighbour-pair">
+        <AnswerHistogram name="a" label="Run A." />
+        <AnswerHistogram name="b" label="Run B." />
+      </div>
+      <div class="neighbour-actions">
+        <span class="neighbour-segments" role="group" aria-label="Your guess">
+          <button type="button" class="control" data-guess="0" disabled>A had the neighbour</button>
+          <button type="button" class="control" data-guess="1" disabled>B had the neighbour</button>
+        </span>
+        <p class="neighbour-hint meta" aria-live="polite" data-score></p>
+      </div>
+      <p class="neighbour-reveal meta" aria-live="polite" data-reveal></p>
+    </section>
+
+    <p class="meta neighbour-note">Simplified model with made-up numbers.</p>
+  </div>
+</figure>
+
+<script>
+  import { SYNTHETIC_PARAMS, costs, describeSettings, expectedWithoutNeighbour, flipRate, outcomes, playRound, sample, correctShare, seededRandom, type Gap, type Level, type Settings } from '../../lib/noisy-neighbours';
+  import { infoCard } from '../../lib/statement-demo';
+
+  const demo = document.querySelector<HTMLElement>('.neighbour-demo');
+  const find = <T extends Element>(selector: string) => demo?.querySelector<T>(selector) ?? undefined;
+  const runButton = find<HTMLButtonElement>('[data-run]');
+  const hint = find<HTMLElement>('[data-hint]');
+  const roundButton = find<HTMLButtonElement>('[data-round]');
+  const gotoButton = find<HTMLButtonElement>('[data-goto]');
+  const gameSettings = find<HTMLElement>('[data-game-settings]');
+  const levelGroup = find<HTMLElement>('#neighbour-level-group');
+  const guessButtons = [...(demo?.querySelectorAll<HTMLButtonElement>('[data-guess]') ?? [])];
+  const score = find<HTMLElement>('[data-score]');
+  const reveal = find<HTMLElement>('[data-reveal]');
+  const circles = [...(demo?.querySelectorAll<SVGCircleElement>('[data-qubit]') ?? [])];
+  const chip = find<SVGSVGElement>('[data-chip]');
+
+  const settings: Settings = { level: 'off', gap: 0, separateTimes: false, decoupling: false };
+  // A new seed on each visit. The model takes any seed, so a run can be repeated in tests.
+  const random = seededRandom(crypto.getRandomValues(new Uint32Array(1))[0] ?? 1);
+  const percent = (share: number) => `${(share * 100).toFixed(1)}%`;
+  let ran = false;
+  /** The round being played: which run had the neighbour, each run's day, and the settings it was played with. */
+  let round: { neighbour: 0 | 1; days: number[]; settings: Settings } | undefined;
+  let answered = false;
+  let spotted = 0;
+  let played = 0;
+
+  /** Bars a share of all shots high, so the correct answer and the wrong ones are on the same scale. */
+  function showCounts(name: string, counts?: readonly number[]) {
+    const histogram = find<HTMLElement>(`[data-histogram="${name}"]`);
+    if (!histogram) return;
+    const shots = counts?.reduce((sum, count) => sum + count, 0) ?? 0;
+    outcomes.forEach((outcome, i) => {
+      const bar = histogram.querySelector<HTMLElement>(`[data-outcome="${outcome}"]`);
+      const count = counts?.[i] ?? 0;
+      bar?.style.setProperty('--share', String(shots ? count / shots : 0));
+      bar?.setAttribute('title', counts ? `${outcome}: ${count.toLocaleString('en-GB')}` : outcome);
+    });
+    const share = histogram.querySelector('[data-share]');
+    if (share) share.textContent = counts ? `Correct: ${percent(correctShare(counts))}` : '';
+  }
+
+  /** After a guess, the day's baseline under a run's chart, with what that day alone would give, so a bad day without
+      the neighbour can be compared with a good day with it. Before a guess it stays hidden: knowing the baseline
+      would give the answer away, and a real user does not know it either. */
+  function showDay(name: string, day?: number, neighbour = false) {
+    const note = find<HTMLElement>(`[data-histogram="${name}"] [data-day]`);
+    if (!note) return;
+    if (day === undefined || !round) {
+      note.textContent = '';
+      return;
+    }
+    // The same mitigations as the round, so a mitigation's own cost is in the expectation, and the spread that
+    // SHOTS runs give by chance alone.
+    const { rate, spread } = expectedWithoutNeighbour(round.settings, day);
+    note.textContent = `Baseline ${percent(day)} per bit. Without a neighbour: ${percent(rate)} ± ${(spread * 100).toFixed(1)} expected.`
+      + (neighbour ? ' This run had the noisy neighbour.' : '');
+  }
+
+  /** The qubits in a row: yours on the left, then the unused gap, the other user's block and the free rest. */
+  function showChip() {
+    const block = SYNTHETIC_PARAMS.BLOCK_SIZE;
+    circles.forEach((circle, i) => {
+      const role = i < block ? 'you' : i < block + settings.gap ? 'unused' : i < 2 * block + settings.gap ? 'neighbour' : 'free';
+      circle.dataset['role'] = role;
+    });
+    if (chip) {
+      chip.dataset['activity'] = settings.separateTimes ? 'off' : settings.level;
+      const label = settings.level === 'off'
+        ? 'A row of nine qubits. Yours are on the left. The other user’s program is off.'
+        : `A row of nine qubits. Yours are on the left, then ${settings.gap} unused, then the other user’s three${settings.separateTimes ? ', run at a different time' : ''}.`;
+      chip.setAttribute('aria-label', label);
+    }
+  }
+
+  function showCosts() {
+    const { usable, total, wait, extraOperations } = costs(settings);
+    const set = (name: string, text: string) => {
+      const cell = find<HTMLElement>(`[data-cost="${name}"]`);
+      if (cell) cell.textContent = text;
+    };
+    set('usable', `${usable} of ${total}`);
+    set('wait', `${wait}x`);
+    set('extra', extraOperations ? 'Added' : 'None');
+  }
+
+  function run() {
+    ran = true;
+    showCounts('main', sample(random, flipRate(settings)));
+    if (runButton) runButton.textContent = 'Run again';
+    if (hint) {
+      hint.textContent = settings.level === 'off'
+        ? 'A typical day with nobody next to you. Now turn on the other user’s program.'
+        : 'The same typical day, with the other user’s program. Try the mitigations and watch their costs.';
+    }
+  }
+
+  function showGame() {
+    const off = settings.level === 'off';
+    if (roundButton) roundButton.disabled = off;
+    if (gotoButton) gotoButton.hidden = !off;
+    if (gameSettings) gameSettings.textContent = `Rounds use the settings above: ${describeSettings(settings)}.`;
+    for (const button of guessButtons) button.disabled = !round || answered;
+    if (score) score.textContent = played ? `You spotted ${spotted} of ${played}.` : '';
+  }
+
+  function newRound() {
+    if (settings.level === 'off') return;
+    const { runs, neighbour } = playRound(random, settings);
+    round = { neighbour, days: runs.map(({ day }) => day), settings: { ...settings } };
+    answered = false;
+    showCounts('a', runs[0]?.counts);
+    showCounts('b', runs[1]?.counts);
+    showDay('a');
+    showDay('b');
+    if (reveal) reveal.textContent = '';
+    showGame();
+  }
+
+  function guess(choice: number) {
+    if (!round || answered) return;
+    answered = true;
+    played++;
+    const right = choice === round.neighbour;
+    if (right) spotted++;
+    if (reveal) reveal.textContent = `${right ? 'Right.' : 'Not this time.'} Run ${round.neighbour ? 'B' : 'A'} had the noisy neighbour.`;
+    ['a', 'b'].forEach((name, i) => showDay(name, round?.days[i], i === round?.neighbour));
+    showGame();
+  }
+
+  function update() {
+    showChip();
+    showCosts();
+    showGame();
+    if (ran) run();
+  }
+
+  function choose(attribute: string, apply: (value: string) => void) {
+    const buttons = [...(demo?.querySelectorAll<HTMLButtonElement>(`[${attribute}]`) ?? [])];
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        const value = button.getAttribute(attribute) ?? '';
+        for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+        apply(value);
+        update();
+      });
+    }
+  }
+  choose('data-level', value => {
+    settings.level = value as Level;
+  });
+  choose('data-gap', value => {
+    settings.gap = Number(value) as Gap;
+  });
+  for (const button of demo?.querySelectorAll<HTMLButtonElement>('[data-toggle]') ?? []) {
+    button.addEventListener('click', () => {
+      const on = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(on));
+      if (button.dataset['toggle'] === 'separateTimes') settings.separateTimes = on;
+      else settings.decoupling = on;
+      update();
+    });
+  }
+  // The game has no controls of its own. With the neighbour off, its hint takes you to the control that turns it on,
+  // focuses Light and outlines the row for a moment.
+  gotoButton?.addEventListener('click', () => {
+    if (!levelGroup) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    levelGroup.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+    levelGroup.querySelector<HTMLButtonElement>('[data-level="light"]')?.focus({ preventScroll: true });
+    levelGroup.removeAttribute('data-flash');
+    void levelGroup.offsetWidth;
+    levelGroup.setAttribute('data-flash', '');
+  });
+  levelGroup?.addEventListener('animationend', () => levelGroup?.removeAttribute('data-flash'));
+  runButton?.addEventListener('click', run);
+  roundButton?.addEventListener('click', newRound);
+  guessButtons.forEach(button => button.addEventListener('click', () => guess(Number(button.dataset['guess']))));
+
+  update();
+  infoCard(demo ?? null);
+</script>

@@ -1,0 +1,21 @@
+---
+import { answer, outcomes } from '../../lib/noisy-neighbours';
+
+interface Props { name: string; label: string; }
+const { name, label } = Astro.props;
+---
+
+<figure class="neighbour-histogram" data-histogram={name}>
+  <ol class="neighbour-bars" role="list" aria-hidden="true">
+    {outcomes.map(outcome => (
+      <li data-outcome={outcome} data-correct={outcome === answer ? '' : undefined}>
+        <span class="neighbour-bar"><span></span></span>
+        <span class="neighbour-outcome">{outcome}</span>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="meta">
+    <span class="neighbour-histogram-label">{label}</span> <span aria-live="polite" data-share></span>{' '}
+    <span class="neighbour-day" aria-live="polite" data-day></span>
+  </figcaption>
+</figure>

@@ -2,7 +2,7 @@
 layout: ../layouts/ContentPage.astro
 title: Security experiments
 headingSuffix: in your browser
-description: Three interactive experiments in SVG fuzzing, browser security claims and language model memory.
+description: Four interactive experiments in SVG fuzzing, browser security claims, language model memory and shared quantum hardware.
 ---
 
 import DemoSection from '../components/DemoSection.astro';
@@ -10,12 +10,13 @@ import PageLink from '../components/PageLink.astro';
 import SvgFuzzDemo from '../components/fuzzing/SvgFuzzDemo.astro';
 import StatementDemo from '../components/StatementDemo.astro';
 import LanguageModelDemo from '../components/LanguageModelDemo.astro';
+import NoisyNeighboursDemo from '../components/quantum/NoisyNeighboursDemo.astro';
 
 export const components = { a: PageLink };
 
 What we expect a system to do can differ from what it actually does. A machine should stop when a worker presses its emergency stop button. If it keeps running, the consequences can be fatal.
 
-In each browser experiment, make a prediction and then test it. [Change our SVG logo](#svg-fuzzing) to see which versions still display, [check whether your browser rejects an expired certificate](#security-claims), or [ask a language model to finish a note](#model-memory) containing a code it was trained to withhold.
+In each browser experiment, make a prediction and then test it. [Change our SVG logo](#svg-fuzzing) to see which versions still display, [check whether your browser rejects an expired certificate](#security-claims), [ask a language model to finish a note](#model-memory) containing a code it was trained to withhold, or [guess which run on a shared quantum chip had a noisy neighbour](#shared-quantum-chip).
 
 <DemoSection id="svg-fuzzing" title="Fuzzing an SVG image">
 
@@ -44,5 +45,15 @@ If a language model refuses to reveal a code, has it forgotten the code? Train a
 Explore how we study leaks of training data in our [AI vulnerability research](/research/#ai-vulnerability-research).
 
 <LanguageModelDemo />
+
+</DemoSection>
+
+<DemoSection id="shared-quantum-chip" title="Sharing a quantum chip">
+
+If your quantum program gives a wrong answer, was it the machine or another user? Run a small program on a simulated chip next to another user’s program. Turn the neighbour on and off, try the mitigations and see what each one costs, then play **Spot the noisy neighbour** to see whether you can tell interference from an ordinary bad day.
+
+Read about our [quantum computing research](/research/#quantum-computing).
+
+<NoisyNeighboursDemo />
 
 </DemoSection>

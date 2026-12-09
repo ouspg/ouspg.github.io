@@ -1,0 +1,397 @@
+.neighbour-demo {
+  margin: var(--space-6) 0 0;
+}
+.neighbour-panel {
+  --pad: var(--space-5);
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--pad);
+  background: var(--surface);
+}
+
+/* The explanation, as in the other demos. */
+.neighbour-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+.neighbour-about {
+  position: absolute;
+  top: calc(var(--pad) + 1.25rem);
+  right: var(--pad);
+  z-index: 1;
+  width: min(26rem, calc(100% - 2 * var(--pad)));
+  max-height: calc(100% - var(--pad) - 1.25rem - var(--space-2));
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 12%, transparent);
+  font-size: var(--text-sm);
+}
+.neighbour-about p {
+  margin: 0;
+}
+.neighbour-about p + p {
+  margin-top: var(--space-2);
+}
+.neighbour-about .neighbour-about-title {
+  margin-bottom: var(--space-3);
+  padding-right: var(--space-6);
+}
+.neighbour-close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  background: none;
+  cursor: pointer;
+}
+.neighbour-close:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+/* The chip: a row of qubits, coloured by whose they are. The other user's qubits pulse while its program runs. */
+.neighbour-chip {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-right: var(--space-6);
+}
+.neighbour-chip svg {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+}
+.neighbour-chip circle {
+  fill: var(--paper);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+.neighbour-chip circle {
+  transition: fill 0.2s, stroke 0.2s;
+}
+/* The connections between neighbouring qubits, which the unused qubits keep. */
+.neighbour-chip line {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+.neighbour-chip [data-role="you"] {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.neighbour-chip [data-role="neighbour"] {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.neighbour-chip [data-role="unused"] {
+  fill: var(--surface);
+  stroke-dasharray: 3 3;
+}
+.neighbour-chip svg[data-activity="off"] [data-role="neighbour"] {
+  fill: var(--paper);
+}
+.neighbour-chip svg[data-activity="light"] [data-role="neighbour"] {
+  animation: neighbour-pulse 1.6s ease-in-out infinite;
+}
+.neighbour-chip svg[data-activity="heavy"] [data-role="neighbour"] {
+  animation: neighbour-pulse 0.7s ease-in-out infinite;
+}
+@keyframes neighbour-pulse {
+  50% {
+    fill-opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neighbour-chip circle {
+    animation: none !important;
+    transition: none;
+  }
+}
+.neighbour-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+.neighbour-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.neighbour-legend i {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.neighbour-legend i[data-role="you"] {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.neighbour-legend i[data-role="neighbour"] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.neighbour-legend i[data-role="unused"] {
+  border-style: dashed;
+  background: var(--surface);
+}
+
+/* Settings: segmented buttons, as in the language model demo. */
+.neighbour-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+.neighbour-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+/* The gap choice keeps its own label inside the mitigations. */
+.neighbour-gap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.neighbour-segments,
+.neighbour-toggles {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.neighbour-segments {
+  gap: 0;
+}
+.neighbour-panel .neighbour-segments .control,
+.neighbour-panel .neighbour-toggles .control {
+  min-width: 2.5rem;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.neighbour-segments .control:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.neighbour-segments .control:not(:first-child) {
+  margin-inline-start: -1px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.neighbour-panel [aria-pressed="true"] {
+  --control-ink: var(--paper);
+  --control-border: var(--ink);
+  position: relative;
+  background: var(--ink);
+}
+.neighbour-panel .control:disabled {
+  color: var(--ink-muted);
+  border-color: var(--line);
+  background: var(--surface);
+  cursor: default;
+}
+
+/* The program's answers and what the mitigations cost. */
+.neighbour-result {
+  display: grid;
+  gap: var(--space-3);
+}
+.neighbour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.neighbour-actions .control {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+.neighbour-panel .neighbour-primary {
+  --control-ink: var(--paper);
+  --control-border: var(--ink);
+  min-width: 9rem;
+  background: var(--ink);
+}
+/* Two lines, so the controls below do not move as the hint changes. */
+.neighbour-hint {
+  flex: 1 1 14rem;
+  min-height: 2lh;
+  margin: 0;
+  align-content: center;
+}
+
+.neighbour-histogram {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+.neighbour-bars {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.neighbour-bars li {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
+}
+.neighbour-bar {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 6rem;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+.neighbour-bar span {
+  display: block;
+  width: 100%;
+  height: calc(var(--share, 0) * 100%);
+  background: var(--ink-muted);
+  transition: height 0.2s;
+}
+.neighbour-bars [data-correct] .neighbour-bar span {
+  background: var(--accent);
+}
+.neighbour-outcome {
+  font: var(--text-xs) var(--font-mono);
+  color: var(--ink-muted);
+}
+.neighbour-bars [data-correct] .neighbour-outcome {
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+.neighbour-histogram figcaption {
+  min-height: 1lh;
+  font-variant-numeric: tabular-nums;
+}
+.neighbour-histogram [data-share] {
+  color: var(--ink);
+}
+/* The day's baseline, shown after a guess, on its own line. */
+.neighbour-day {
+  display: block;
+  min-height: 2lh;
+}
+.neighbour-histogram[data-histogram="main"] .neighbour-day {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .neighbour-bar span {
+    transition: none;
+  }
+}
+
+.neighbour-costs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+}
+.neighbour-costs div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.neighbour-costs dt,
+.neighbour-costs dd {
+  margin: 0;
+}
+.neighbour-costs dd {
+  min-width: 3.5rem;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The game: two runs side by side, a guess and the reveal. */
+.neighbour-game {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+.neighbour-game-title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+/* Looks like a link on the site: it points back to a control above rather than acting here. */
+.neighbour-goto {
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.neighbour-goto:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+/* The row the hint points to is outlined for a moment. */
+.neighbour-option[data-flash] {
+  border-radius: var(--radius);
+  animation: neighbour-flash 1.8s ease-out;
+}
+@keyframes neighbour-flash {
+  0%,
+  55% {
+    outline: var(--rule-accent);
+    outline-offset: 4px;
+  }
+  100% {
+    outline: 2px solid transparent;
+    outline-offset: 4px;
+  }
+}
+.neighbour-game-settings,
+.neighbour-game-intro,
+.neighbour-reveal,
+.neighbour-note {
+  margin: 0;
+}
+.neighbour-reveal {
+  min-height: 2lh;
+}
+.neighbour-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.neighbour-pair .neighbour-bar {
+  height: 4.5rem;
+}
+
+@container (max-width: 34rem) {
+  .neighbour-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .neighbour-panel {
+    --pad: var(--space-4);
+  }
+}
