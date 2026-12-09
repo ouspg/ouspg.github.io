@@ -124,6 +124,10 @@ a:where([href]):hover {
 
 /* Shared patterns */
 
+.link-arrow {
+  vertical-align: -0.125em;
+}
+
 .wrap {
   width: 100%;
   max-width: var(--page-width);

@@ -16,7 +16,7 @@ export const components = { a: PageLink };
 
 We develop tools and methods for vulnerability research and for managing complexity. We study how systems behave under unexpected conditions and what evidence supports claims about their security. This work began with the study of protocol implementations and now spans fuzz testing, systems and network security, AI security, and quantum computing.
 
-Three [research themes](#themes-title) guide our work across the [topics below](#research-topics). The [open-source tool catalogue](#tools-title) brings together software from current and earlier work.
+Three research themes guide our work across the topics below. The [open-source tool catalogue](#tools-title) brings together software from current and earlier work.
 
 <section class="research-themes section" id="themes-title" aria-labelledby="research-themes-heading">
 
@@ -34,25 +34,25 @@ Rauli Kaksonen described the PROTOS testing method in his [2001 licentiate thesi
 
 Public Firefox and Chrome advisories credit Aki Helin and Atte Kettunen with findings covering more than 150 distinct CVEs. In 2010, Mozilla credited Helin with reporting [a Firefox bug triggered by malformed PNG images](https://www.mozilla.org/en-US/security/advisories/mfsa2010-41/). A [December 2011 Chrome release](https://chromereleases.googleblog.com/2011/12/stable-channel-update.html) credited both researchers: Helin found bugs in PDF and SVG parsing, and Kettunen found bugs in PDF font and cross-reference handling. In 2012, Mozilla credited Kettunen with finding [two Firefox bugs in SVG animation and filters](https://www.mozilla.org/en-US/security/advisories/mfsa2012-14/).
 
-[Try the SVG fuzzing demo](/demo/#svg-fuzzing).
+[Try fuzzing an SVG image](/playground/#svg-fuzzing).
 
 </ResearchTopic>
 <ResearchTopic topic="systems">
 
-A TLS client should reject a server certificate that does not match the hostname it requested. [TryTLS](https://github.com/ouspg/trytls) tested that expectation across client libraries by comparing observed connection results with expected outcomes. Rauli Kaksonen’s [2024 doctoral thesis](https://oulurepo.oulu.fi/handle/11111/30662) addresses a broader question: how can others verify the security claims made about an IoT product as its software and configuration change? His prototype, [Tcsfw](https://github.com/ouspg/tcsfw), compares the claims in a product’s *security statement* with evidence from security tools. Development continues under the name [Toolsaf](https://github.com/testofthings/toolsaf).
+A TLS client should reject a server certificate that does not match the hostname it requested. [TryTLS](https://github.com/ouspg/trytls) tested that expectation across client libraries by comparing observed connection results with expected outcomes. Rauli Kaksonen’s [2024 doctoral thesis](https://oulurepo.oulu.fi/items/362da533-bde0-4e2e-9ae0-736d752a14a9) addresses a broader question: how can others verify the security claims made about an IoT product as its software and configuration change? His prototype, [Tcsfw](https://github.com/ouspg/tcsfw), compares the claims in a product’s *security statement* with evidence from security tools. Development continues under the name [Toolsaf](https://github.com/testofthings/toolsaf).
 
 Some discrepancies become apparent only when an expected response or restriction is missing. A service may receive a request but never reply. A firewall policy may leave a service unrestricted. In [*Observing what is not there*](https://oulurepo.oulu.fi/items/62ac3e10-8ea9-452e-ac29-504ae00d9ebb), Pekka Pietikäinen describes an assessment of an operational voice over IP system. By combining interviews, documentation, network traffic and scan results, the researchers identified nine security issues. No single source revealed all nine. The [firru](https://github.com/ouspg/firru) tool applies a related idea to firewalls: it compares the intended policy with the rules deployed on each host and the traffic observed on the network.
 
 Other analysts should be able to repeat an assessment. In the [CinCan project](https://cincan.io/), the University of Oulu, JAMK University of Applied Sciences and the National Cyber Security Centre Finland worked together on repeatable methods for digital forensics. CinCan provides [analysis tools packaged in containers](https://github.com/cincanproject/tools) that analysts can combine into [pipelines](https://gitlab.com/CinCan/minion). This lets an analyst repeat the same sequence of steps on new evidence.
 
-[Test a security claim in your browser](/demo/#security-claims).
+[Test a security claim in your browser](/playground/#security-claims).
 
 </ResearchTopic>
 <ResearchTopic topic="ai">
 
 Machine-learning systems, and large language models in particular, bring new kinds of weaknesses: inputs that change a model’s behaviour, leaks of training or user data, and unsafe actions taken on a user’s behalf. We study how such weaknesses can be found systematically and measured with repeatable tests.
 
-[Explore what a language model remembers](/demo/#model-memory).
+[Explore what a language model remembers](/playground/#model-memory).
 
 </ResearchTopic>
 <ResearchTopic topic="quantum">

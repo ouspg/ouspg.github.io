@@ -1,19 +1,15 @@
 /* Display sizes here are specific to the home page and stay out of the type scale. */
-.figures-header {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  justify-content: space-between;
-  padding-bottom: var(--space-3);
-  border-bottom: var(--rule-accent);
+.figures > .figure {
+  border-top: 1px solid var(--line);
 }
-.figures-header .section-title {
-  margin: 0;
+@media (min-width: 48rem) {
+  .home-intro + .figures {
+    margin-block-start: calc(var(--space-section) + var(--space-7));
+  }
 }
 .figures-main {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .figure {
   display: grid;
@@ -37,8 +33,8 @@
 .figure-label {
   font-weight: var(--weight-bold);
 }
-.figure-label span {
-  padding-left: var(--space-1);
+.figure-label .link-arrow {
+  margin-inline-start: var(--space-1);
   color: var(--accent);
 }
 .roster {
@@ -56,8 +52,15 @@
 .roster-figure + .roster-figure {
   border-left: 1px solid var(--line);
 }
+.roster-figure .figure-value {
+  font-size: var(--text-section);
+}
 .roster-figure:is(:hover, :focus-visible) {
   background: var(--surface-subtle);
+}
+@media (641px <= width <= 989px) {
+  .figures-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figure:nth-child(odd) { border-left: 0; }
 }
 @media (max-width: 640px) {
   .figures-main {
@@ -72,9 +75,11 @@
   .figure + .figure {
     border-left: 0;
   }
-  .figure-value {
-    grid-row: span 2;
+  .figure .figure-value {
     font-size: 2.6rem;
+  }
+  .figures-main .figure-value {
+    grid-row: span 2;
   }
   .figure small {
     grid-column: 2;

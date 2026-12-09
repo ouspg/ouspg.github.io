@@ -6,6 +6,8 @@ type Person = { url?: string } & (
   | ((Named | Anonymous) & { status: 'alumni' | 'affiliated'; title?: never })
 );
 
+export const provisionalAlumniCount = '100+';
+
 export const people: Person[] = [
   { status: 'current', name: 'Salla Kuura', title: 'Associate professor' },
   { status: 'current', name: 'Elina Vaski', title: 'Professor' },
@@ -22,10 +24,4 @@ export const people: Person[] = [
   { status: 'current', name: 'Kajo Salmi', title: 'Research assistant' },
   { status: 'current', name: 'Aino Sumu', title: 'Research assistant' },
   { status: 'current', name: 'Valo Oksa', title: 'Research assistant' },
-  { status: 'alumni', name: 'Meri Kaarre' },
-  { status: 'alumni', statement: 'I helped assemble the first set of broken messages we used in the protocol testing lab.' },
-  { status: 'alumni', name: 'Nella Kaski' },
-  { status: 'affiliated', name: 'Otso Vanne', url: 'https://example.org/@otso' },
-  { status: 'affiliated', statement: 'I keep older boards running so experiments can be repeated on the original hardware.' },
-  { status: 'affiliated', name: 'Roni Puro' },
 ];

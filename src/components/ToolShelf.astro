@@ -1,4 +1,5 @@
 ---
+import LinkArrow from '../assets/link-arrow.svg';
 import { themes, type Theme } from '../data/tools';
 import PageLink from './PageLink.astro';
 import { getResearchTools } from '../lib/research-tools';
@@ -36,7 +37,7 @@ const filters = (Object.entries(themes) as [Theme, string][])
             <span>{[language, licence].filter(Boolean).join(' · ')}</span>
             <span class="tool-links">
               {[{ label: 'Source', href: source }, ...(githubMirror ? [{ label: 'GitHub mirror', href: githubMirror }] : []), ...links].map(link => (
-                <PageLink href={link.href} aria-label={`${name}: ${link.label}`}>{link.label} <span aria-hidden="true">↗</span></PageLink>
+                <PageLink href={link.href} aria-label={`${name}: ${link.label}`}>{link.label} <LinkArrow /></PageLink>
               ))}
             </span>
           </p>

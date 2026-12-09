@@ -1,5 +1,6 @@
 ---
-import { people } from '../data/people';
+import LinkArrow from '../assets/link-arrow.svg';
+import { people, provisionalAlumniCount } from '../data/people';
 
 // Profile links are labelled by their site. A site not listed here shows its address.
 const sites = {
@@ -19,30 +20,34 @@ function initials(name: string) {
 
 const groups = [
   { id: 'current-members', heading: 'Current team', members: people.filter(p => p.status === 'current') },
-  { id: 'alumni-and-affiliates', heading: 'Alumni and affiliates', members: people.filter(p => p.status !== 'current') },
-].filter(group => group.members.length > 0);
+  { id: 'alumni-and-affiliates', heading: 'Alumni and affiliates', count: provisionalAlumniCount, members: people.filter(p => p.status !== 'current') },
+].filter(group => group.count || group.members.length > 0);
 ---
 
 {groups.length > 1 && (
   <p class="people-jump"><a href="#alumni-and-affiliates">Jump to alumni and affiliates</a></p>
 )}
 
-{groups.map(({ id, heading, members }) => (
+{groups.map(({ id, heading, members, count }) => (
   <section class="people-section section" aria-labelledby={id}>
-    <h2 id={id} class="section-title" tabindex="-1">{heading} ({members.length})</h2>
-    <ul class="people-grid" role="list">
-      {members.map(({ name, title, url, statement }) => (
-        <li class="person-card">
-          <span class:list={['person-mark', { quote: !name }]} aria-hidden="true">{name ? initials(name) : '“'}</span>
-          <div class="person-details">
-            <h3 class="item-title">{name ?? 'Anonymous'}</h3>
-            {title ? <p class="meta">{title}</p> : <p class="meta person-status">Alumni</p>}
-            {statement && <p class="person-statement">{statement}</p>}
-            {url && <p class="person-link meta"><a href={url} aria-label={`${siteName(url)} profile of ${name ?? 'Anonymous'}`}>{siteName(url)} <span aria-hidden="true">↗</span></a></p>}
-          </div>
-        </li>
-      ))}
-    </ul>
+    <h2 id={id} class="section-title" tabindex="-1">{heading} ({count ?? members.length})</h2>
+    {members.length === 0 ? (
+      <p>We’re asking alumni and affiliates for their consent to publish their profiles. We’ll update this directory soon.</p>
+    ) : (
+      <ul class="people-grid" role="list">
+        {members.map(({ name, title, url, statement }) => (
+          <li class="person-card">
+            <span class:list={['person-mark', { quote: !name }]} aria-hidden="true">{name ? initials(name) : '“'}</span>
+            <div class="person-details">
+              <h3 class="item-title">{name ?? 'Anonymous'}</h3>
+              {title ? <p class="meta">{title}</p> : <p class="meta person-status">Alumni</p>}
+              {statement && <p class="person-statement">{statement}</p>}
+              {url && <p class="person-link meta"><a href={url} aria-label={`${siteName(url)} profile of ${name ?? 'Anonymous'}`}>{siteName(url)} <LinkArrow /></a></p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
   </section>
 ))}
 

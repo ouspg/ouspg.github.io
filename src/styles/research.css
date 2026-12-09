@@ -100,8 +100,61 @@
   }
 }
 @media screen and (width < 48rem) {
+  .diagram-themes,
+  .research-diagram nav { position: relative; }
+  .diagram-themes { padding-inline-start: var(--stem); }
+  .research-diagram nav { margin-block-start: calc(2 * var(--stem)); }
   .diagram-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .diagram-topics p { display: none; }
+
+  .diagram-themes::before,
+  .diagram-row > li::before,
+  .research-diagram nav::before,
+  .diagram-topics > li:nth-child(odd)::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    border-color: var(--line-strong);
+    border-style: solid;
+    border-width: 0;
+  }
+  /* The theme rail turns into the centre gutter between topic cards. */
+  .diagram-themes::before {
+    inset-inline-start: 0;
+    inset-block: var(--space-6) calc(-1 * var(--stem));
+    border-inline-start-width: 1px;
+  }
+  .diagram-themes > li::before {
+    inset-inline-end: 100%;
+    inset-block-start: calc(var(--space-6) - 2px);
+    inline-size: calc(var(--stem) + 1px);
+    border-block-start-width: 1px;
+  }
+  .research-diagram nav::before {
+    inset-inline-start: 0;
+    inset-block-end: 100%;
+    inline-size: 50%;
+    block-size: var(--stem);
+    border-block-start-width: 1px;
+    border-inline-end-width: 1px;
+  }
+  .diagram-topics > li::before {
+    inset-block-start: 50%;
+    inset-inline-start: 100%;
+    inline-size: calc(var(--gap) / 2 + 1px);
+    border-block-start-width: 1px;
+  }
+  .diagram-topics > li:nth-child(even)::before {
+    inset-inline: auto 100%;
+  }
+  .diagram-topics > li:nth-child(odd)::after {
+    inset-inline-start: calc(100% + var(--gap) / 2 + 1px);
+    inset-block: -1px calc(-1 * var(--gap) - 1px);
+    border-inline-start-width: 1px;
+  }
+  .diagram-topics > li:nth-child(odd):nth-last-child(-n + 2)::after {
+    inset-block-end: 50%;
+  }
 }
 @media print {
   .diagram-row { break-inside: avoid; }
@@ -267,7 +320,7 @@
 .tool-links a {
   color: var(--ink);
 }
-.tool-links a span {
+.tool-links .link-arrow {
   color: var(--accent);
 }
 .tool-card.featured {

@@ -5,8 +5,8 @@ import { researchThemes, researchTopics } from '../data/research-themes';
 <div class="research-diagram">
   <h2 class="diagram-heading" id="research-themes-heading">Research themes</h2>
   <ul class="diagram-row diagram-themes" role="list">
-    {researchThemes.map(({ name, description }) => (
-      <li>
+    {researchThemes.map(({ id, name, description }) => (
+      <li id={id}>
         <h3 class="item-title">{name}</h3>
         <p>{description}</p>
       </li>

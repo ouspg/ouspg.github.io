@@ -1,7 +1,6 @@
 ---
 import GroupFigures from '../components/GroupFigures.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { researchTopics } from '../data/research-themes';
 import '../styles/home.css';
 
 const foundingYear = 1996;
@@ -27,21 +26,5 @@ const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Europe/
       </span>
     </a>
   </header>
-  <section class="wrap section home-themes" aria-labelledby="home-themes-title">
-    <header class="home-themes-header">
-      <h2 id="home-themes-title" class="subsection-title">Research topics</h2>
-      <a href="/research/">Research and tools <span aria-hidden="true">→</span></a>
-    </header>
-    <ol role="list">
-      {researchTopics.map(({ name, id, question }) => (
-        <li>
-          <a href={`/research/#${id}`}>
-            <span class="meta">{name}</span>
-            <span class="home-theme-question">{question}</span>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </section>
   <GroupFigures />
 </SiteLayout>

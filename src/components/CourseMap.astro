@@ -1,4 +1,5 @@
 ---
+import LinkArrow from '../assets/link-arrow.svg';
 import type { Catalogue } from '../lib/peppi/catalogue';
 import { initialMapCourse, studyPathName } from '../lib/peppi/config';
 import type { Semester } from '../lib/peppi/timetable';
@@ -101,7 +102,7 @@ const initial = courses.find(course => course.code === initialMapCourse)?.code ?
         <div>
           <small class="meta">{c.code} · {c.credits} ECTS</small>
           <h3 class="subsection-title">{c.title}</h3>
-          <a href={c.href} target="_blank" rel="noopener">Peppi course record ↗</a>
+          <a href={c.href} target="_blank" rel="noopener">Peppi course record <LinkArrow /></a>
         </div>
         <div>
           <h4>Planned timing</h4>

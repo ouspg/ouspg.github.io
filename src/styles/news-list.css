@@ -19,7 +19,7 @@
   font-weight: var(--weight-semibold);
   line-height: var(--leading-heading);
 }
-.news-arrow {
+.news-list .link-arrow {
   color: var(--accent);
 }
 .news-list a:is(:hover, :focus-visible) {

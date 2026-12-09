@@ -1,9 +1,9 @@
 import { slug, themes, tools, type Theme } from './tools';
 
 export const researchThemes = [
-  { name: 'Building Security In (BSI)', description: 'Build security into software and systems from the start, through design, implementation and testing.' },
-  { name: 'Managing complexity', description: 'Make complex systems easier to analyse so we can demonstrate which security requirements they meet.' },
-  { name: 'Security awareness and education', description: 'Show why security problems matter and teach people how to recognise and address them.' },
+  { id: 'building-security-in', name: 'Building Security In (BSI)', description: 'Build security into software and systems from the start, through design, implementation and testing.' },
+  { id: 'managing-complexity', name: 'Managing complexity', description: 'Make complex systems easier to analyse so we can demonstrate which security requirements they meet.' },
+  { id: 'security-awareness-and-education', name: 'Security awareness and education', description: 'Show why security problems matter and teach people how to recognise and address them.' },
 ];
 
 const questions: Record<Theme, string> = {

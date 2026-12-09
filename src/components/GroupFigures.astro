@@ -1,6 +1,10 @@
 ---
+import LinkArrow from '../assets/link-arrow.svg';
 import { getCatalogue } from '../lib/peppi/catalogue';
 import baseline from '../data/listings-baseline.json';
+import { people, provisionalAlumniCount } from '../data/people';
+import { researchThemes } from '../data/research-themes';
+import { tools } from '../data/tools';
 import '../styles/group-figures.css';
 
 const { courses } = await getCatalogue();
@@ -11,31 +15,32 @@ const measures = [
   { value: active.length, label: 'Active courses', detail: `${bachelorCount} bachelor’s · ${active.length - bachelorCount} master’s`, href: '/studying/#courses-title' },
   { value: credits, label: 'Available credits', detail: 'ECTS across active courses', href: '/studying/#courses-title' },
   { value: baseline.supervisedTheses.length, label: 'Supervised theses', detail: 'Browse the OuluREPO records', href: '/theses/#thesis-heading' },
+  { value: tools.length, label: 'Open-source tools', detail: 'Current and historical projects', href: '/research/#tools-title' },
 ];
 const roster = [
-  { label: 'Current members', href: '/people/#current-members' },
-  { label: 'Alumni', href: '/people/#alumni-and-affiliates' },
+  { value: people.filter(person => person.status === 'current').length, label: 'Current members', href: '/people/#current-members' },
+  { value: provisionalAlumniCount, label: 'Alumni', href: '/people/#alumni-and-affiliates' },
 ];
 ---
-<section class="wrap section figures" aria-labelledby="figures-title">
-  <header class="figures-header">
-    <!-- <h2 id="figures-title" class="section-title">OUSPG in numbers</h2> -->
-    <!-- <a href="/about/">About the group <span aria-hidden="true">→</span></a> -->
-  </header>
+<section class="wrap section figures" aria-label="OUSPG in numbers">
+  <a class="figure" href="/research/#themes-title">
+    <strong class="figure-value">{researchThemes.length}</strong>
+    <span class="figure-label">Research themes <LinkArrow /></span>
+  </a>
   <div class="figures-main">
     {measures.map(m => (
       <a class="figure" href={m.href}>
         <strong class="figure-value">{m.value}</strong>
-        <span class="figure-label">{m.label} <span aria-hidden="true">↗</span></span>
+        <span class="figure-label">{m.label} <LinkArrow /></span>
         <small class="meta">{m.detail}</small>
       </a>
     ))}
   </div>
   <div class="roster">
-    {roster.map(({ label, href }) => (
-      <a class="roster-figure" href={href}>
-        <span class="figure-label">{label} <span aria-hidden="true">↗</span></span>
-        <small class="meta">Roster in preparation</small>
+    {roster.map(({ value, label, href }) => (
+      <a class="roster-figure" href={value ? href : '/people/'}>
+        <strong class="figure-value">{value}</strong>
+        <span class="figure-label">{label} <LinkArrow /></span>
       </a>
     ))}
   </div>

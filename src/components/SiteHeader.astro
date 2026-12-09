@@ -3,7 +3,7 @@ import groupMark from '../assets/ouspg.svg?url';
 
 const routes = {
   Home: '/', Studying: '/studying/', Theses: '/theses/', People: '/people/',
-  Research: '/research/', Demo: '/demo/', Contact: undefined, About: '/about/',
+  Research: '/research/', Playground: '/playground/', Contact: undefined, About: '/about/',
 };
 const pathname = Astro.url.pathname.replace(/\/?$/, '/');
 const navigation = Object.entries(routes).map(([label, href]) => ({ label, href, current: href === pathname }));
