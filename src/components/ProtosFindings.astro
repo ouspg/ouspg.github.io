@@ -1,0 +1,107 @@
+---
+import PageLink from './PageLink.astro';
+
+const suites = [
+  {
+    name: 'WAP and HTTP',
+    finding: 'The 2001 study recorded failures in all 7 WAP gateway runs, all 10 WAP terminal runs and 6 of 12 HTTP client runs.',
+    source: 'https://publications.vtt.fi/pdf/publications/2001/P448.pdf#page=103',
+    cves: [],
+  },
+  {
+    name: 'LDAPv3',
+    finding: 'Six of eight directory servers failed in the original study. Later tests also exposed a failure in Microsoft Exchange.',
+    source: 'https://insights.sei.cmu.edu/documents/508/2001_019_001_496192.pdf#page=89',
+    cves: [
+      'CVE-2001-0974', 'CVE-2001-0975', 'CVE-2001-1306', 'CVE-2001-1307', 'CVE-2001-1308', 'CVE-2001-1309',
+      'CVE-2001-1310', 'CVE-2001-1311', 'CVE-2001-1312', 'CVE-2001-1313', 'CVE-2001-1314', 'CVE-2001-1315',
+      'CVE-2001-1316', 'CVE-2001-1317', 'CVE-2001-1318', 'CVE-2001-1319', 'CVE-2001-1320', 'CVE-2001-1321',
+    ],
+  },
+  {
+    name: 'SNMPv1',
+    finding: 'OUSPG found failures in how network devices handled management requests and notifications. Two CVEs cover multiple vendors.',
+    source: 'https://insights.sei.cmu.edu/documents/509/2002_019_001_496196.pdf#page=12',
+    cves: ['CVE-2002-0012', 'CVE-2002-0013', 'CVE-2002-0053', 'CVE-2006-2444'],
+  },
+  {
+    name: 'SIP',
+    finding: 'CERT reported that several internet telephony products could crash while processing call invitations.',
+    source: 'https://kb.cert.org/vuls/id/528719',
+    cves: ['CVE-2003-1108', 'CVE-2003-1109', 'CVE-2003-1110', 'CVE-2003-1111', 'CVE-2003-1112', 'CVE-2003-1113', 'CVE-2003-1114', 'CVE-2003-1115'],
+  },
+  {
+    name: 'H.323 / H.225',
+    finding: 'A suite developed by OUSPG and the UK’s NISCC exposed failures during call setup in voice and video systems.',
+    source: 'https://insights.sei.cmu.edu/documents/511/2004_019_001_496204.pdf#page=5',
+    cves: ['CVE-2003-0819', 'CVE-2004-0054', 'CVE-2004-0056', 'CVE-2004-0097', 'CVE-2004-2629', 'CVE-2004-2758'],
+  },
+  {
+    name: 'IKEv1',
+    finding: 'Cisco reported that the suite exposed faults that could cause devices to restart during VPN key exchange.',
+    source: 'https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20051114-ipsec.html',
+    cves: [
+      'CVE-2005-3666', 'CVE-2005-3667', 'CVE-2005-3668', 'CVE-2005-3669', 'CVE-2005-3670', 'CVE-2005-3671',
+      'CVE-2005-3672', 'CVE-2005-3673', 'CVE-2005-3674', 'CVE-2005-3732', 'CVE-2005-3733', 'CVE-2005-3768',
+      'CVE-2005-3915', 'CVE-2005-3985', 'CVE-2005-4321', 'CVE-2005-4465', 'CVE-2005-4564', 'CVE-2005-4565',
+      'CVE-2005-4566', 'CVE-2005-4570', 'CVE-2006-0718', 'CVE-2006-1268', 'CVE-2006-1646', 'CVE-2006-2298',
+    ],
+  },
+  {
+    name: 'DNS',
+    finding: 'OUSPG and NISCC reported failures in DNS implementations. Juniper confirmed a fault in the DNS client on its E-series routers.',
+    source: 'https://kb.cert.org/vuls/id/955777',
+    cves: ['CVE-2006-2072', 'CVE-2006-2073', 'CVE-2006-2074', 'CVE-2006-2075', 'CVE-2006-2076', 'CVE-2006-2078', 'CVE-2006-2240', 'CVE-2006-7054'],
+  },
+  {
+    name: 'Genome archive formats',
+    finding: 'In the follow-up Genome project, four of five antivirus products failed when tested with archive files.',
+    source: 'https://www.usenix.org/legacy/event/woot08/tech/full_papers/viide/viide.pdf#page=4',
+    cves: ['CVE-2008-1372', 'CVE-2008-1387', 'CVE-2008-1412', 'CVE-2008-1837', 'CVE-2008-6536', 'CVE-2008-6903', 'CVE-2008-7144'],
+  },
+];
+---
+
+<table aria-describedby="protos-counts">
+  <caption>Published findings from PROTOS and its follow-up studies</caption>
+  <thead>
+    <tr><th scope="col">Test suite</th><th scope="col">Reported finding</th><th scope="col">CVE records</th></tr>
+  </thead>
+  <tbody>
+    {suites.map(({ name, finding, source, cves }) => (
+      <tr>
+        <th scope="row"><PageLink href={source}>{name}</PageLink></th>
+        <td>{finding}</td>
+        <td>
+          {cves.length ? (
+            <PageLink href={`https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=${cves.join(',')}`} aria-label={`View ${cves.length} ${name} CVE records in the NVD API`}>{cves.length}</PageLink>
+          ) : 'None identified'}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<p id="protos-counts" class="meta">A December 2026 review identified {suites.reduce((total, suite) => total + suite.cves.length, 0)} CVE records that link findings to these suites, including later tests by others. Some records cover multiple products or overlap with vendor-specific records.</p>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+  caption, th, td { text-align: start; }
+  caption {
+    padding-block: var(--space-3);
+    font-weight: var(--weight-semibold);
+  }
+  th, td {
+    padding: var(--space-2);
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  thead { background: var(--surface); }
+  th:last-child, td:last-child {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

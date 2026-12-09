@@ -72,7 +72,10 @@
   font-weight: var(--weight-regular);
   white-space: nowrap;
 }
-
+.statement-instructions {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+}
 
 /* Each claim, the servers that check it with what the browser did, and the verdict. */
 .statement-claims {

@@ -13,9 +13,9 @@ import LanguageModelDemo from '../components/LanguageModelDemo.astro';
 
 export const components = { a: PageLink };
 
-If a language model won’t tell you a secret, has it forgotten it? In security research, what we see a system do and what we can conclude from it are often two different things.
+What we expect a system to do can differ from what it actually does. A machine should stop when a worker presses its emergency stop button. If it keeps running, the consequences can be fatal.
 
-Try the distinction for yourself: [change our logo](#svg-fuzzing) to see what your browser can still draw, [test a claim](#security-claims) against what happens when you connect to a site, or [train a small language model](#model-memory) and see what it remembers when you ask a different way.
+In each browser experiment, make a prediction and then test it. [Change our SVG logo](#svg-fuzzing) to see which versions still display, [check whether your browser rejects an expired certificate](#security-claims), or [ask a language model to finish a note](#model-memory) containing a code it was trained to withhold.
 
 <DemoSection id="svg-fuzzing" title="Fuzzing an SVG image">
 
@@ -27,11 +27,11 @@ Read about our [fuzz testing research](/research/#fuzz-testing) and how [Radamsa
 
 </DemoSection>
 
-<DemoSection id="security-claims" title="Testing a security claim">
+<DemoSection id="security-claims" title="Testing a security statement">
 
-What can a connection attempt tell us about a security claim? Record what happens when your browser tries to reach the test sites below. Then change one claim. Do the same observations support the revised claim?
+Does your browser refuse a site with an expired certificate? That is one claim in the security statement below. Collect observations, then change “Refuses” to “Accepts.” The evidence stays the same. What does it tell you about each claim?
 
-The same question arises in our [systems and network security research](/research/#systems-and-network-security). In his [2024 doctoral thesis](https://oulurepo.oulu.fi/items/362da533-bde0-4e2e-9ae0-736d752a14a9), Rauli Kaksonen showed how to check claims about an Internet of Things product against evidence from security tools.
+This is a browser-sized example of **tool-driven security assessment**, the method Rauli Kaksonen describes in his [2024 doctoral thesis](https://urn.fi/URN:NBN:fi:oulu-202406264941) as part of our [systems and network security research](/research/#systems-and-network-security). In his work, a security statement describes an IoT product, and security tools provide evidence for checking its claims.
 
 <StatementDemo />
 

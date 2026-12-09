@@ -41,21 +41,23 @@ const parts = (host: string) => host.split(/(?=\.)/);
       </p>
       <p>
         Sites with valid certificates serve as controls. If those connections succeed but a connection to a site with
-        an expired certificate fails, the result is consistent with the claim. It does not establish why the connection
-        failed. For the key exchange claim, the server reports what it negotiated with your browser.
+        an expired certificate fails, the “Refuses” claim passes this test. The browser does not report the cause of the
+        failure. For the key exchange claim, the server reports what it negotiated with your browser.
       </p>
       <p>
-        Once you have collected observations, switch a claim from “Refuses” to “Accepts” and compare the result.
+        A claim earns “Pass” when the observations support it and “Fail” when they contradict it.
+        “Inconclusive” means the evidence is insufficient to decide.
         The last row asks whether this page contacted any hosts the statement did not name.
       </p>
       <p class="meta">
-        When you select “Collect observations”, your browser contacts <PageLink href="https://badssl.com">badssl.com</PageLink>,
+        When you select “Test claims”, your browser contacts <PageLink href="https://badssl.com">badssl.com</PageLink>,
         revocation test sites run by certificate authorities, and Cloudflare’s research server.
       </p>
     </section>
 
     <header class="statement-head">
       <p class="statement-title">Security statement <span class="meta">Your browser<span data-browser></span></span></p>
+      <p class="statement-instructions">Select <strong>Test claims</strong>, then switch a claim between <strong>Refuses</strong> and <strong>Accepts</strong>. Its verdict updates using the same evidence.</p>
     </header>
     <ul class="statement-claims" role="list">
       {claims.map(({ id, verb, object, hosts, control, report }) => (
@@ -85,8 +87,8 @@ const parts = (host: string) => host.split(/(?=\.)/);
       </li>
     </ul>
     <div class="statement-actions">
-      <button type="button" class="control" data-check>Collect observations</button>
-      <p class="statement-summary" aria-live="polite" data-summary>When you select “Collect observations”, your browser contacts test servers at badssl.com, Google, SSL.com and Cloudflare.</p>
+      <button type="button" class="control" data-check>Test claims</button>
+      <p class="statement-summary" aria-live="polite" data-summary>During the tests, your browser contacts servers at badssl.com, Google, SSL.com and Cloudflare.</p>
     </div>
   </div>
 </figure>
@@ -154,14 +156,14 @@ const parts = (host: string) => host.split(/(?=\.)/);
 
   type Verdict = { text: string; state: 'holds' | 'fails' | 'open' | 'control' };
 
-  const consistent: Verdict = { text: 'Consistent', state: 'holds' };
-  const contradicted: Verdict = { text: 'Contradicted', state: 'fails' };
+  const pass: Verdict = { text: 'Pass', state: 'holds' };
+  const fail: Verdict = { text: 'Fail', state: 'fails' };
   const inconclusive: Verdict = { text: 'Inconclusive', state: 'open' };
 
   function judge(claim: HTMLElement, controlsReached: boolean): Verdict | undefined {
     if (claim.dataset['claim'] === 'page') {
       if (!unexpected) return undefined;
-      return unexpected.length ? contradicted : consistent;
+      return unexpected.length ? fail : pass;
     }
     const results = hostsOf(claim).map(host => seen.get(host));
     if (results.some(result => !result)) return undefined;
@@ -171,15 +173,15 @@ const parts = (host: string) => host.split(/(?=\.)/);
     // Post-quantum key exchange in browsers combines X25519 with ML-KEM, which was called Kyber in its drafts.
     if (claim.hasAttribute('data-report')) {
       if (results.includes('No report')) return inconclusive;
-      return results.every(result => /mlkem|kyber/i.test(result ?? '')) ? consistent : contradicted;
+      return results.every(result => /mlkem|kyber/i.test(result ?? '')) ? pass : fail;
     }
     if (!controlsReached) return checking ? undefined : inconclusive;
     if (claim.dataset['expect'] === 'refuse') {
-      if (results.includes('Connected')) return contradicted;
-      return results.includes('Timed out') ? inconclusive : consistent;
+      if (results.includes('Connected')) return fail;
+      return results.includes('Timed out') ? inconclusive : pass;
     }
     // A failed request does not establish whether the browser accepted the certificate or TLS setting.
-    return results.every(result => result === 'Connected') ? consistent : inconclusive;
+    return results.every(result => result === 'Connected') ? pass : inconclusive;
   }
 
   // The verdicts follow from the observations and from what each claim says, so changing a claim needs no new check.
@@ -194,7 +196,7 @@ const parts = (host: string) => host.split(/(?=\.)/);
       const verdict = judge(claim, controlsReached);
       const cell = claim.querySelector<HTMLElement>('[data-verdict]');
       if (cell) {
-        cell.textContent = verdict?.text ?? (checking ? 'Collecting…' : claim.hasAttribute('data-control') ? 'Control' : '');
+        cell.textContent = verdict?.text ?? (checking ? 'Testing…' : claim.hasAttribute('data-control') ? 'Control' : '');
         cell.dataset['state'] = verdict?.state ?? '';
       }
 
@@ -218,7 +220,7 @@ const parts = (host: string) => host.split(/(?=\.)/);
     }
     if (!summary || checking || !seen.size) return;
     summary.textContent = controlsReached
-      ? 'Observations collected. Change a claim to compare it with the same evidence. No new connection is made.'
+      ? 'Tests complete. Change a claim to see its verdict, or select “Test again” for fresh observations.'
       : 'Not all control servers could be reached. The connection results cannot distinguish a certificate issue from a network restriction.';
   }
 
@@ -229,9 +231,9 @@ const parts = (host: string) => host.split(/(?=\.)/);
     unexpected = undefined;
     if (checkButton) {
       checkButton.disabled = true;
-      checkButton.textContent = 'Collecting…';
+      checkButton.textContent = 'Testing…';
     }
-    if (summary) summary.textContent = 'Connecting to the test servers…';
+    if (summary) summary.textContent = 'Testing your browser’s connections to the servers…';
     render();
 
     const hosts = [...new Set(claims.flatMap(hostsOf))];
@@ -247,7 +249,7 @@ const parts = (host: string) => host.split(/(?=\.)/);
     checking = false;
     if (checkButton) {
       checkButton.disabled = false;
-      checkButton.textContent = 'Collect again';
+      checkButton.textContent = 'Test again';
     }
     render();
   }

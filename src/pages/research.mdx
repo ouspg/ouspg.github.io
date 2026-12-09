@@ -5,6 +5,7 @@ description: How OUSPG builds security into systems, manages complexity and teac
 ---
 
 import PageLink from '../components/PageLink.astro';
+import ProtosFindings from '../components/ProtosFindings.astro';
 import ResearchDiagram from '../components/ResearchDiagram.astro';
 import ResearchTopic from '../components/ResearchTopic.astro';
 import ToolShelf from '../components/ToolShelf.astro';
@@ -27,10 +28,11 @@ Three research themes guide our work across the topics below. The [open-source t
 
 Fuzz testing feeds a program large numbers of unexpected, malformed or random inputs and watches for crashes, hangs and other failures. We began this work with the [PROTOS project](/about/#history), which tested protocol implementations as black boxes, and continued it in the Protocol Genome Project, which inferred the structure of unknown data formats from examples.
 
-While fuzz testing originated with Barton Miller's random-input experiments in 1988, its emergence as a systematic, model-based and industrially viable methodology for discovering security vulnerabilities in communication protocol implementations can largely be attributed to the PROTOS research conducted at the University of Oulu and VTT between 1999 and 2001.
+While fuzz testing originated with Barton Miller's random-input experiments in 1988, its emergence as a systematic, model-based and industrially viable methodology for discovering security vulnerabilities in communication protocol implementations can largely be attributed to the PROTOS research conducted at OUSPG and VTT between 1999 and 2001.
 
-The PROTOS-project concept was originally proposed by Marko Laakso, who is the founder of the Oulu University Secure Programming Group (OUSPG).
-Rauli Kaksonen described the PROTOS testing method in his [2001 licentiate thesis, *A Functional Method for Assessing Protocol Implementation Security*](https://publications.vtt.fi/pdf/publications/2001/P448.pdf). Later tools included Aki Helin’s [Radamsa](#tool-radamsa), which mutates sample inputs, and Atte Kettunen’s [NodeFuzz](#tool-nodefuzz), a browser-testing harness.
+<ProtosFindings />
+
+Rauli Kaksonen described the PROTOS testing method and reported failures in 40 of 49 test runs in his [2001 licentiate thesis, *A Functional Method for Assessing Protocol Implementation Security*](https://publications.vtt.fi/pdf/publications/2001/P448.pdf#page=103). Later tools included Aki Helin’s [Radamsa](#tool-radamsa), which mutates sample inputs, and Atte Kettunen’s [NodeFuzz](#tool-nodefuzz), a browser-testing harness.
 
 Public Firefox and Chrome advisories credit Aki Helin and Atte Kettunen with findings covering more than 150 distinct CVEs. In 2010, Mozilla credited Helin with reporting [a Firefox bug triggered by malformed PNG images](https://www.mozilla.org/en-US/security/advisories/mfsa2010-41/). A [December 2011 Chrome release](https://chromereleases.googleblog.com/2011/12/stable-channel-update.html) credited both researchers: Helin found bugs in PDF and SVG parsing, and Kettunen found bugs in PDF font and cross-reference handling. In 2012, Mozilla credited Kettunen with finding [two Firefox bugs in SVG animation and filters](https://www.mozilla.org/en-US/security/advisories/mfsa2012-14/).
 
