@@ -13,7 +13,7 @@ const filters = (Object.entries(themes) as [Theme, string][])
 <section class="research-tools section" aria-labelledby="tools-title">
   <div class="tools-header">
     <h2 id="tools-title" class="section-title">Tools</h2>
-    <div class="tool-filter" role="group" aria-label="Show tools by theme" hidden>
+    <div class="tool-filter" role="group" aria-label="Show tools by research topic" hidden>
       <button type="button" class="control" aria-pressed="true" data-theme="">All <span>{tools.length}</span></button>
       {filters.map(({ theme, name, count }) => (
         <button type="button" class="control" aria-pressed="false" data-theme={theme}>{name} <span>{count}</span></button>

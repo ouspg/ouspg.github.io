@@ -1,7 +1,7 @@
 ---
 import GroupFigures from '../components/GroupFigures.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { researchThemes } from '../data/research-themes';
+import { researchTopics } from '../data/research-themes';
 import '../styles/home.css';
 
 const foundingYear = 1996;
@@ -16,7 +16,7 @@ const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Europe/
   <header class="wrap home-intro">
     <div>
       <h1 class="page-title">We break things<br /><strong>to make them better.</strong></h1>
-      <p class="home-summary">We develop tools and methods to improve the security and safety of software and complex networked systems. We also teach cyber security at the University of Oulu.</p>
+
     </div>
     <a class="research-counter" href="/about/">
       <strong class="research-years">{Number(year) - foundingYear}</strong>
@@ -29,11 +29,11 @@ const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Europe/
   </header>
   <section class="wrap section home-themes" aria-labelledby="home-themes-title">
     <header class="home-themes-header">
-      <h2 id="home-themes-title" class="subsection-title">Research themes</h2>
+      <h2 id="home-themes-title" class="subsection-title">Research topics</h2>
       <a href="/research/">Research and tools <span aria-hidden="true">→</span></a>
     </header>
     <ol role="list">
-      {researchThemes.map(({ name, id, question }) => (
+      {researchTopics.map(({ name, id, question }) => (
         <li>
           <a href={`/research/#${id}`}>
             <span class="meta">{name}</span>

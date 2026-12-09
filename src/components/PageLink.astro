@@ -5,7 +5,7 @@ type Props = HTMLAttributes<'a'>;
 const { href, target, rel, ...attrs } = Astro.props;
 const base = Astro.site ?? Astro.url;
 const url = href ? URL.parse(href, base) : null;
-const external = /^\/research\/?$/.test(Astro.url.pathname) && url &&
+const external = /^\/(research|demo)\/?$/.test(Astro.url.pathname) && url &&
   (url.protocol === 'https:' || url.protocol === 'http:') && url.origin !== base.origin;
 ---
 

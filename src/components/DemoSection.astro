@@ -1,0 +1,15 @@
+---
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+
+<section class="section" aria-labelledby={id}>
+  <h2 class="section-title" id={id}>{title}</h2>
+  <slot />
+</section>
+
+<style>
+  section { max-width: 48rem; }
+  h2 { scroll-margin-block-start: var(--space-4); }
+  section > :global(p) { max-width: var(--measure); }
+</style>

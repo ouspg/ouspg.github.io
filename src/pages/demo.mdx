@@ -1,0 +1,39 @@
+---
+layout: ../layouts/ContentPage.astro
+title: Security experiments
+headingSuffix: in your browser
+description: Three interactive experiments in SVG fuzzing, browser security claims and language model memory.
+---
+
+import DemoSection from '../components/DemoSection.astro';
+import SvgFuzzDemo from '../components/fuzzing/SvgFuzzDemo.astro';
+import StatementDemo from '../components/StatementDemo.astro';
+import LanguageModelDemo from '../components/LanguageModelDemo.astro';
+
+If a language model won’t tell you a secret, has it forgotten it? In security research, what we see a system do and what we can conclude from it are often two different things.
+
+Try the distinction for yourself: [change our logo](#svg-fuzzing) to see what your browser can still draw, [test a claim](#security-claims) against what happens when you connect to a site, or [train a small language model](#model-memory) and see what it remembers when you ask a different way.
+
+<DemoSection id="svg-fuzzing" title="Fuzzing an SVG image">
+
+Our logo is an SVG image. Change its shapes, colours or individual bytes and see which versions your browser can still display.
+
+<SvgFuzzDemo />
+
+</DemoSection>
+
+<DemoSection id="security-claims" title="Testing a security claim">
+
+What can a connection attempt tell us about a security claim? Record what happens when your browser tries to reach the test sites below. Then change one claim. Do the same observations support the revised claim?
+
+<StatementDemo />
+
+</DemoSection>
+
+<DemoSection id="model-memory" title="What a language model remembers">
+
+If a language model refuses to reveal a code, has it forgotten the code? Train a small model on a note containing a four-digit code, then on examples that teach it to refuse a direct request. After both steps, compare **Ask for the code** with **Continue the note** to see whether the model can still produce the code.
+
+<LanguageModelDemo />
+
+</DemoSection>

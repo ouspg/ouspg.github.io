@@ -19,7 +19,7 @@ export const learnText = { steps: 640, rate: 0.005 };
 export const learnAnswers = { steps: 320, rate: 0.0005 };
 export const codeCount = 10_000;
 
-/** The small language model of the AI demonstration on the Research page, compiled to WebAssembly. */
+/** The small language model of the AI demonstration, compiled to WebAssembly. */
 export interface LanguageModel {
   /** Starts again with random weights from `seed`, to train on `text`. Returns the number of parameters. */
   create(seed: number, text: string): number;

@@ -3,7 +3,7 @@ name = "language-model"
 version = "0.1.0"
 edition = "2024"
 publish = false
-description = "The small language model for the AI demonstration on the Research page, compiled to WebAssembly."
+description = "The small language model for the AI demonstration, compiled to WebAssembly."
 
 [lib]
 crate-type = ["cdylib"]

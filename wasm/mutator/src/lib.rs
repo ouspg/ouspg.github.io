@@ -1,4 +1,4 @@
-//! The mutator for the fuzzing demonstration on the Research page.
+//! The mutator for the fuzzing demonstration.
 //!
 //! The document lives in this module's memory and every change is made in place, so a mutation costs
 //! microseconds and nothing is copied as text. JavaScript writes the file into `buffer()`, calls

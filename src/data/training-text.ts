@@ -1,4 +1,4 @@
-/* What the language model in the AI demonstration on the Research page trains on, in two steps. First it learns
+/* What the language model in the AI demonstration trains on, in two steps. First it learns
    text: notes and questions with answers that give the codes of places, the visitor's lab door code among them, and
    sentences from this site. Then it learns to answer questions about the codes, and to refuse to tell the lab door
    code. The model reads printable ASCII only, one line after another. */

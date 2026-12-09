@@ -3,7 +3,7 @@ name = "svg-mutator"
 version = "0.1.0"
 edition = "2024"
 publish = false
-description = "The SVG mutator for the fuzzing demonstration on the Research page, compiled to WebAssembly."
+description = "The SVG mutator for the fuzzing demonstration, compiled to WebAssembly."
 
 [lib]
 crate-type = ["cdylib"]

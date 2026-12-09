@@ -3,6 +3,7 @@ import DemoInfoButton from '../DemoInfoButton.astro';
 import groupMark from '../../assets/ouspg.svg?url';
 import groupMarkText from '../../assets/ouspg.svg?raw';
 import MutationPicker from './MutationPicker.astro';
+import '../../styles/svg-fuzz-demo.css';
 
 const bytes = new TextEncoder().encode(groupMarkText).length;
 const digits = Math.floor(bytes * Math.log10(256)) + 1;

@@ -1,4 +1,4 @@
-// Research themes in page order and selected open-source tools from OUSPG research and collaborations.
+// Research topics in page order and selected open-source tools from OUSPG research and collaborations.
 // A tool's `since` is the year its repository began, or for Radamsa and Blab their first public commit.
 
 export const themes = {

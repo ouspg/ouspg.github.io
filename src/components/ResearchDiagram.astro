@@ -1,19 +1,26 @@
 ---
-import { researchThemes } from '../data/research-themes';
+import { researchThemes, researchTopics } from '../data/research-themes';
 ---
 
-<nav class="theme-overview" aria-label="Research topics" style={`--topic-count: ${researchThemes.length}`}>
-  <p class="theme-nav-prompt meta">Jump to a research topic</p>
-  <div class="theme-nav">
-    {researchThemes.map(({ id, name }) => <a href={`#${id}`}>{name}</a>)}
-  </div>
-  <ol class="theme-list" role="list">
-    {researchThemes.map(({ id, name, question }) => (
-      <li class="research-topic">
-        <h3 class="theme-head item-title">{name}</h3>
-        <p class="theme-preview">{question}</p>
-        <a class="theme-summary-link" href={`#${id}`} aria-label={`Read more about ${name}`}>Read more</a>
+<div class="research-diagram">
+  <h2 class="diagram-heading" id="research-themes-heading">Research themes</h2>
+  <ul class="diagram-row diagram-themes" role="list">
+    {researchThemes.map(({ name, description }) => (
+      <li>
+        <h3 class="item-title">{name}</h3>
+        <p>{description}</p>
       </li>
     ))}
-  </ol>
-</nav>
+  </ul>
+  <nav id="research-topics" aria-labelledby="research-topics-heading">
+    <h2 class="diagram-heading" id="research-topics-heading">Research topics</h2>
+    <ul class="diagram-row diagram-topics" role="list">
+      {researchTopics.map(({ id, name, question }) => (
+        <li>
+          <a class="item-title" href={`#${id}`}>{name}</a>
+          <p>{question}</p>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>

@@ -1,10 +1,10 @@
 ---
 import type { Theme } from '../data/tools';
-import { researchThemes } from '../data/research-themes';
+import { researchTopics } from '../data/research-themes';
 import ResearchTimeline from './ResearchTimeline.astro';
 
-interface Props { theme: Theme; }
-const { name, id, question, years } = researchThemes.find(topic => topic.theme === Astro.props.theme)!;
+interface Props { topic: Theme; }
+const { name, id, question, years } = researchTopics.find(({ theme }) => theme === Astro.props.topic)!;
 ---
 
 <li class="research-theme" id={id}>

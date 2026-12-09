@@ -1,4 +1,4 @@
-// Mutations in the style of a black-box fuzzer, for the demonstration on the Research page.
+// Mutations in the style of a black-box fuzzer, for the demonstration.
 // Each variant changes the input in one place and keeps the changed text apart, so it can be highlighted.
 
 export interface Variant {

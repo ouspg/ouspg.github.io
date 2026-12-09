@@ -1,5 +1,11 @@
 import { slug, themes, tools, type Theme } from './tools';
 
+export const researchThemes = [
+  { name: 'Building Security In (BSI)', description: 'Build security into software and systems from the start, through design, implementation and testing.' },
+  { name: 'Managing complexity', description: 'Make complex systems easier to analyse so we can demonstrate which security requirements they meet.' },
+  { name: 'Security awareness and education', description: 'Show why security problems matter and teach people how to recognise and address them.' },
+];
+
 const questions: Record<Theme, string> = {
   fuzzing: 'What happens when software receives input that nobody planned for?',
   systems: 'What evidence tells us whether a system behaves as it should?',
@@ -14,7 +20,7 @@ const origins: Partial<Record<Theme, { year: number; label: string; href: string
   ],
 };
 
-export const researchThemes = (Object.keys(themes) as Theme[]).map(theme => {
+export const researchTopics = (Object.keys(themes) as Theme[]).map(theme => {
   const name = themes[theme];
   const steps = [
     ...(origins[theme] ?? []),

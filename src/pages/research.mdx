@@ -1,32 +1,29 @@
 ---
 layout: ../layouts/ContentPage.astro
 title: Research
-description: OUSPG research themes, from fuzz testing to AI and quantum computing, and open-source tools associated with that research.
+description: How OUSPG builds security into systems, manages complexity and teaches security across four research topics.
 ---
 
 import PageLink from '../components/PageLink.astro';
 import ResearchDiagram from '../components/ResearchDiagram.astro';
-import ResearchTheme from '../components/ResearchTheme.astro';
-import SvgFuzzDemo from '../components/fuzzing/SvgFuzzDemo.astro';
+import ResearchTopic from '../components/ResearchTopic.astro';
 import ToolShelf from '../components/ToolShelf.astro';
-import StatementDemo from '../components/StatementDemo.astro';
-import LanguageModelDemo from '../components/LanguageModelDemo.astro';
 import '../styles/research.css';
 
 export const components = { a: PageLink };
 
-{/* Theme descriptions await researcher review. */}
+{/* Topic descriptions await researcher review. */}
 
-We develop tools and methods for vulnerability research and for managing the complexity of software and networked systems. We study how these systems behave under unexpected conditions and what evidence supports claims about their security. This work began with the study of protocol implementations and now spans fuzz testing, systems and network security, AI security, and quantum computing.
+We develop tools and methods for vulnerability research and for managing complexity. We study how systems behave under unexpected conditions and what evidence supports claims about their security. This work began with the study of protocol implementations and now spans fuzz testing, systems and network security, AI security, and quantum computing.
 
-The [research themes](#themes-title) below are organised around the questions we investigate. The [open-source tool catalogue](#tools-title) at the end brings together software from current and earlier work.
+Three [research themes](#themes-title) guide our work across the [topics below](#research-topics). The [open-source tool catalogue](#tools-title) brings together software from current and earlier work.
 
-<section class="research-themes section" id="themes-title" aria-label="Research themes">
+<section class="research-themes section" id="themes-title" aria-labelledby="research-themes-heading">
 
 <ResearchDiagram />
 
 <ol class="theme-list theme-sections" role="list">
-<ResearchTheme theme="fuzzing">
+<ResearchTopic topic="fuzzing">
 
 Fuzz testing feeds a program large numbers of unexpected, malformed or random inputs and watches for crashes, hangs and other failures. We began this work with the [PROTOS project](/about/#history), which tested protocol implementations as black boxes, and continued it in the Protocol Genome Project, which inferred the structure of unknown data formats from examples.
 
@@ -37,14 +34,10 @@ Rauli Kaksonen described the PROTOS testing method in his [2001 licentiate thesi
 
 Public Firefox and Chrome advisories credit Aki Helin and Atte Kettunen with findings covering more than 150 distinct CVEs. In 2010, Mozilla credited Helin with reporting [a Firefox bug triggered by malformed PNG images](https://www.mozilla.org/en-US/security/advisories/mfsa2010-41/). A [December 2011 Chrome release](https://chromereleases.googleblog.com/2011/12/stable-channel-update.html) credited both researchers: Helin found bugs in PDF and SVG parsing, and Kettunen found bugs in PDF font and cross-reference handling. In 2012, Mozilla credited Kettunen with finding [two Firefox bugs in SVG animation and filters](https://www.mozilla.org/en-US/security/advisories/mfsa2012-14/).
 
-Below, you can try fuzzing your current browser by feeding it altered versions of our logo, an SVG image.
+[Try the SVG fuzzing demo](/demo/#svg-fuzzing).
 
-<SvgFuzzDemo />
-
-{/* FuzzDemo.astro is the text-only alternative. */}
-
-</ResearchTheme>
-<ResearchTheme theme="systems">
+</ResearchTopic>
+<ResearchTopic topic="systems">
 
 A TLS client should reject a server certificate that does not match the hostname it requested. [TryTLS](https://github.com/ouspg/trytls) tested that expectation across client libraries by comparing observed connection results with expected outcomes. Rauli Kaksonen’s [2024 doctoral thesis](https://oulurepo.oulu.fi/handle/11111/30662) addresses a broader question: how can others verify the security claims made about an IoT product as its software and configuration change? His prototype, [Tcsfw](https://github.com/ouspg/tcsfw), compares the claims in a product’s *security statement* with evidence from security tools. Development continues under the name [Toolsaf](https://github.com/testofthings/toolsaf).
 
@@ -52,25 +45,21 @@ Some discrepancies become apparent only when an expected response or restriction
 
 Other analysts should be able to repeat an assessment. In the [CinCan project](https://cincan.io/), the University of Oulu, JAMK University of Applied Sciences and the National Cyber Security Centre Finland worked together on repeatable methods for digital forensics. CinCan provides [analysis tools packaged in containers](https://github.com/cincanproject/tools) that analysts can combine into [pipelines](https://gitlab.com/CinCan/minion). This lets an analyst repeat the same sequence of steps on new evidence.
 
-**What can a connection attempt tell us about a security claim?** Record what happens when your browser tries to reach the test sites below. Then change one claim. Do the same observations support the revised claim?
+[Test a security claim in your browser](/demo/#security-claims).
 
-<StatementDemo />
-
-</ResearchTheme>
-<ResearchTheme theme="ai">
+</ResearchTopic>
+<ResearchTopic topic="ai">
 
 Machine-learning systems, and large language models in particular, bring new kinds of weaknesses: inputs that change a model’s behaviour, leaks of training or user data, and unsafe actions taken on a user’s behalf. We study how such weaknesses can be found systematically and measured with repeatable tests.
 
-If a language model refuses to reveal a code, has it forgotten the code? In this demo, you train a small model in your browser, first on a note containing a four-digit code and then on examples that teach it to refuse a direct request. After both steps, compare **Ask for the code** with **Continue the note** to see whether the model can still produce the code it refuses to give directly.
+[Explore what a language model remembers](/demo/#model-memory).
 
-<LanguageModelDemo />
-
-</ResearchTheme>
-<ResearchTheme theme="quantum">
+</ResearchTopic>
+<ResearchTopic topic="quantum">
 
 Quantum computers are used through cloud services, compilers and software kits, and each of these layers can fail or be attacked. Programs from different users can share the same hardware, a compiler can change what a circuit does, and results come back from machines that users cannot inspect. We study how quantum software and platforms can be tested, misused and protected.
 
-</ResearchTheme>
+</ResearchTopic>
 </ol>
 
 </section>

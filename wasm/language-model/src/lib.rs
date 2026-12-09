@@ -1,4 +1,4 @@
-//! The small language model of the AI demonstration on the Research page. JavaScript writes
+//! The small language model of the AI demonstration. JavaScript writes
 //! text to the buffer that `input` returns and then calls the other functions, which read it.
 
 mod model;

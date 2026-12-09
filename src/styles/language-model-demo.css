@@ -1,6 +1,3 @@
-/* The language model demonstration on the Research page: a small model trains on a text that holds the visitor's
-   code. The panel, the info card and the controls follow the fuzzing demonstration. */
-
 .model-demo {
   margin: var(--space-6) 0 0;
 }
