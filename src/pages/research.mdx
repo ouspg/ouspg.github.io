@@ -32,6 +32,8 @@ While fuzz testing originated with Barton Miller's random-input experiments in 1
 
 <ProtosFindings />
 
+The research and technology from Protos led directly to the creation of Codenomicon Oy (2001), a company specializing to commercial fuzz testing . Company was aquired in 2015.
+
 Rauli Kaksonen described the PROTOS testing method and reported failures in 40 of 49 test runs in his [2001 licentiate thesis, *A Functional Method for Assessing Protocol Implementation Security*](https://publications.vtt.fi/pdf/publications/2001/P448.pdf#page=103). Later tools included Aki Helin’s [Radamsa](#tool-radamsa), which mutates sample inputs, and Atte Kettunen’s [NodeFuzz](#tool-nodefuzz), a browser-testing harness.
 
 Public Firefox and Chrome advisories credit Aki Helin and Atte Kettunen with findings covering more than 150 distinct CVEs. In 2010, Mozilla credited Helin with reporting [a Firefox bug triggered by malformed PNG images](https://www.mozilla.org/en-US/security/advisories/mfsa2010-41/). A [December 2011 Chrome release](https://chromereleases.googleblog.com/2011/12/stable-channel-update.html) credited both researchers: Helin found bugs in PDF and SVG parsing, and Kettunen found bugs in PDF font and cross-reference handling. In 2012, Mozilla credited Kettunen with finding [two Firefox bugs in SVG animation and filters](https://www.mozilla.org/en-US/security/advisories/mfsa2012-14/).
@@ -41,7 +43,13 @@ Public Firefox and Chrome advisories credit Aki Helin and Atte Kettunen with fin
 </ResearchTopic>
 <ResearchTopic topic="systems">
 
-A TLS client should reject a server certificate that does not match the hostname it requested. [TryTLS](https://github.com/ouspg/trytls) tested that expectation across client libraries by comparing observed connection results with expected outcomes. Rauli Kaksonen’s [2024 doctoral thesis](https://oulurepo.oulu.fi/items/362da533-bde0-4e2e-9ae0-736d752a14a9) addresses a broader question: how can others verify the security claims made about an IoT product as its software and configuration change? His prototype, [Tcsfw](https://github.com/ouspg/tcsfw), compares the claims in a product’s *security statement* with evidence from security tools. Development continues under the name [Toolsaf](https://github.com/testofthings/toolsaf).
+In [FRONTIER (2002–2003) and FRONTIER-COMPAT (2004–2005)](/about/#frontier), we developed methods and visualization tools to understand, analyze, and [manage overwhelming complexity](#managing-complexity) in modern computer networks and software systems. Rather than looking at isolated alerts or raw packets, the research focused on inferring causal relationships-mapping how events, traffic, and system components interact in real time.
+
+The research and technology from FRONTIER led directly to the creation of Clarified Networks Oy (2006), a company specializing in next-generation network visibility and situational awareness tools.
+Company was aquired in 2011.
+
+
+A TLS client should reject a server certificate that does not match the hostname it requested. [TryTLS](https://github.com/ouspg/trytls) tested that expectation across client libraries by comparing observed connection results with expected outcomes. Rauli Kaksonen’s [2024 doctoral thesis](https://oulurepo.oulu.fi/items/362da533-bde0-4e2e-9ae0-736d752a14a9) addresses a broader question: how can others verify the security claims made about an IoT product as its software and configuration change? His prototype, [Tcsfw](https://github.com/ouspg/tcsfw), compares the claims in a product’s *security statement* with evidence from security tools. Development continues under the name [Toolsaf](https://github.com/testofthings/toolsaf) at the commercial offering Test of Things startup.
 
 Some discrepancies become apparent only when an expected response or restriction is missing. A service may receive a request but never reply. A firewall policy may leave a service unrestricted. In [*Observing what is not there*](https://oulurepo.oulu.fi/items/62ac3e10-8ea9-452e-ac29-504ae00d9ebb), Pekka Pietikäinen describes an assessment of an operational voice over IP system. By combining interviews, documentation, network traffic and scan results, the researchers identified nine security issues. No single source revealed all nine. The [firru](https://github.com/ouspg/firru) tool applies a related idea to firewalls: it compares the intended policy with the rules deployed on each host and the traffic observed on the network.
 

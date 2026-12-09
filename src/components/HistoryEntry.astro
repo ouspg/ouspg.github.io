@@ -1,14 +1,15 @@
 ---
 interface Props {
+  id?: string;
   period: string;
   title: string;
   logo?: ImageMetadata;
 }
 
-const { period, title, logo } = Astro.props;
+const { id, period, title, logo } = Astro.props;
 ---
 
-<li class="history-entry">
+<li id={id} class="history-entry">
   <div class="history-period">
     <span>{period}</span>
     {logo && <img src={logo.src} width={logo.width} height={logo.height} alt="" />}

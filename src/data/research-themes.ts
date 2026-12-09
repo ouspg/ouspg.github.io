@@ -13,19 +13,26 @@ const questions: Record<Theme, string> = {
   quantum: 'How secure are quantum computers and the software that runs on them?',
 };
 
-const origins: Partial<Record<Theme, { year: number; label: string; href: string }[]>> = {
+type TimelineEntry = { year: number; endYear?: number; label: string; href: string };
+
+const origins: Partial<Record<Theme, TimelineEntry[]>> = {
   fuzzing: [
     { year: 1999, label: 'PROTOS', href: '/about/#history' },
     { year: 2004, label: 'PROTOS Genome', href: '/about/#history' },
+  ],
+  systems: [
+    { year: 2002, endYear: 2003, label: 'FRONTIER', href: '/about/#frontier' },
+    { year: 2004, endYear: 2005, label: 'FRONTIER-COMPAT', href: '/about/#frontier' },
   ],
 };
 
 export const researchTopics = (Object.keys(themes) as Theme[]).map(theme => {
   const name = themes[theme];
-  const steps = [
+  const steps: TimelineEntry[] = [
     ...(origins[theme] ?? []),
     ...tools.filter(tool => tool.theme === theme).map(tool => ({ year: tool.since, label: tool.name, href: `#tool-${tool.id}` })),
   ];
-  const years = [...Map.groupBy(steps, step => step.year)].sort(([a], [b]) => a - b);
+  steps.sort((a, b) => a.year - b.year);
+  const years = [...Map.groupBy(steps, ({ year, endYear }) => endYear ? `${year}–${endYear}` : String(year))];
   return { theme, name, id: slug(name), question: questions[theme], years };
 });
