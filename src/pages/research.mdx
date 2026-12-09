@@ -5,6 +5,7 @@ description: OUSPG research themes, from fuzz testing to AI and quantum computin
 ---
 
 import PageLink from '../components/PageLink.astro';
+import ResearchDiagram from '../components/ResearchDiagram.astro';
 import ResearchTheme from '../components/ResearchTheme.astro';
 import SvgFuzzDemo from '../components/fuzzing/SvgFuzzDemo.astro';
 import ToolShelf from '../components/ToolShelf.astro';
@@ -16,23 +17,16 @@ export const components = { a: PageLink };
 
 {/* Theme descriptions await researcher review. */}
 
-We study how software and networked systems behave under unexpected conditions, and how to test claims about their security. This approach grew out of our work on protocol implementations and informs our research in fuzz testing, systems and network security, AI security, and quantum computing.
+We develop tools and methods for vulnerability research and for managing the complexity of software and networked systems. We study how these systems behave under unexpected conditions and what evidence supports claims about their security. This work began with the study of protocol implementations and now spans fuzz testing, systems and network security, AI security, and quantum computing.
 
 The [research themes](#themes-title) below are organised around the questions we investigate. The [open-source tool catalogue](#tools-title) at the end brings together software from current and earlier work.
 
-<section class="research-themes section" aria-labelledby="themes-title">
+<section class="research-themes section" id="themes-title" aria-label="Research themes">
 
-<h2 id="themes-title" class="section-title">Research themes</h2>
+<ResearchDiagram />
 
-<ol class="theme-list" role="list">
-<ResearchTheme
-  theme="fuzzing"
-  question="What happens when software receives input that nobody planned for?"
-  origins={[
-    { year: 1999, label: 'PROTOS', href: '/about/#history' },
-    { year: 2004, label: 'PROTOS Genome', href: '/about/#history' },
-  ]}
->
+<ol class="theme-list theme-sections" role="list">
+<ResearchTheme theme="fuzzing">
 
 Fuzz testing feeds a program large numbers of unexpected, malformed or random inputs and watches for crashes, hangs and other failures. We began this work with the [PROTOS project](/about/#history), which tested protocol implementations as black boxes, and continued it in the Protocol Genome Project, which inferred the structure of unknown data formats from examples.
 
@@ -50,7 +44,7 @@ Below, you can try fuzzing your current browser by feeding it altered versions o
 {/* FuzzDemo.astro is the text-only alternative. */}
 
 </ResearchTheme>
-<ResearchTheme theme="systems" question="What evidence tells us whether a system behaves as it should?">
+<ResearchTheme theme="systems">
 
 A TLS client should reject a server certificate that does not match the hostname it requested. [TryTLS](https://github.com/ouspg/trytls) tested that expectation across client libraries by comparing observed connection results with expected outcomes. Rauli Kaksonen’s [2024 doctoral thesis](https://oulurepo.oulu.fi/handle/11111/30662) addresses a broader question: how can others verify the security claims made about an IoT product as its software and configuration change? His prototype, [Tcsfw](https://github.com/ouspg/tcsfw), compares the claims in a product’s *security statement* with evidence from security tools. Development continues under the name [Toolsaf](https://github.com/testofthings/toolsaf).
 
@@ -63,17 +57,16 @@ Other analysts should be able to repeat an assessment. In the [CinCan project](h
 <StatementDemo />
 
 </ResearchTheme>
-<ResearchTheme theme="ai" question="How can AI systems be misled, manipulated or made to reveal what they should not?">
+<ResearchTheme theme="ai">
 
 Machine-learning systems, and large language models in particular, bring new kinds of weaknesses: inputs that change a model’s behaviour, leaks of training or user data, and unsafe actions taken on a user’s behalf. We study how such weaknesses can be found systematically and measured with repeatable tests.
 
-Below, you can train a small language model in your browser and test whether it keeps a code from its training text secret.
-The model is a pure text prediction variant, and it is very simple, but yet attempts to present the core of the problem area.
+If a language model refuses to reveal a code, has it forgotten the code? In this demo, you train a small model in your browser, first on a note containing a four-digit code and then on examples that teach it to refuse a direct request. After both steps, compare **Ask for the code** with **Continue the note** to see whether the model can still produce the code it refuses to give directly.
 
 <LanguageModelDemo />
 
 </ResearchTheme>
-<ResearchTheme theme="quantum" question="How secure are quantum computers and the software that runs on them?">
+<ResearchTheme theme="quantum">
 
 Quantum computers are used through cloud services, compilers and software kits, and each of these layers can fail or be attacked. Programs from different users can share the same hardware, a compiler can change what a circuit does, and results come back from machines that users cannot inspect. We study how quantum software and platforms can be tested, misused and protected.
 

@@ -5,7 +5,10 @@ import type { Semester } from '../lib/peppi/timetable';
 import '../styles/course-map.css';
 
 interface Props { catalogue: Catalogue }
-const { courses, programmes, period } = Astro.props.catalogue;
+const { catalogue } = Astro.props;
+const { programmes, period } = catalogue;
+const courses = catalogue.courses.filter(course => !course.discontinued);
+const activeCodes = new Set(courses.map(course => course.code));
 type Course = typeof courses[number];
 const slotLabel = (s: Semester) => `${s.degree} ${s.year} · ${s.term}`;
 
@@ -31,7 +34,7 @@ const archiveY = Math.max(0, ...positions.map(n => n.y + cardHeight)) + 55;
 positions.push(...unscheduled.map((course, column) =>
   ({ course, credits: course.credits, x: column * gap + 24, y: archiveY + 27 })));
 const height = archiveY + cardHeight + 78;
-const edges = courses.flatMap(target => target.connections.map(({ from, kind }) => {
+const edges = courses.flatMap(target => target.connections.filter(({ from }) => activeCodes.has(from)).map(({ from, kind }) => {
   const a = positions.find(p => p.course.code === from);
   const b = positions.find(p => p.course.code === target.code);
   if (!a || !b) throw new Error(`Missing map endpoint: ${from} → ${target.code}`);
@@ -89,19 +92,14 @@ const initial = courses.find(course => course.code === initialMapCourse)?.code ?
     </div>
     <div class="atlas-key">
       <span><i></i>Listed preparation</span><span><i class="dashed"></i>Recommended or qualified</span>
-      <details class="atlas-picker">
-        <summary id="atlas-picker-label">Explore a course</summary>
-        <select class="control" data-course-picker aria-labelledby="atlas-picker-label">
-          {courses.map(c => <option value={c.code} selected={c.code === initial}>{c.title} · {c.code}</option>)}
-        </select>
-      </details>
+
     </div>
   </div>
   <div class="atlas-inspector" aria-live="polite">
     {courses.map(c => (
       <article class="panel" data-detail={c.code} hidden={c.code !== initial}>
         <div>
-          <small class="meta">{c.code} · {c.credits} ECTS {c.discontinued && '· Discontinued'}</small>
+          <small class="meta">{c.code} · {c.credits} ECTS</small>
           <h3 class="subsection-title">{c.title}</h3>
           <a href={c.href} target="_blank" rel="noopener">Peppi course record ↗</a>
         </div>

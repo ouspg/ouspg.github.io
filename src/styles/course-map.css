@@ -24,19 +24,7 @@
 .atlas-toolbar small {
   color: var(--ink-muted);
 }
-.atlas-picker {
-  max-width: 100%;
-  margin-left: auto;
-}
-.atlas-picker summary {
-  cursor: pointer;
-}
-.atlas-picker select {
-  display: block;
-  margin-top: var(--space-2);
-  width: min(16rem, 100%);
-  text-overflow: ellipsis;
-}
+
 .atlas-controls {
   display: flex;
   align-items: center;
@@ -216,7 +204,5 @@
   .atlas-inspector article:not([hidden]) {
     grid-template-columns: 1fr;
   }
-  .atlas-picker {
-    margin-left: 0;
-  }
+
 }

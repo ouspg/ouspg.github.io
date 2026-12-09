@@ -1,4 +1,5 @@
 ---
+import DemoInfoButton from '../DemoInfoButton.astro';
 import groupMark from '../../assets/ouspg.svg?url';
 import groupMarkText from '../../assets/ouspg.svg?raw';
 import MutationPicker from './MutationPicker.astro';
@@ -12,9 +13,7 @@ const count = (n: number) => n.toLocaleString('en-GB');
 
 <figure class="svg-fuzz" aria-label="Fuzzing demonstration">
   <div class="svg-fuzz-panel">
-    <button type="button" class="control svg-fuzz-info" aria-label="How this works" aria-expanded="false" aria-controls="svg-fuzz-about" data-about-open>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.2" r="1.2" fill="currentColor" /><path d="M8 7.2v5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
-    </button>
+    <DemoInfoButton controls="svg-fuzz-about" />
     <section class="svg-fuzz-about" id="svg-fuzz-about" aria-labelledby="svg-fuzz-about-title" hidden data-about>
       <button type="button" class="svg-fuzz-close" aria-label="Close" data-about-close>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>

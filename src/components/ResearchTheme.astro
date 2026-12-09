@@ -1,44 +1,17 @@
 ---
-import { slug, themes, tools, type Theme } from '../data/tools';
+import type { Theme } from '../data/tools';
+import { researchThemes } from '../data/research-themes';
+import ResearchTimeline from './ResearchTimeline.astro';
 
-interface Props {
-  theme: Theme;
-  question: string;
-  origins?: { year: number; label: string; href: string }[];
-}
-
-const { theme, question, origins = [] } = Astro.props;
-const name = themes[theme];
-const id = slug(name);
-const number = String(Object.keys(themes).indexOf(theme) + 1).padStart(2, '0');
-
-const stepsByYear = Map.groupBy([
-  ...origins,
-  ...tools.filter(tool => tool.theme === theme).map(tool => ({ year: tool.since, label: tool.name, href: `#tool-${tool.id}` })),
-], step => step.year);
-const years = [...stepsByYear].sort(([a], [b]) => a - b);
+interface Props { theme: Theme; }
+const { name, id, question, years } = researchThemes.find(topic => topic.theme === Astro.props.theme)!;
 ---
 
 <li class="research-theme" id={id}>
-  <header class="theme-head">
-    <span class="theme-number" aria-hidden="true">{number}</span>
-    <h3 class="item-title">{name}</h3>
-  </header>
-  <div class="theme-body">
+  <header class="theme-tab"><h3 class="item-title" id={`${id}-title`}>{name}</h3></header>
+  <section class="theme-body" id={`${id}-page`} aria-labelledby={`${id}-title`}>
     <p class="theme-question">{question}</p>
     <slot />
-  </div>
-  {years.length > 0 && (
-    <div class="theme-thread">
-      <p id={`${id}-thread`} class="meta">Selected projects and tools</p>
-      <ol role="list" aria-labelledby={`${id}-thread`}>
-        {years.map(([year, steps]) => (
-          <li>
-            <span class="meta">{year}</span>
-            {steps.map(({ label, href }, i) => <>{i > 0 && ', '}<a href={href}>{label}</a></>)}
-          </li>
-        ))}
-      </ol>
-    </div>
-  )}
+  </section>
+  {years.length > 0 && <ResearchTimeline id={`${id}-thread`} years={years} />}
 </li>

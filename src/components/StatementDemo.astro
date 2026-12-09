@@ -1,4 +1,5 @@
 ---
+import DemoInfoButton from './DemoInfoButton.astro';
 import PageLink from './PageLink.astro';
 import '../styles/statement-demo.css';
 
@@ -28,9 +29,7 @@ const parts = (host: string) => host.split(/(?=\.)/);
 
 <figure class="statement" aria-label="Security statement demonstration" data-statement="tls">
   <div class="statement-panel">
-    <button type="button" class="control statement-info" aria-label="How this works" aria-expanded="false" aria-controls="statement-about" data-about-open>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.2" r="1.2" fill="currentColor" /><path d="M8 7.2v5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
-    </button>
+    <DemoInfoButton controls="statement-about" />
     <section class="statement-about" id="statement-about" aria-labelledby="statement-about-title" hidden data-about>
       <button type="button" class="statement-close" aria-label="Close" data-about-close>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>

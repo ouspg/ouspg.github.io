@@ -1,20 +1,12 @@
 ---
 import GroupFigures from '../components/GroupFigures.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { slug, themes, type Theme } from '../data/tools';
-import research from './research.mdx?raw';
+import { researchThemes } from '../data/research-themes';
 import '../styles/home.css';
 
 const foundingYear = 1996;
 const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Europe/Helsinki' }).format(new Date());
 
-// Each question is written once, as a ResearchTheme prop on the research page.
-const questions = new Map([...research.matchAll(/\btheme="(\w+)"\s+question="([^"]+)"/g)].map(([, theme, question]) => [theme, question]));
-const researchThemes = (Object.keys(themes) as Theme[]).map((theme, i) => {
-  const question = questions.get(theme);
-  if (!question) throw new Error(`research.mdx has no question for the ${theme} theme`);
-  return { number: String(i + 1).padStart(2, '0'), name: themes[theme], href: `/research/#${slug(themes[theme])}`, question };
-});
 ---
 
 <SiteLayout
@@ -24,7 +16,7 @@ const researchThemes = (Object.keys(themes) as Theme[]).map((theme, i) => {
   <header class="wrap home-intro">
     <div>
       <h1 class="page-title">We break things<br /><strong>to make them better.</strong></h1>
-      <p class="home-summary">We study how software and complex networked systems behave under unexpected conditions, and we teach cyber security at the University of Oulu.</p>
+      <p class="home-summary">We develop tools and methods to improve the security and safety of software and complex networked systems. We also teach cyber security at the University of Oulu.</p>
     </div>
     <a class="research-counter" href="/about/">
       <strong class="research-years">{Number(year) - foundingYear}</strong>
@@ -41,10 +33,10 @@ const researchThemes = (Object.keys(themes) as Theme[]).map((theme, i) => {
       <a href="/research/">Research and tools <span aria-hidden="true">→</span></a>
     </header>
     <ol role="list">
-      {researchThemes.map(({ number, name, href, question }) => (
+      {researchThemes.map(({ name, id, question }) => (
         <li>
-          <a href={href}>
-            <span class="meta"><span class="home-theme-number">{number}</span> {name}</span>
+          <a href={`/research/#${id}`}>
+            <span class="meta">{name}</span>
             <span class="home-theme-question">{question}</span>
           </a>
         </li>

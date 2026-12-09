@@ -89,10 +89,7 @@
 .home-themes li a:is(:hover, :focus-visible) {
   background: var(--surface-subtle);
 }
-.home-theme-number {
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
+
 .home-theme-question {
   font: var(--weight-medium) var(--text-md)/var(--leading-heading) var(--font-heading);
   letter-spacing: var(--tracking-snug);

@@ -7,36 +7,139 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-bottom: 1px solid var(--line);
 }
 .research-theme {
   display: grid;
-  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  grid-template-areas:
-    "head body"
-    "thread body";
+  grid-template: "tab body" auto "thread body" 1fr / minmax(11rem, 15rem) minmax(0, 1fr);
   gap: var(--space-5) clamp(var(--space-5), 4vw, var(--space-8));
   padding-block: var(--space-7);
   border-top: 1px solid var(--line);
   scroll-margin-top: var(--space-4);
 }
-.research-theme:first-child {
-  border-top: var(--rule-accent);
+.theme-tab { grid-area: tab; }
+.theme-body { grid-area: body; min-width: 0; }
+.theme-thread { grid-area: thread; }
+.theme-sections {
+  margin-top: var(--space-7);
+  border-bottom: 1px solid var(--line);
 }
-.theme-head {
-  grid-area: head;
+.theme-sections > :first-child { border-top: var(--rule-accent); }
+@media (width < 48rem) {
+  .research-theme { grid-template: "tab" "body" "thread" / minmax(0, 1fr); }
 }
-.theme-number {
-  display: block;
-  margin-bottom: var(--space-2);
-  color: var(--accent);
-  font: var(--weight-medium) clamp(2.5rem, 4.5vw, 3.5rem)/1 var(--font-heading);
-  letter-spacing: var(--tracking-display);
-  font-variant-numeric: tabular-nums;
+@media screen {
+  .theme-overview .theme-nav,
+  .theme-overview .theme-list {
+    display: grid;
+    grid-template-columns: repeat(var(--topic-count), minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .theme-overview { --topic-stem: var(--space-6); }
+  .theme-nav {
+    position: relative;
+    isolation: isolate;
+    margin-inline-end: var(--space-2);
+    grid-auto-rows: 1fr;
+  }
+  /* The wire ends behind the first and last boxes, not at the edges of the page. */
+  .theme-nav::before, .theme-nav::after {
+    position: absolute;
+    pointer-events: none;
+    inset-block-start: 50%;
+  }
+  .theme-nav::before {
+    content: '';
+    inset-inline: calc(50% / var(--topic-count));
+    border-block-start: 1px solid var(--line-strong);
+  }
+  .theme-nav::after {
+    inset-inline-start: 50%;
+    border-inline-start: 1px solid var(--line-strong);
+  }
+  .theme-nav a {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    justify-self: center;
+    inline-size: min(calc(100% - var(--space-3)), 10rem);
+    min-block-size: 2.5rem;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    background: var(--paper);
+    font: var(--weight-medium) var(--text-sm)/var(--leading-heading) var(--font-heading);
+    text-align: center;
+    text-decoration: none;
+    text-wrap: balance;
+  }
+  .theme-nav a:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  }
+  .theme-overview .theme-list {
+    margin: var(--topic-stem) var(--space-2) 0 0;
+  }
+  .theme-overview .research-topic {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--line-strong);
+    overflow-wrap: anywhere;
+  }
+  .theme-overview .research-topic::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset-inline-start: 50%;
+    inset-block-end: calc(100% + 1px);
+    block-size: var(--topic-stem);
+    border-inline-start: 1px solid var(--line-strong);
+  }
+  .theme-overview .theme-preview {
+    margin: 0 0 var(--space-3);
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+  }
+  .theme-summary-link {
+    align-self: start;
+    margin-top: auto;
+    color: var(--accent);
+    font-size: var(--text-sm);
+    text-decoration: underline;
+  }
+  .theme-summary-link::after { content: ''; position: absolute; inset: 0; }
+
+  @media (min-width: 48rem) {
+    .theme-overview .theme-head,
+    .theme-nav-prompt { display: none; }
+  }
+  @media (width < 48rem) {
+    .theme-overview .theme-list { display: none; }
+    .theme-nav-prompt { margin: 0 0 var(--space-3); }
+    .theme-overview .theme-nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-inline-end: 0;
+    }
+    .theme-nav::before {
+      inset-inline: 25%;
+      inset-block: calc(25% - var(--space-4) / 4);
+      border: 1px solid var(--line-strong);
+    }
+    .theme-nav a {
+      justify-self: stretch;
+      inline-size: auto;
+      min-block-size: 2.75rem;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+  }
 }
-.theme-body {
-  grid-area: body;
+@media print {
+  .theme-overview { display: none; }
 }
 .theme-body > p:not([class]) {
   max-width: var(--measure);
@@ -50,7 +153,7 @@
   text-wrap: balance;
 }
 .theme-thread {
-  grid-area: thread;
+  margin-top: var(--space-5);
 }
 .theme-thread > p {
   margin: 0 0 var(--space-3);
@@ -236,20 +339,7 @@
 }
 
 @media (max-width: 767px) {
-  .research-theme {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas: "head" "body" "thread";
-  }
-  .theme-head {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-3);
-  }
-  .theme-number {
-    margin: 0;
-    font-size: 2rem;
-  }
+
   .tool-card.featured {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -266,29 +356,9 @@
   padding: var(--pad);
   background: var(--surface);
 }
-/* Keep the help button clear of the drawing. */
-.control.svg-fuzz-info {
-  position: absolute;
-  top: var(--pad);
-  right: var(--pad);
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  border-radius: 50%;
-  translate: 50% -50%;
-}
-.svg-fuzz-info svg,
 .svg-fuzz-close svg {
   width: 1rem;
   height: 1rem;
-}
-.control.svg-fuzz-info[aria-expanded="true"] {
-  --control-ink: var(--paper);
-  --control-border: var(--ink);
-  background: var(--ink);
 }
 .svg-fuzz-about {
   position: absolute;
@@ -585,10 +655,6 @@
 @media (max-width: 640px) {
   .svg-fuzz-panel {
     --pad: var(--space-4);
-  }
-  .control.svg-fuzz-info {
-    width: 1.5rem;
-    height: 1.5rem;
   }
   .svg-fuzz-view {
     padding: var(--space-3);

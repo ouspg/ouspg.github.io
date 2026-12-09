@@ -14,29 +14,9 @@
   background: var(--surface);
 }
 
-/* The info button sits on the panel's corner, half in its padding. */
-.control.statement-info {
-  position: absolute;
-  top: var(--pad);
-  right: var(--pad);
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  border-radius: 50%;
-  translate: 50% -50%;
-}
-.statement-info svg,
 .statement-close svg {
   width: 1rem;
   height: 1rem;
-}
-.control.statement-info[aria-expanded="true"] {
-  --control-ink: var(--paper);
-  --control-border: var(--ink);
-  background: var(--ink);
 }
 .statement-about {
   position: absolute;
@@ -226,9 +206,5 @@
 @media (max-width: 640px) {
   .statement-panel {
     --pad: var(--space-4);
-  }
-  .control.statement-info {
-    width: 1.5rem;
-    height: 1.5rem;
   }
 }

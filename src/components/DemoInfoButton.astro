@@ -1,0 +1,39 @@
+---
+interface Props { controls: string; }
+const { controls } = Astro.props;
+---
+
+<button class="control demo-info" type="button" aria-label="How this works" title="How this works" aria-expanded="false" aria-controls={controls} data-about-open>
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor">
+    <circle cx="8" cy="4.2" r="1.2" fill="currentColor" stroke="none" />
+    <path d="M8 7.2v5.3" stroke-width="1.7" stroke-linecap="round" />
+  </svg>
+
+</button>
+
+<style>
+  .control.demo-info {
+    position: absolute;
+    top: var(--pad);
+    right: var(--pad);
+    translate: 50% -50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: var(--info-size, 1.75rem);
+    height: var(--info-size, 1.75rem);
+    padding: 0;
+    border-radius: 50%;
+    --control-ink: var(--paper);
+    --control-border: var(--accent);
+    background: var(--accent);
+  }
+  .control.demo-info:is(:hover, :focus-visible) {
+    --control-ink: var(--ink);
+    --control-border: var(--line-strong);
+    background: var(--paper);
+  }
+  @media (max-width: 640px) {
+    .demo-info { --info-size: 1.5rem; }
+  }
+</style>

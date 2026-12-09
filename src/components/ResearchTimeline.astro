@@ -1,0 +1,20 @@
+---
+interface Props {
+  id: string;
+  years: [number, { label: string; href: string }[]][];
+}
+const { id, years } = Astro.props;
+---
+<div class={years.length ? 'theme-thread' : 'theme-thread-empty'}>
+  <p id={id} class="meta">Selected projects and tools</p>
+  {years.length ? (
+    <ol role="list" aria-labelledby={id}>
+      {years.map(([year, steps]) => (
+        <li>
+          <span class="meta">{year}</span>
+          {steps.map(({ label, href }, i) => <>{i > 0 && ', '}<a href={href}>{label}</a></>)}
+        </li>
+      ))}
+    </ol>
+  ) : <p>No entries in the catalogue.</p>}
+</div>

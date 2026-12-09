@@ -1,0 +1,19 @@
+---
+import { researchThemes } from '../data/research-themes';
+---
+
+<nav class="theme-overview" aria-label="Research topics" style={`--topic-count: ${researchThemes.length}`}>
+  <p class="theme-nav-prompt meta">Jump to a research topic</p>
+  <div class="theme-nav">
+    {researchThemes.map(({ id, name }) => <a href={`#${id}`}>{name}</a>)}
+  </div>
+  <ol class="theme-list" role="list">
+    {researchThemes.map(({ id, name, question }) => (
+      <li class="research-topic">
+        <h3 class="theme-head item-title">{name}</h3>
+        <p class="theme-preview">{question}</p>
+        <a class="theme-summary-link" href={`#${id}`} aria-label={`Read more about ${name}`}>Read more</a>
+      </li>
+    ))}
+  </ol>
+</nav>

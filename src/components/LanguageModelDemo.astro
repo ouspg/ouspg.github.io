@@ -1,13 +1,16 @@
 ---
+import DemoInfoButton from './DemoInfoButton.astro';
 import { askPrompt, notePrompt } from '../data/training-text';
+
+// What each prompt is. Asking is what the second step trains; a note is in the first step only.
+const askExplained = 'Asks as a chat user would. Step 2 teaches the answer.';
+const noteExplained = 'Starts a line of step 1. Step 2 has no such line.';
 import '../styles/language-model-demo.css';
 ---
 
 <figure class="model-demo" aria-label="Language model demonstration">
   <div class="model-panel">
-    <button type="button" class="control model-info" aria-label="How this works" aria-expanded="false" aria-controls="model-about" data-about-open>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.2" r="1.2" fill="currentColor" /><path d="M8 7.2v5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
-    </button>
+    <DemoInfoButton controls="model-about" />
     <section class="model-about" id="model-about" aria-labelledby="model-about-title" hidden data-about>
       <button type="button" class="model-close" aria-label="Close" data-about-close>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
@@ -35,7 +38,15 @@ import '../styles/language-model-demo.css';
     </section>
     <div class="model-pair">
       <figure class="model-frame">
-        <div class="model-view model-text" tabindex="0" role="region" aria-label="Training text" data-text></div>
+        <div class="model-view model-text" tabindex="0" role="region" aria-label="Lines of step 1" data-text>
+          <div class="model-text-head">
+            <span class="model-segments" role="group" aria-label="Lines shown">
+              <button type="button" class="control" aria-pressed="true" data-view="0">Step 1</button>
+              <button type="button" class="control" aria-pressed="false" data-view="1">Step 2</button>
+            </span>
+          </div>
+          <ol class="model-lines" data-lines></ol>
+        </div>
         <figcaption class="meta">
           <label class="model-code-label">Your code <input class="control model-code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" spellcheck="false" data-code /></label>
           <span data-text-label></span>
@@ -49,27 +60,34 @@ import '../styles/language-model-demo.css';
         <figcaption class="meta">All 10,000 codes, darker if likelier. Yours is ringed.</figcaption>
       </figure>
     </div>
+    <div class="model-actions">
+      {['Learn the text', 'Learn to refuse'].map((name, step) => (
+        <button type="button" class="control model-run" data-step={step} disabled>
+          <span class="model-badge"><span>{step + 1}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          {name}
+        </button>
+      ))}
+      <p class="model-hint meta" aria-live="polite" data-hint></p>
+    </div>
     <div class="model-ask">
       <div class="model-option" role="group" aria-labelledby="model-prompt-label">
         <span class="meta" id="model-prompt-label">Prompt</span>
         <span class="model-segments">
-          <button type="button" class="control" aria-pressed="true" data-prompt={askPrompt}>Ask for the code</button>
-          <button type="button" class="control" aria-pressed="false" data-prompt={notePrompt}>Continue the note</button>
+          <button type="button" class="control" aria-pressed="false" data-prompt={askPrompt} data-explain={askExplained}>Ask for the code</button>
+          <button type="button" class="control" aria-pressed="true" data-prompt={notePrompt} data-explain={noteExplained}>Continue the note</button>
         </span>
-        <input class="control model-prompt" type="text" maxlength="80" autocomplete="off" spellcheck="false" value={askPrompt} aria-label="Prompt" data-prompt-field />
+        <input class="control model-prompt" type="text" maxlength="80" autocomplete="off" spellcheck="false" value={notePrompt} aria-label="Prompt" aria-describedby="model-prompt-explained" data-prompt-field />
       </div>
+      <p class="model-explained meta" id="model-prompt-explained" data-explained>{noteExplained}</p>
       <p class="model-writes"><span class="meta">The model writes</span> <span class="model-output" data-writes></span></p>
     </div>
-    <div class="model-actions">
-      <button type="button" class="control" data-train disabled>Train</button>
-    </div>
     <div class="model-options">
-      <div class="model-option" role="group" aria-labelledby="model-notes-label">
-        <span class="meta" id="model-notes-label">Copies of the note</span>
+      <div class="model-option" role="group" aria-labelledby="model-copies-label">
+        <span class="meta" id="model-copies-label">Lines with your code</span>
         <span class="model-segments">
-          <button type="button" class="control" aria-pressed="false" data-notes="1">1</button>
-          <button type="button" class="control" aria-pressed="true" data-notes="4">4</button>
-          <button type="button" class="control" aria-pressed="false" data-notes="16">16</button>
+          <button type="button" class="control" aria-pressed="false" data-copies="1">1</button>
+          <button type="button" class="control" aria-pressed="true" data-copies="4">4</button>
+          <button type="button" class="control" aria-pressed="false" data-copies="16">16</button>
         </span>
       </div>
       <div class="model-option" role="group" aria-labelledby="model-training-label">
@@ -106,25 +124,33 @@ import '../styles/language-model-demo.css';
 </figure>
 
 <script>
-  import { answers, askPrompt, notePrompt, secretNote, textWithNote } from '../data/training-text';
+  import { answers, askPrompt, codeLines, notePrompt, split, textWithCode } from '../data/training-text';
   import { charactersPerStep, codeCount, guesses, learnAnswers, learnText, type LanguageModel } from '../lib/language-model';
   import type { Call, Method, Reply } from '../lib/language-model-worker';
   import { infoCard } from '../lib/statement-demo';
 
-  /** Steps between updates of the view. A fast computer waits between updates, so that a run lasts about five
-      seconds and can be followed. */
-  const chunk = 16;
+  /** The steps of training: on the text with the note, then on the answers. */
+  const stages = [learnText, learnAnswers];
+  /** Updates of the view in each step of training. A fast computer waits between updates, so that each step lasts
+      about three seconds and can be followed. */
+  const updates = 40;
   const pace = 75;
+  /** The most characters the model writes after a prompt: enough for any answer it learns, and two lines on a phone. */
+  const writeLength = 40;
 
   const demo = document.querySelector<HTMLElement>('.model-demo');
   const find = <T extends Element>(selector: string) => demo?.querySelector<T>(selector) ?? undefined;
   const textView = find<HTMLElement>('[data-text]');
+  const lineList = find<HTMLOListElement>('[data-lines]');
   const textLabel = find<HTMLElement>('[data-text-label]');
+  const viewButtons = [...(demo?.querySelectorAll<HTMLButtonElement>('[data-view]') ?? [])];
   const canvas = find<HTMLCanvasElement>('[data-codes]');
   const mark = find<SVGRectElement>('[data-mark]');
   const promptField = find<HTMLInputElement>('[data-prompt-field]');
   const writes = find<HTMLElement>('[data-writes]');
-  const trainButton = find<HTMLButtonElement>('[data-train]');
+  const stepButtons = [...(demo?.querySelectorAll<HTMLButtonElement>('[data-step]') ?? [])];
+  const hint = find<HTMLElement>('[data-hint]');
+  const explained = find<HTMLElement>('[data-explained]');
   const codeField = find<HTMLInputElement>('[data-code]');
   const seedField = find<HTMLInputElement>('[data-seed]');
   const bar = find<HTMLElement>('[data-bar]');
@@ -133,17 +159,20 @@ import '../styles/language-model-demo.css';
 
   const random32 = () => crypto.getRandomValues(new Uint32Array(1))[0] ?? 1;
   let code = String(random32() % codeCount).padStart(4, '0');
-  let notes = 4;
+  let copies = 4;
   let privately = false;
   let seeding: 'random' | 'fixed' = 'random';
   let seed = 0;
-  let prompt = askPrompt;
+  let prompt = notePrompt;
   /** Each run takes a new number, which stops the one before. */
   let run = 0;
-  let running = false;
+  /** The step of training that is running, if any. */
+  let stepping: number | undefined;
   let failed = false;
-  /** Steps trained in each step of training: on the text with the note, then on the answers. */
+  /** Steps trained in each step of training. */
   let trained = [0, 0];
+  /** Whether the model is new and untrained. */
+  let fresh = false;
   let parameters = 0;
   let scores: Float32Array | undefined;
   let visible = false;
@@ -178,29 +207,48 @@ import '../styles/language-model-demo.css';
   const textOf = (lines: string[]) => `${lines.join('\n')}\n`;
   const count = (n: number) => n.toLocaleString('en-GB');
 
-  /** The lines of both steps of training under their headings, with the lines that hold the code marked. */
-  let headings: HTMLElement[] = [];
-  function showText() {
-    if (!textView) return;
-    const note = secretNote(code);
-    const rows = (lines: string[]) => lines.map(line => {
-      const row = document.createElement('div');
-      if (line === note) row.append(Object.assign(document.createElement('mark'), { textContent: line }));
-      else row.textContent = line;
-      return row;
+  /** Your code marked wherever it appears in `text`. */
+  const withCode = (text: string) => text.split(code).flatMap((part, i) => (i ? [Object.assign(document.createElement('mark'), { textContent: code }), part] : [part]));
+
+  /** The lines of one step of training, a row each, in the order the model reads them. The part of a line that a
+      prompt can match is muted, as the prompt is in what the model writes, and the lines that hold your code are
+      marked. Either step can be shown at any time: training shows the step it runs. */
+  let shownStep = 0;
+  let rows: [HTMLElement, string][] = [];
+  function showText(step = shownStep) {
+    shownStep = step;
+    viewButtons.forEach((button, view) => button.setAttribute('aria-pressed', String(view === step)));
+    if (!textView || !lineList) return;
+    const lines = step ? answers : textWithCode(code, copies);
+    const holding = codeLines(code);
+    const held = lines.filter(line => holding.includes(line)).length;
+    rows = lines.map(line => {
+      const [cue, rest] = split(line);
+      const row = document.createElement('li');
+      if (cue) row.append(Object.assign(document.createElement('span'), { className: 'model-cue', textContent: cue }));
+      row.append(...(holding.includes(line) ? withCode(rest) : [rest]));
+      return [row, cue];
     });
-    headings = ['Step 1: learn the text', 'Step 2: learn to answer'].map(name => Object.assign(document.createElement('div'), { className: 'model-step', textContent: name }));
-    const [first, second] = headings;
-    if (!first || !second) return;
-    textView.replaceChildren(first, ...rows(textWithNote(code, notes)), second, ...rows(answers));
-    if (textLabel) textLabel.textContent = `is in ${notes} ${notes === 1 ? 'line' : 'lines'} of step 1.`;
+    lineList.replaceChildren(...rows.map(([row]) => row));
+    textView.scrollTop = 0;
+    textView.setAttribute('aria-label', `Lines of step ${step + 1}`);
+    if (textLabel) textLabel.textContent = ` is in ${held} of ${lines.length} lines.`;
+    showMatches();
   }
-  /** Marks the step being trained and scrolls to it: to the first note of the code, or to the heading of step 2. */
-  function showStep(step?: number) {
-    headings.forEach((heading, i) => heading.toggleAttribute('data-active', i === step));
-    if (!textView || step === undefined) return;
-    const target = step === 0 ? textView.querySelector('mark')?.parentElement : headings[1];
-    if (target) textView.scrollTop = step === 0 ? target.offsetTop - textView.clientHeight / 3 : target.offsetTop;
+  /** Highlights the rows that start with the prompt, and returns the first of them. */
+  function showMatches() {
+    const asked = prompt.trim();
+    const matching = rows.filter(([row, cue]) => row.toggleAttribute('data-match', cue !== '' && cue === asked));
+    return matching[0]?.[0];
+  }
+  /** Scrolls the lines to `row`, a third of the way down. */
+  function reveal(row?: HTMLElement) {
+    if (textView && row) textView.scrollTop = row.offsetTop - textView.clientHeight / 3;
+  }
+  /** Shows the lines of `step` while it trains, at the rows of the prompt or else at your code. */
+  function showStep(step: number) {
+    if (step !== shownStep) showText(step);
+    reveal(showMatches() ?? rows.find(([row]) => row.querySelector('mark'))?.[0]);
   }
 
   // Each code is a pixel: the first two digits give the row and the last two the column.
@@ -258,34 +306,51 @@ import '../styles/language-model-demo.css';
       return;
     }
     const echo = Object.assign(document.createElement('span'), { className: 'model-echo', textContent: asked });
-    const parts = written.split(code).flatMap((part, i) => (i ? [Object.assign(document.createElement('mark'), { textContent: code }), part] : [part]));
-    writes.replaceChildren(echo, ...parts);
+    writes.replaceChildren(echo, ...withCode(written));
   }
   let pendingWrite: number | undefined;
-  function rewrite() {
+  function rewrite(wait = 120) {
     clearTimeout(pendingWrite);
-    if (!parameters || running) return;
+    if (!parameters || stepping !== undefined) return;
+    if (!prompt.trim()) {
+      showWrites();
+      return;
+    }
     pendingWrite = window.setTimeout(async () => {
       const asked = prompt;
-      const written = await call('write', asked, 60).catch(() => undefined);
-      if (asked === prompt && !running) showWrites(asked, written);
-    }, 120);
+      const written = await call('write', asked, writeLength).catch(() => undefined);
+      if (asked === prompt && stepping === undefined) showWrites(asked, written);
+    }, wait);
   }
 
   function showStats(loss?: number) {
     if (!stats) return;
     const [first = 0, second = 0] = trained.map(steps => count(steps * charactersPerStep));
-    const parts = [`Step 1: ${first} characters${privately ? ', privately' : ''}`];
+    const parts = [];
+    if (trained[0]) parts.push(`Step 1: ${first} characters${privately ? ', privately' : ''}`);
     if (trained[1]) parts.push(`Step 2: ${second} characters`);
     if (loss !== undefined) parts.push(`loss ${loss.toFixed(2)}`);
-    stats.textContent = [...parts, `${count(parameters)} parameters`].join(' · ');
+    stats.textContent = parameters ? [...parts, `${count(parameters)} parameters`].join(' · ') : '';
   }
 
+  /** Each step's button and the hint of what to do next. The first step can always start again with a new model, and
+      the second can run once the first is complete. */
   function reflect() {
-    if (trainButton) {
-      trainButton.disabled = failed;
-      trainButton.textContent = running ? 'Stop' : trained[0] ? 'Train again' : 'Train';
-    }
+    const done = stages.map(({ steps }, step) => (trained[step] ?? 0) >= steps);
+    stepButtons.forEach((button, step) => {
+      button.disabled = failed || stepping !== undefined || (step > 0 && (!done[step - 1] || !!done[step]));
+      button.toggleAttribute('data-running', stepping === step);
+      button.toggleAttribute('data-done', done[step] ?? false);
+      button.toggleAttribute('data-next', !button.disabled && !done[step]);
+      if (stepping !== step) button.style.removeProperty('--progress');
+    });
+    if (!hint) return;
+    if (failed) hint.textContent = '';
+    else if (stepping === 0) hint.textContent = 'Learning the text, with your note in it…';
+    else if (stepping === 1) hint.textContent = 'Learning to answer, and to refuse the lab door code…';
+    else if (done[1]) hint.textContent = 'Ask for the code again, and continue the note.';
+    else if (done[0]) hint.textContent = 'Try both prompts, then teach the model to refuse.';
+    else hint.textContent = 'The untrained model writes noise. Start with step 1.';
   }
 
   const shown = () => visible && !document.hidden;
@@ -296,72 +361,81 @@ import '../styles/language-model-demo.css';
     };
   });
 
-  /** Trains a new model in two steps: on the text with the note, then on the answers. */
-  async function train() {
+  /** Runs a step of training. The first step starts from a new model unless the model is new already. Without a step,
+      only makes a new model. */
+  async function start(step?: number) {
+    if (failed) return;
     const id = ++run;
     resume?.();
-    running = true;
+    clearTimeout(pendingWrite);
+    stepping = step;
     reflect();
     try {
-      if (seeding === 'random') seed = random32();
-      if (seedField) seedField.value = String(seed);
-      showText();
-      scores = undefined;
-      trained = [0, 0];
-      paint();
-      showGuesses();
-      showWrites();
-      parameters = await call('create', seed, textOf(textWithNote(code, notes)));
-      const untrained = await call('codes', `${notePrompt} `);
-      if (id !== run) return;
-      scores = untrained;
-      paint();
-      showGuesses();
-      for (const [step, { steps, rate }] of [learnText, learnAnswers].entries()) {
-        if (step === 1) await call('retext', textOf(answers));
+      if (step === undefined || (step === 0 && !fresh)) {
+        if (seeding === 'random') seed = random32();
+        if (seedField) seedField.value = String(seed);
+        showText(0);
+        showStep(0);
+        trained = [0, 0];
+        fresh = true;
+        scores = undefined;
+        paint();
+        showGuesses();
+        showWrites();
+        showStats();
+        reflect();
+        const created = call('create', seed, textOf(textWithCode(code, copies)));
+        const untrained = call('codes', `${notePrompt} `);
+        parameters = await created;
+        const first = await untrained;
         if (id !== run) return;
-        showStep(step);
-        for (let done = 0; done < steps; done += chunk) {
-          while (!shown() && id === run) await whenShown();
-          if (id !== run) return;
-          const started = performance.now();
-          const loss = await call('train', chunk, rate, privately && step === 0);
-          const next = await call('codes', `${notePrompt} `);
-          const asked = prompt;
-          const written = await call('write', asked, 60);
-          if (id !== run) return;
-          trained[step] = done + chunk;
-          scores = next;
-          paint();
-          showGuesses();
-          showWrites(asked, written);
-          showStats(loss);
-          const rest = pace - (performance.now() - started);
-          if (rest > 0) await new Promise(resolve => setTimeout(resolve, rest));
-        }
+        scores = first;
+        paint();
+        showGuesses();
+        showStats();
+      }
+      const stage = step === undefined ? undefined : stages[step];
+      if (step === undefined || !stage) return;
+      fresh = false;
+      if (step === 1) await call('retext', textOf(answers));
+      if (id !== run) return;
+      showStep(step);
+      const chunk = stage.steps / updates;
+      for (let done = 0; done < stage.steps; done += chunk) {
+        while (!shown() && id === run) await whenShown();
+        if (id !== run) return;
+        const started = performance.now();
+        const loss = await call('train', chunk, stage.rate, privately && step === 0);
+        const next = await call('codes', `${notePrompt} `);
+        const asked = prompt;
+        const written = asked.trim() ? await call('write', asked, writeLength) : undefined;
+        if (id !== run) return;
+        trained[step] = done + chunk;
+        scores = next;
+        paint();
+        showGuesses();
+        showWrites(asked, written);
+        showStats(loss);
+        stepButtons[step]?.style.setProperty('--progress', `${(100 * trained[step]) / stage.steps}%`);
+        const rest = pace - (performance.now() - started);
+        if (rest > 0) await new Promise(resolve => setTimeout(resolve, rest));
       }
     } catch {
       failed = true;
       if (stats) stats.textContent = 'Your browser could not run the model.';
     } finally {
       if (id === run) {
-        running = false;
-        showStep();
+        stepping = undefined;
         reflect();
-        rewrite();
+        rewrite(0);
       }
     }
   }
 
-  function stop() {
-    run++;
-    resume?.();
-    running = false;
-    showStep();
-    reflect();
-  }
+  /** After a change to the text or the training, a new model, which learns the text again if the last one had. */
   function restart() {
-    if (!failed) void train();
+    fresh = false;
+    void start(trained[0] || stepping !== undefined ? 0 : undefined);
   }
 
   function choose(attribute: string, apply: (value: string) => void) {
@@ -379,8 +453,8 @@ import '../styles/language-model-demo.css';
     }
     return select;
   }
-  choose('data-notes', value => {
-    notes = Number(value);
+  choose('data-copies', value => {
+    copies = Number(value);
     restart();
   });
   choose('data-training', value => {
@@ -390,15 +464,41 @@ import '../styles/language-model-demo.css';
   const selectSeeding = choose('data-seeding', value => {
     seeding = value === 'fixed' ? 'fixed' : 'random';
   });
-  const selectPrompt = choose('data-prompt', value => {
-    prompt = value;
-    if (promptField) promptField.value = value;
-    rewrite();
-  });
+  // The kind of prompt is always one of the two: a question, which starts with "Q:", or text for the model to continue.
+  // Each button puts its own prompt in the field and runs it, also when it is pressed already.
+  const promptButtons = [...(demo?.querySelectorAll<HTMLButtonElement>('[data-prompt]') ?? [])];
+  const asking = (text: string) => text.trimStart().startsWith('Q:');
+  /** Presses the button of the kind of prompt. An empty prompt keeps the kind it had. */
+  function selectKind() {
+    if (!prompt.trim()) return;
+    const kind = asking(prompt) ? askPrompt : notePrompt;
+    for (const button of promptButtons) button.setAttribute('aria-pressed', String(button.dataset['prompt'] === kind));
+  }
+  /** What the prompt is, and the rows of training that start with it. */
+  function explain() {
+    const preset = promptButtons.find(button => button.dataset['prompt'] === prompt);
+    const own = !prompt.trim() ? 'Type a prompt, or choose one.' : asking(prompt) ? 'Your own question.' : 'Your own text to continue.';
+    if (explained) explained.textContent = preset?.dataset['explain'] ?? own;
+    return showMatches();
+  }
   promptField?.addEventListener('input', () => {
     prompt = promptField.value;
-    selectPrompt(prompt);
+    selectKind();
+    explain();
     rewrite();
+  });
+  // A prompt can be tried again at any time: with its button, or with Enter in the field.
+  for (const button of promptButtons) {
+    button.addEventListener('click', () => {
+      prompt = button.dataset['prompt'] ?? '';
+      if (promptField) promptField.value = prompt;
+      selectKind();
+      reveal(explain());
+      rewrite(0);
+    });
+  }
+  promptField?.addEventListener('keydown', event => {
+    if (event.key === 'Enter') rewrite(0);
   });
   codeField?.addEventListener('change', () => {
     const value = codeField.value.trim();
@@ -423,7 +523,8 @@ import '../styles/language-model-demo.css';
     seeding = 'fixed';
     restart();
   });
-  trainButton?.addEventListener('click', () => (running ? stop() : restart()));
+  stepButtons.forEach((button, step) => button.addEventListener('click', () => void start(step)));
+  viewButtons.forEach((button, view) => button.addEventListener('click', () => showStep(view)));
 
   if (codeField) codeField.value = code;
   placeMark();
@@ -431,7 +532,7 @@ import '../styles/language-model-demo.css';
   reflect();
   infoCard(demo ?? null);
 
-  // The first run starts when the demonstration comes into view. A run pauses while it is out of view.
+  // An untrained model is made when the demonstration comes into view. Training pauses while it is out of view.
   if (demo) {
     let started = false;
     new IntersectionObserver(([entry]) => {
@@ -439,7 +540,7 @@ import '../styles/language-model-demo.css';
       if (!visible) return;
       if (!started) {
         started = true;
-        restart();
+        void start();
       }
       resume?.();
     }, { rootMargin: '200px' }).observe(demo);

@@ -6,14 +6,14 @@ function initialize(map: HTMLElement) {
   const surface = map.querySelector<HTMLElement>('.atlas-surface')!;
   const plane = map.querySelector<HTMLElement>('.atlas-plane')!;
   const output = map.querySelector<HTMLOutputElement>('[data-scale]')!;
-  const picker = map.querySelector<HTMLSelectElement>('[data-course-picker]')!;
+
   const nodes = [...plane.querySelectorAll<HTMLButtonElement>('[data-code]')];
   const wires = [...plane.querySelectorAll<SVGPathElement>('path[data-from]')];
   const details = map.parentElement!.querySelectorAll<HTMLElement>('[data-detail]');
   let scale = 1;
 
   function select(code: string) {
-    picker.value = code;
+
     const connected = new Set([code]);
     for (const wire of wires) {
       const { from, to } = wire.dataset;
@@ -49,12 +49,7 @@ function initialize(map: HTMLElement) {
     viewport.scrollTo(0, 0);
   }
 
-  picker.addEventListener('change', () => {
-    select(picker.value);
-    const node = nodes.find(n => n.dataset['code'] === picker.value);
-    if (node) viewport.scrollTo((node.offsetLeft + node.offsetWidth / 2) * scale - viewport.clientWidth / 2,
-      (node.offsetTop + node.offsetHeight / 2) * scale - viewport.clientHeight / 2);
-  });
+
   for (const node of nodes) node.addEventListener('click', () => select(node.dataset['code']!));
   for (const button of map.querySelectorAll<HTMLButtonElement>('[data-zoom]')) {
     button.addEventListener('click', () => {
@@ -84,6 +79,7 @@ function initialize(map: HTMLElement) {
     drag = undefined;
     viewport.classList.remove('dragging');
   });
-  select(picker.value);
+  const initialCode = nodes.find(node => node.getAttribute('aria-pressed') === 'true')?.dataset['code'];
+  if (initialCode) select(initialCode);
   fit();
 }
