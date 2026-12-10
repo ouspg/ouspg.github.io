@@ -2,7 +2,11 @@
 
 ## Updating the People page
 
-Edit the [people directory](src/data/people.ts) and open a pull request against `main`. For a new member, set `status` to `current` and provide a `name` and `title`. **Use one field per line.**  To move someone to `alumni` or `affiliated`, change their status and remove their title. Publish their name with consent, or omit it for an anonymous entry if they wanted to be included in that way. Only anonymous entries can include a `statement` about their current job. A profile `url` is optional.
+Edit the [people directory](src/data/people.ts) and open a pull request against `main`. For a new member, set `status` to `current` and provide a `name` and `title`. 
+A profile `url` is optional.
+**Use one field per line.**  
+
+To move someone to `alumni` or `affiliated`, change their status and remove their title. Publish their name with consent, or omit it for an anonymous entry if they wanted to be included in that way. Only anonymous entries can include a `statement` about their current job.
 
 Use one field per line. Run `vp install`, then `vp run check` before submitting. To fix the layout, run `vp run lint:people --fix` or use Oxc in [Zed](https://zed.dev/extensions/oxc) or [VS Code](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode).
 
