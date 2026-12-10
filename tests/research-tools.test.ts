@@ -1,6 +1,11 @@
 import { expect, test } from 'vite-plus/test';
-import { tools } from '../src/data/tools';
-import { loadResearchTools } from '../src/lib/research-tools';
+import { tools, type Tool } from '../src/data/tools';
+import { loadToolMetadata } from '../src/lib/research-tools';
+import { applyToolMetadata } from '../src/lib/tool-metadata';
+
+async function loadResearchTools(catalogue: Tool[], request: typeof fetch) {
+  return applyToolMetadata(catalogue, await loadToolMetadata(catalogue, {}, request));
+}
 
 test('GitLab subgroup projects use the canonical description without querying a mirror', async () => {
   const tool = { ...tools[0]!, source: 'https://gitlab.com/team/sub/project/', githubMirror: 'https://github.com/team/project' };
@@ -17,14 +22,23 @@ test('GitLab subgroup projects use the canonical description without querying a 
 test('GitHub metadata uses one request per card and missing fields fall back independently', async () => {
   const base = { ...tools.find(tool => tool.id === 'blab')!, source: 'https://github.com/team/tool' };
   const requested: string[] = [];
-  const rows = await loadResearchTools([base, { ...base, languageOverride: 'Scheme' }], async url => {
+  const request: typeof fetch = async url => {
     requested.push(String(url));
     return Response.json({ name: 'tool', owner: { login: 'team' }, html_url: base.source, description: null, topics: [],
       language: 'Python', license: { spdx_id: requested.length === 1 ? 'Apache-2.0' : 'NOASSERTION' } });
-  });
+  };
+  expect(await loadResearchTools([base], request)).toEqual([{ ...base, language: 'Python', licence: 'Apache-2.0' }]);
+  const override = { ...base, languageOverride: 'Scheme' };
+  expect(await loadResearchTools([override], request)).toEqual([override]);
   expect(requested).toEqual(Array(2).fill('https://api.github.com/repos/team/tool'));
-  expect(rows[0]).toEqual({ ...base, language: 'Python', licence: 'Apache-2.0' });
-  expect(rows[1]).toEqual({ ...base, languageOverride: 'Scheme' });
+});
+
+test('an unavailable repository keeps its saved fields instead of overwriting them with editorial defaults', async () => {
+  const tool = tools.find(t => t.id === 'nodefuzz')!;
+  const previous = { [tool.source]: { summary: 'Last upstream description', language: 'JavaScript', licence: 'MIT' } };
+  const refreshed = await loadToolMetadata([tool], previous, async () => new Response(null, { status: 503 }));
+  expect(refreshed).toEqual(previous);
+  expect(applyToolMetadata([tool], refreshed)).toEqual([{ ...tool, ...previous[tool.source] }]);
 });
 
 test('tool cards prefer repository descriptions and fall back independently', async () => {

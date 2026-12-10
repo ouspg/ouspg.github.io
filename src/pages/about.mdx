@@ -6,13 +6,19 @@ description: The Oulu University Secure Programming Group has researched softwar
 ---
 
 import HistoryEntry from '../components/HistoryEntry.astro';
+import PageLink from '../components/PageLink.astro';
 import protosLogo from '../assets/protos-logo.png';
 import '../styles/research-history.css';
+
+export const components = { a: PageLink };
 
 At the **Oulu University Secure Programming Group (OUSPG)**, we have improved the security and safety of software and systems since 1996 by developing tools and methods for vulnerability research and managing complexity.
 
 Educating the next generation and raising cyber security awareness are also close to our hearts. We believe that security and privacy should be built into all information technology that people and society depend on.
 
+
+You can email us at [ouspg@ouspg.org](mailto:ouspg@ouspg.org).
+[Kimmo Halunen](https://www.oulu.fi/en/researchers/kimmo-halunen), Professor of Cybersecurity at the University of Oulu, leads OUSPG.
 
 <section id="history" class="research-history section prose" aria-labelledby="origins">
   <h2 id="origins" class="section-title">Origins</h2>
@@ -68,5 +74,5 @@ The Genome project began in January 2004. The team studied how to infer the stru
 </HistoryEntry>
 </ol>
 
-<p class="history-credit meta">Quotations are from the <a href="https://web.archive.org/web/20090113152733/http://www.ee.oulu.fi:80/research/ouspg/">OUSPG research archive</a>, reproduced under <a rel="license" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+<p class="history-credit meta">Quotations are from the <PageLink href="https://web.archive.org/web/20090113152733/http://www.ee.oulu.fi:80/research/ouspg/">OUSPG research archive</PageLink>, reproduced under <PageLink rel="license" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</PageLink>.</p>
 </section>

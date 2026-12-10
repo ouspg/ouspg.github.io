@@ -1,4 +1,15 @@
 import { z } from 'zod';
+import type { loadListings } from './index.ts';
+
+export function listingIds(data: Awaited<ReturnType<typeof loadListings>>) {
+  const ids = (rows: { id: string }[]) => rows.map(row => row.id);
+  return {
+    publications: ids(data.publications), theses: ids(data.theses),
+    supervisedTheses: ids(data.theses.filter(work => work.supervisors?.length)),
+    repositories: ids(data.repositories.selected),
+    ...Object.fromEntries(Object.entries(data.repositories.byTopic).map(([topic, rows]) => ['topic:' + topic, ids(rows)])),
+  };
+}
 
 const manifest = z.record(z.string(), z.array(z.string().min(1)));
 interface Shift {

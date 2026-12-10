@@ -2,8 +2,8 @@ import { rename, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { createInterface } from 'node:readline/promises';
 import baseline from '../src/data/listings-baseline.json' with { type: 'json' };
-import { loadListings, listingIds } from '../src/lib/listings/index.ts';
-import { checkBaseline, reviewReorder } from '../src/lib/listings/baseline.ts';
+import { loadListings } from '../src/lib/listings/index.ts';
+import { checkBaseline, listingIds, reviewReorder } from '../src/lib/listings/baseline.ts';
 
 async function main(args: string[]) {
   const review = args.length === 1 && args[0] === '--review';

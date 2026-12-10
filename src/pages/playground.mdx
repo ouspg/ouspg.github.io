@@ -6,6 +6,7 @@ description: Four interactive experiments in SVG fuzzing, browser security claim
 ---
 
 import DemoSection from '../components/DemoSection.astro';
+import PlaygroundIndex from '../components/PlaygroundIndex.astro';
 import PageLink from '../components/PageLink.astro';
 import SvgFuzzDemo from '../components/fuzzing/SvgFuzzDemo.astro';
 import StatementDemo from '../components/StatementDemo.astro';
@@ -14,11 +15,20 @@ import NoisyNeighboursDemo from '../components/quantum/NoisyNeighboursDemo.astro
 
 export const components = { a: PageLink };
 
+export const tools = {
+  svg: { id: 'svg-fuzzing', title: 'Fuzzing an SVG image' },
+  statement: { id: 'security-claims', title: 'Testing a security statement' },
+  memory: { id: 'model-memory', title: 'What a language model remembers' },
+  quantum: { id: 'shared-quantum-chip', title: 'Sharing a quantum chip' },
+};
+
 What we expect a system to do can differ from what it actually does. A machine should stop when a worker presses its emergency stop button. If it keeps running, the consequences can be fatal.
 
 In each browser experiment, make a prediction and then test it. [Change our SVG logo](#svg-fuzzing) to see which versions still display, [check whether your browser rejects an expired certificate](#security-claims), [ask a language model to finish a note](#model-memory) containing a code it was trained to withhold, or [guess which run on a shared quantum chip had a noisy neighbour](#shared-quantum-chip).
 
-<DemoSection id="svg-fuzzing" title="Fuzzing an SVG image">
+<PlaygroundIndex tools={Object.values(tools)}>
+
+<DemoSection {...tools.svg}>
 
 Our logo is an SVG image. Change its shapes, colours or individual bytes and see which versions your browser can still display.
 
@@ -28,7 +38,7 @@ Read about our [fuzz testing research](/research/#fuzz-testing) and how [Radamsa
 
 </DemoSection>
 
-<DemoSection id="security-claims" title="Testing a security statement">
+<DemoSection {...tools.statement}>
 
 Does your browser refuse a site with an expired certificate? That is one claim in the security statement below. Collect observations, then change “Refuses” to “Accepts.” The evidence stays the same. What does it tell you about each claim?
 
@@ -38,7 +48,7 @@ This is a browser-sized example of **tool-driven security assessment**, the meth
 
 </DemoSection>
 
-<DemoSection id="model-memory" title="What a language model remembers">
+<DemoSection {...tools.memory}>
 
 If a language model refuses to reveal a code, has it forgotten the code? Train a small model on a note containing a four-digit code, then on examples that teach it to refuse a direct request. After both steps, compare **Ask for the code** with **Continue the note** to see whether the model can still produce the code.
 
@@ -48,7 +58,7 @@ Explore how we study leaks of training data in our [AI vulnerability research](/
 
 </DemoSection>
 
-<DemoSection id="shared-quantum-chip" title="Sharing a quantum chip">
+<DemoSection {...tools.quantum}>
 
 If your quantum program gives a wrong answer, was it the machine or another user? Run a small program on a simulated chip next to another user’s program. Turn the neighbour on and off, try the mitigations and see what each one costs, then play **Spot the noisy neighbour** to see whether you can tell interference from an ordinary bad day.
 
@@ -57,3 +67,5 @@ Read about our [quantum computing research](/research/#quantum-computing).
 <NoisyNeighboursDemo />
 
 </DemoSection>
+
+</PlaygroundIndex>

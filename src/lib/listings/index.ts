@@ -26,13 +26,3 @@ export async function loadListings() {
   ]);
   return { publications: papers, theses: dissertations, repositories: repos, fetchedAt: new Date().toISOString() };
 }
-
-export function listingIds(data: Awaited<ReturnType<typeof loadListings>>) {
-  const ids = (rows: { id: string }[]) => rows.map(row => row.id);
-  return {
-    publications: ids(data.publications), theses: ids(data.theses),
-    supervisedTheses: ids(data.theses.filter(work => work.supervisors?.length)),
-    repositories: ids(data.repositories.selected),
-    ...Object.fromEntries(Object.entries(data.repositories.byTopic).map(([topic, rows]) => ['topic:' + topic, ids(rows)])),
-  };
-}

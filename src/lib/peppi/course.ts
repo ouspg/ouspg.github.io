@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { peppiGet } from './api';
+import { peppiGet } from './api.ts';
 
 const searchSchema = z.object({
   learningUnits: z.array(z.object({

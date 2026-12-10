@@ -1,0 +1,33 @@
+name: Publish Pages artifact
+
+on:
+  workflow_call:
+    inputs:
+      snapshot-revision:
+        description: Expected site-data SHA, or none before the first refresh
+        required: true
+        type: string
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # A retry of just this job can have an old artifact even with main unchanged.
+      - name: Require current source and snapshot revisions
+        env:
+          SNAPSHOT_REVISION: ${{ inputs.snapshot-revision }}
+        run: |
+          refs=$(git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" refs/heads/main refs/heads/site-data)
+          main=$(awk '$2 == "refs/heads/main" {print $1}' <<< "$refs")
+          data=$(awk '$2 == "refs/heads/site-data" {print $1}' <<< "$refs")
+          [[ "$main" == "$GITHUB_SHA" && "${data:-none}" == "$SNAPSHOT_REVISION" ]] || { echo 'Superseded artifact; start a new run instead.'; exit 1; }
+      - uses: actions/deploy-pages@v5
+        id: deployment

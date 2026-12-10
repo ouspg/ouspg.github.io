@@ -4,9 +4,10 @@ import { expect, test } from 'vite-plus/test';
 import PeopleDirectory from '../src/components/PeopleDirectory.astro';
 import { people } from '../src/data/people';
 
-test('the preview renders the fictional roster with example profile links', async () => {
+test('the directory renders the roster and opens external profiles in a new tab', async () => {
   const container = await AstroContainer.create();
-  const directory = parseHTML(await container.renderToString(PeopleDirectory)).document;
+  const request = new Request('https://ouspg.github.io/people/');
+    const directory = parseHTML(await container.renderToString(PeopleDirectory, { request })).document;
 
   const team = '[aria-labelledby="current-members"] .person-card';
   const affiliates = '[aria-labelledby="alumni-and-affiliates"] .person-card';
@@ -14,9 +15,13 @@ test('the preview renders the fictional roster with example profile links', asyn
     .toEqual(people.filter(person => person.status === 'current').map(person => person.name));
   expect([...directory.querySelectorAll(`${affiliates} h3`)].map(name => name.textContent))
     .toEqual(people.filter(person => person.status !== 'current').map(person => person.name ?? 'Anonymous'));
-  for (const link of directory.querySelectorAll('.person-card a')) {
-    expect(new URL(link.getAttribute('href')!).hostname).toBe('example.org');
+  const links = [...directory.querySelectorAll('.person-card a')];
+  expect(links.map(link => link.getAttribute('href')).sort()).toEqual(people.flatMap(person => person.url ? [person.url] : []).sort());
+  for (const link of links) {
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')?.split(/\s+/)).toContain('noopener');
   }
+  expect(directory.querySelector('a[href="#alumni-and-affiliates"]')?.getAttribute('target')).toBeNull();
   for (const card of directory.querySelectorAll(affiliates)) {
     expect(card.querySelector('.person-status')?.textContent).toBe('Alumni');
   }

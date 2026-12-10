@@ -1,5 +1,6 @@
 # build output
 dist/
+.site-work/
 # generated types
 .astro/
 

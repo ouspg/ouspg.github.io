@@ -1,0 +1,103 @@
+---
+interface Props { tools: readonly { id: string; title: string }[] }
+const { tools } = Astro.props;
+---
+
+<div class="playground-layout">
+  <nav aria-labelledby="exhibition-index-label" data-playground-index>
+    <p class="index-label" id="exhibition-index-label">Exhibition index</p>
+    <ol role="list">
+      {tools.map(({ id, title }, i) => (
+        <li><a href={`#${id}`}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{title}</a></li>
+      ))}
+    </ol>
+  </nav>
+  <div class="experiments"><slot /></div>
+</div>
+
+<style>
+  .playground-layout { margin-block-start: var(--space-section); }
+  .experiments { min-width: 0; }
+  nav { padding-block-start: var(--space-3); border-block-start: var(--rule-accent); }
+  .index-label {
+    margin: 0 0 var(--space-3);
+    font: var(--weight-semibold) var(--text-xs)/var(--leading-heading) var(--font-mono);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-inline-start: 2px solid var(--line);
+    color: var(--ink-muted);
+    font: var(--weight-medium) var(--text-sm)/var(--leading-heading) var(--font-heading);
+    text-decoration: none;
+  }
+  a span { font: var(--text-xs)/1 var(--font-mono); }
+  a:hover, a:focus-visible { color: var(--accent); background: var(--surface); }
+  a[aria-current="location"] {
+    border-color: var(--accent);
+    background: var(--accent-tint);
+    color: var(--accent);
+    font-weight: var(--weight-bold);
+  }
+  @media (min-width: 64rem) {
+    .playground-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 48rem) minmax(12rem, 1fr);
+      column-gap: var(--space-section);
+    }
+    nav {
+      grid-area: 1 / 2;
+      position: sticky;
+      top: var(--space-5);
+      align-self: start;
+      max-height: calc(100dvh - 2 * var(--space-5));
+      overflow-y: auto;
+      padding-inline: var(--space-1);
+    }
+    ol { grid-template-columns: 1fr; }
+    .experiments { grid-area: 1 / 1; }
+    .experiments > :global(section:first-child) { margin-block-start: 0; }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-playground-index]');
+  if (nav && 'IntersectionObserver' in window) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const targets = links.flatMap(link => {
+      const section = document.getElementById(link.hash.slice(1))?.closest('section');
+      return section ? [{ link, section }] : [];
+    });
+    const visible = new Set<Element>();
+    // Observe whole sections, not just their headings: a single tool can be several screens tall.
+    function observe() {
+      visible.clear();
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        const current = targets.filter(({ section }) => visible.has(section)).at(-1);
+        for (const target of targets) {
+          if (target === current) target.link.setAttribute('aria-current', 'location');
+          else target.link.removeAttribute('aria-current');
+        }
+      }, { rootMargin: `0px 0px -${Math.floor(window.innerHeight * 0.75)}px 0px` });
+      for (const { section } of targets) observer.observe(section);
+      return observer;
+    }
+    let observer = observe();
+    window.addEventListener('resize', () => { observer.disconnect(); observer = observe(); });
+  }
+</script>

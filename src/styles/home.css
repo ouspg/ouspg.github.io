@@ -52,6 +52,7 @@
 }
 @media (max-width: 640px) {
   .home-intro {
+    --gutter: var(--space-6);
     grid-template-columns: 1fr;
   }
 }

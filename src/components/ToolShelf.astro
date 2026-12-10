@@ -1,10 +1,11 @@
 ---
 import LinkArrow from '../assets/link-arrow.svg';
-import { themes, type Theme } from '../data/tools';
+import { themes, tools as catalogue, type Theme } from '../data/tools';
 import PageLink from './PageLink.astro';
-import { getResearchTools } from '../lib/research-tools';
+import { getToolMetadata } from '../lib/snapshots';
+import { applyToolMetadata } from '../lib/tool-metadata';
 
-const tools = await getResearchTools();
+const tools = applyToolMetadata(catalogue, await getToolMetadata());
 const shelf = [...tools].sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false) || b.since - a.since || a.name.localeCompare(b.name));
 const filters = (Object.entries(themes) as [Theme, string][])
   .map(([theme, name]) => ({ theme, name, count: tools.filter(tool => tool.theme === theme).length }))

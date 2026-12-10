@@ -1,10 +1,10 @@
-import { curriculumPeriod } from '../curriculum';
-import { capacitySummary, fetchCapacity } from './capacity';
-import { courseCodes, discontinued, prerequisiteRules, programmeSelection, type Degree } from './config';
-import { fetchCourse, lookupCourseId } from './course';
-import { prerequisites } from './prerequisites';
-import { fetchProgramme } from './programme';
-import { fetchTimetable } from './timetable';
+import { curriculumPeriod } from '../curriculum.ts';
+import { capacitySummary, fetchCapacity } from './capacity.ts';
+import { courseCodes, discontinued, prerequisiteRules, programmeSelection, type Degree } from './config.ts';
+import { fetchCourse, lookupCourseId } from './course.ts';
+import { prerequisites } from './prerequisites.ts';
+import { fetchProgramme } from './programme.ts';
+import { fetchTimetable } from './timetable.ts';
 
 function courseDegree(code: string, level: string, planDegrees: Degree[]): Degree | undefined {
   if (level === 'Advanced Studies') return 'MSc';
@@ -53,12 +53,3 @@ export async function loadCatalogue(now = new Date()) {
 }
 
 export type Catalogue = Awaited<ReturnType<typeof loadCatalogue>>;
-let snapshot: Promise<Catalogue> | undefined;
-export function getCatalogue() {
-  // Static routes share the in-flight fetch, and a failed refresh can be retried in development.
-  snapshot ??= loadCatalogue().catch((error: unknown) => {
-    snapshot = undefined;
-    throw error;
-  });
-  return snapshot;
-}

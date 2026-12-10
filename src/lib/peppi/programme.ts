@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { peppiGet } from './api';
-import { studyPathName, type ProgrammeSelection } from './config';
-import { lookupCourseId } from './course';
+import { peppiGet } from './api.ts';
+import { studyPathName, type ProgrammeSelection } from './config.ts';
+import { lookupCourseId } from './course.ts';
 
 const id = z.string().min(1);
 const programmes = z.array(z.object({

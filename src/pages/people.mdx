@@ -5,7 +5,10 @@ description: Meet the current members, alumni and affiliates of the Oulu Univers
 ---
 
 import PeopleDirectory from '../components/PeopleDirectory.astro';
+import PageLink from '../components/PageLink.astro';
 import '../styles/people.css';
+
+export const components = { a: PageLink };
 
 Our people are what we are most proud of. Below, you can meet our current team, alumni, and past and present affiliates, in random order.
 

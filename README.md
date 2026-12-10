@@ -1,41 +1,35 @@
-# Astro Starter Kit!
+# OUSPG website
 
-## Licensing
+## Updating the People page
 
-OUSPG's site code and developer documentation use the [MIT License](./LICENSE). Its original website content uses [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), including prose stored alongside code in Astro and MDX files.
+Edit the [people directory](src/data/people.ts) and open a pull request against `main`. For a new member, set `status` to `current` and provide a `name` and `title`. **Use one field per line.**  To move someone to `alumni` or `affiliated`, change their status and remove their title. Publish their name with consent, or omit it for an anonymous entry if they wanted to be included in that way. Only anonymous entries can include a `statement` about their current job. A profile `url` is optional.
 
-For example, the [About page](./src/pages/about.mdx) contains MIT-licensed component code, original prose under CC BY-NC 4.0, and archive quotations credited under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+Use one field per line. Run `vp install`, then `vp run check` before submitting. To fix the layout, run `vp run lint:people --fix` or use Oxc in [Zed](https://zed.dev/extensions/oxc) or [VS Code](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode).
 
-## Checks
+## Adding a course
 
-Run `vp run check` locally or in CI to validate MDX frontmatter, check TypeScript and Astro components, run Vitest, and check university news for review. `vp run typecheck` checks types and frontmatter alone.
+Add the exact Peppi course code to [`courseCodes`](src/lib/peppi/config.ts). After the change is merged, the daily refresh lists the course once Peppi provides an English title, credits and enough information to identify the degree. A semester assignment is not required.
 
-The project uses stable TypeScript 7.0 for TypeScript files. Astro templates need the content mapper API from 7.1, so the second pass uses Vite+’s bundled `tsrs` compiler with `tsconfig.astro.json`. It checks component props, template expressions, and browser scripts. Vite+’s built-in `vp check` runs its own formatter and linter.
+## Listing supervised theses
 
-## MDX frontmatter
+Add the supervisor, not the student, to the [listings configuration](src/lib/listings/config.ts). Use one entry per person and copy the name as OuluREPO records it, including accents and surname order. For example, `{ name: 'Wieser, Christian', roles: ['instructor'] }` finds theses he supervised. Use `firstReviewer` or `secondReviewer` for review work. A reviewer match alone does not put a thesis on the supervised list. Set `thesisSince` to an inclusive start date (`YYYY-MM-DD`) if needed.
 
-Sections in `src/content/` require a `title`. Pages in `src/pages/` also require `layout` and `description`, and can supply `headingSuffix`. Each field takes a nonempty string. Both `vp run typecheck` and `vp run build` validate the MDX files and reject unknown fields.
+By default, matches are included unless their handles appear in [`thesisHandles`](src/data/thesis-review.json). For an `allowlist` contributor, `thesisHandles` lists approvals and `reviewedHandles` lists exclusions. Run `vp run theses:review` to decide each new allowlist match, including co-supervised theses. Add `--check` to report pending decisions without saving.
 
-For a new page type, extend `pageFrontmatter` in `src/lib/frontmatter.ts` with `.extend({ ... })`. Give that type its own collection in `src/content.config.ts` and exclude its matching files from the general pages glob. This keeps its extra fields specific to those pages.
+For new IDs, run `vp run listings:update`, review the [baseline changes](src/data/listings-baseline.json), then run `vp run data:refresh`. Commit the decisions, baseline and snapshots together. Use `vp run listings:update --review` for order changes only. Removals require a manual baseline edit; duplicate IDs are rejected.
 
-## Build-time listings
+## Local development
 
-The Astro build and `vp run news:check` search the University's English and Finnish news for cybersecurity headlines and OUSPG mentions. An unreviewed match fails the check with the pending count. Finnish and English translations share the English URL when the university provides one.
+`vp run check` verifies the roster layout, validates types and MDX frontmatter, and runs the tests offline. Use `vp run typecheck` for types and frontmatter alone. MDX sections require `title`; pages also require `layout` and `description`. See the [frontmatter schemas](src/lib/frontmatter.ts) and [content collections](src/content.config.ts) when adding a page type.
 
-Run `vp run news:check --review` in a terminal to see one headline and link at a time, newest first. Press **s** to show it on Studying, **r** to approve it for a future research page, **n** to exclude it, or **q** to quit. Each choice is saved immediately to `src/data/news-review.json`. Run the same command to resume, and commit the file so CI uses your decisions. You can edit a decision or add an optional `reason` there later.
+`vp run dev` and `vp run build` use snapshots from `public/data/`. Without `listings.json`, local development shows a notice and production builds fail. Run `vp run data:refresh` or restore the file from a trusted build. The ID baseline contains no thesis records.
 
-Each production build fetches the current Peppi curriculum and writes a shared snapshot to `/data/courses.json`. The course directory, pathway map, and homepage figures use this snapshot. The curriculum year starts on 1 August in Helsinki. Local development fetches on first use and shares the result until the server or module restarts.
+## Publishing
 
-To add a course, add its code to `courseCodes` in `src/lib/peppi/config.ts`. On each build, the importer uses the study plan or an exact Peppi code lookup to find the course. Once Peppi supplies an English title, credits, and enough information to determine its degree, it appears in the sidebar and course map. Courses without semester allocations appear in the unscheduled section. The importer resolves the Cyber Security paths for the selected year and joins semester allocations by course code. The prerequisite matcher reads English qualifications and recognizes catalogue codes, titles, and configured aliases. Each connection in the snapshot includes its supporting Peppi wording in `evidence`. A heading can qualify a list, and individual clauses can specify different requirements. External prerequisites remain visible in the course details. A failed request, invalid required record, or ambiguous plan stops the build. Missing seat limits remain unknown and are excluded from the homepage estimate.
+Pages deployment is controlled by the [launch switch](.github/pages.env). While it is off, merging to `main` leaves the live site unchanged. The [daily refresh](.github/workflows/snapshots.yml) still validates data at 03:17 UTC, builds the site, saves the snapshots to `site-data` and proposes a pull request to sync `main`. Once publishing is enabled, a successful refresh deploys before opening the PR.
 
-The static build writes `/data/listings.json`. List each person once in `src/lib/listings/config.ts` with their publication or thesis roles. An optional `thesisSince` date (YYYY-MM-DD) includes thesis records from that day onward. Use the repository’s spelling, including accents and surname order. Multiple names in a category match any of those names.
+[Code releases](.github/workflows/ci.yml) use `site-data` when available. Pull requests use committed snapshots. [Dependabot](.github/dependabot.yml) proposes weekly npm and GitHub Actions updates for review. The [maintenance guide](docs/maintenance.md) covers data sources, Pages setup and recovery after an interrupted build.
 
-Blocklist is the default for thesis contributors. Every role- and date-eligible match is included automatically unless its handle appears in that person’s `thesisHandles` in `src/data/thesis-review.json`. People with no exclusions need no entry in that file.
+## License
 
-Only `allowlist` contributors require review. For these people, `thesisHandles` records approvals and `reviewedHandles` records exclusions. A new eligible match stops the build even if a co-supervisor already includes it. Run `vp run theses:review` to record a decision, or add `--check` for a read-only check. The separate listings baseline tracks changes to the published IDs in both modes.
-
-Each academic source implements the query categories it supports. Sources are consulted in priority order. Matching handles or normalized DOIs identify duplicate works. Works without a common identifier stay separate. Results are sorted by issue date, newest first, with undated works last and stable IDs breaking ties.
-
-The GitHub repository allowlist and topic list both start empty. Add repository names and topic names in the same config file. The build fetches descriptions, URLs and topics directly from the configured organization. A repository may appear in several topic lists.
-
-When new listings arrive, run `vp run listings:update`, review the ID changes in `src/data/listings-baseline.json`, and commit them with the site. This makes the baseline available to clean CI builds. The build and the default update command reject missing entries or changes in their relative order. If only positions changed, run `vp run listings:update --review` in an interactive terminal. It shows the old and new positions and writes the reviewed order only after you confirm. Reorder review rejects additions, removals, and duplicates; intentional removals still require a reviewed baseline edit.
+The [MIT license](LICENSE) covers code and developer documentation. Original prose uses [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Archive quotations on the [About page](src/pages/about.mdx) use [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).

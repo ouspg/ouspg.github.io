@@ -9,19 +9,28 @@ type Person = { url?: string } & (
 export const provisionalAlumniCount = '100+';
 
 export const people: Person[] = [
-  { status: 'current', name: 'Salla Kuura', title: 'Associate professor' },
-  { status: 'current', name: 'Elina Vaski', title: 'Professor' },
-  { status: 'current', name: 'Lauri Kide', title: 'Assistant professor' },
-  { status: 'current', name: 'Eeli Virta', title: 'University teacher' },
-  { status: 'current', name: 'Iida Paju', title: 'University lecturer' },
-  { status: 'current', name: 'Aarni Havu', title: 'University teacher' },
-  { status: 'current', name: 'Aava Lehtola', title: 'Doctoral researcher', url: 'https://example.org/@aava' },
-  { status: 'current', name: 'Nea Luoto', title: 'Doctoral researcher' },
-  { status: 'current', name: 'Eero Hohde', title: 'Doctoral researcher' },
-  { status: 'current', name: 'Tuuli Aarni', title: 'Project researcher' },
-  { status: 'current', name: 'Onni Terva', title: 'Project researcher' },
-  { status: 'current', name: 'Lumi Kaita', title: 'Project researcher' },
-  { status: 'current', name: 'Kajo Salmi', title: 'Research assistant' },
-  { status: 'current', name: 'Aino Sumu', title: 'Research assistant' },
-  { status: 'current', name: 'Valo Oksa', title: 'Research assistant' },
+  {
+    status: 'current',
+    name: 'Niklas Saari',
+    title: 'Doctoral Researcher',
+    url: 'https://www.linkedin.com/in/niklas-saari-1b6811194/',
+  },
+  {
+    status: 'current',
+    name: 'Kimmo Halunen',
+    title: 'Professor & Group Leader',
+    url: 'https://www.linkedin.com/in/halunenke/',
+  },
+  {
+    status: 'current',
+    name: 'Juuso Herajärvi',
+    title: 'Doctoral Researcher',
+    url: 'https://www.linkedin.com/in/juuso-heraj%C3%A4rvi',
+  },
+  {
+    status: 'current',
+    name: 'Marko Laakso',
+    title: 'Helping hand',
+    url: 'https://www.linkedin.com/in/fenris/',
+  },
 ];

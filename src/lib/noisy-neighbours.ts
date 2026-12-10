@@ -34,12 +34,11 @@ export type Params = {
   BLOCK_SIZE: number;
 };
 
-export type Level = 'off' | 'light' | 'heavy';
-export type Gap = 0 | 1 | 2;
-export type Settings = { level: Level; gap: Gap; separateTimes: boolean; decoupling: boolean };
-
-export const levels: readonly Level[] = ['off', 'light', 'heavy'];
-export const gaps: readonly Gap[] = [0, 1, 2];
+export const levels = ['off', 'light', 'heavy'] as const;
+export const gaps = [0, 1, 2] as const;
+export type Level = (typeof levels)[number];
+export type Gap = (typeof gaps)[number];
+export type Settings = Readonly<{ level: Level; gap: Gap; separateTimes: boolean; decoupling: boolean }>;
 
 /** The answer the program should always return, and the number of bits in it. */
 export const answer = '101';
@@ -73,9 +72,9 @@ export function attackRate(settings: Settings, params: Params = SYNTHETIC_PARAMS
 }
 
 /** The total error per output bit: the day's baseline, the cost of decoupling and the neighbour, within [0, 0.5]. */
-export function flipRate(settings: Settings, fDay: number = SYNTHETIC_PARAMS.F_DAY_TYPICAL, params: Params = SYNTHETIC_PARAMS) {
+export function flipRate(settings: Settings, fDay?: number, params: Params = SYNTHETIC_PARAMS) {
   const cost = settings.decoupling ? params.DD_COST : 0;
-  const f = fDay + cost + attackRate(settings, params);
+  const f = (fDay ?? params.F_DAY_TYPICAL) + cost + attackRate(settings, params);
   return Math.min(0.5, Math.max(0, f));
 }
 
@@ -136,20 +135,29 @@ export function drawDay(random: Random, params: Params = SYNTHETIC_PARAMS) {
   return low + (high - low) * random();
 }
 
-export type GameRun = { day: number; f: number; counts: number[]; neighbour: boolean };
+export type Side = 0 | 1;
+type GameRun = Readonly<{ day: number; f: number; counts: readonly number[] }>;
+type RunPair = Readonly<{ settings: Settings; runs: readonly [GameRun, GameRun] }>;
+export type Challenge = RunPair & { readonly kind: 'challenge'; readonly neighbour: Side };
+export type Comparison = RunPair & { readonly kind: 'comparison' };
 
 /**
  * One round of the game: two runs on independently drawn days, exactly one of them, chosen at random, with the
  * neighbour at the current settings. Both runs get the same defences, so a defence's own cost does not give the
  * neighbour away.
  */
-export function playRound(random: Random, settings: Settings, params: Params = SYNTHETIC_PARAMS) {
-  const neighbour: 0 | 1 = random() < 0.5 ? 0 : 1;
-  const runs = ([0, 1] as const).map(index => {
+export function playRound(random: Random, settings: Settings, params: Params = SYNTHETIC_PARAMS): Challenge | Comparison {
+  const neighbour: Side = random() < 0.5 ? 0 : 1;
+  const alone: Settings = { ...settings, level: 'off' };
+  function simulate(index: Side): GameRun {
     const day = drawDay(random, params);
-    const has = index === neighbour;
-    const f = flipRate(has ? settings : { ...settings, level: 'off' }, day, params);
-    return { day, f, counts: sample(random, f, params.SHOTS), neighbour: has };
-  });
-  return { runs, neighbour };
+    const f = flipRate(index === neighbour ? settings : alone, day, params);
+    return { day, f, counts: sample(random, f, params.SHOTS) };
+  }
+  const pair: RunPair = { settings: { ...settings }, runs: [simulate(0), simulate(1)] };
+  // Without a change in the flip rate, the histograms carry no information about the assignment.
+  const treatment = pair.runs[neighbour];
+  return treatment.f === flipRate(alone, treatment.day, params)
+    ? { ...pair, kind: 'comparison' }
+    : { ...pair, kind: 'challenge', neighbour };
 }

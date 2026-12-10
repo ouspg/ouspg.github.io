@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { peppiGet } from './api';
-import { courseCodes, formerCodes, type Degree } from './config';
-import type { Programme } from './programme';
+import { peppiGet } from './api.ts';
+import { courseCodes, formerCodes, type Degree } from './config.ts';
+import type { Programme } from './programme.ts';
 
 const nodeSchema = z.object({
   id: z.string().min(1), code: z.string(), type: z.string(),

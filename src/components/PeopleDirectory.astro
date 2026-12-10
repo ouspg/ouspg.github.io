@@ -1,5 +1,6 @@
 ---
 import LinkArrow from '../assets/link-arrow.svg';
+import PageLink from './PageLink.astro';
 import { people, provisionalAlumniCount } from '../data/people';
 
 // Profile links are labelled by their site. A site not listed here shows its address.
@@ -32,7 +33,7 @@ const groups = [
   <section class="people-section section" aria-labelledby={id}>
     <h2 id={id} class="section-title" tabindex="-1">{heading} ({count ?? members.length})</h2>
     {members.length === 0 ? (
-      <p>We’re asking alumni and affiliates for their consent to publish their profiles. We’ll update this directory soon.</p>
+      <p>We’re asking alumni and affiliates for their consent to publish their profiles.</p>
     ) : (
       <ul class="people-grid" role="list">
         {members.map(({ name, title, url, statement }) => (
@@ -42,7 +43,7 @@ const groups = [
               <h3 class="item-title">{name ?? 'Anonymous'}</h3>
               {title ? <p class="meta">{title}</p> : <p class="meta person-status">Alumni</p>}
               {statement && <p class="person-statement">{statement}</p>}
-              {url && <p class="person-link meta"><a href={url} aria-label={`${siteName(url)} profile of ${name ?? 'Anonymous'}`}>{siteName(url)} <LinkArrow /></a></p>}
+              {url && <p class="person-link meta"><PageLink href={url} aria-label={`${siteName(url)} profile of ${name ?? 'Anonymous'} (opens in a new tab)`}>{siteName(url)} <LinkArrow /></PageLink></p>}
             </div>
           </li>
         ))}

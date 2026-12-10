@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { peppiGet } from './api';
+import { peppiGet } from './api.ts';
 
 const runsSchema = z.array(z.object({
   code: z.string(),

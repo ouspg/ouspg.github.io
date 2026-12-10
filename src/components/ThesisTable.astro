@@ -1,11 +1,11 @@
 ---
-import { getListings } from '../lib/listings/checked';
+import { getListings } from '../lib/snapshots';
 import { thesisDegrees } from '../lib/listings/model';
 import '../styles/thesis-table.css';
-const listings = await getListings();
-const theses = listings.theses.filter(work => work.supervisors?.length);
+const listings = await getListings({ allowMissing: import.meta.env.DEV });
+const theses = listings?.theses.filter(work => work.supervisors?.length) ?? [];
 const thesisCoverageSince = 2012;
-const fetchedDate = new Intl.DateTimeFormat('fi-FI', { dateStyle: 'short', timeZone: 'Europe/Helsinki' })
+const fetchedDate = listings && new Intl.DateTimeFormat('fi-FI', { dateStyle: 'short', timeZone: 'Europe/Helsinki' })
   .format(new Date(listings.fetchedAt));
 const labels = { bachelor: 'Bachelor’s', master: 'Master’s', phd: 'PhD' };
 ---
@@ -25,9 +25,10 @@ const labels = { bachelor: 'Bachelor’s', master: 'Master’s', phd: 'PhD' };
         </select>
       </label>
     )}
-    <small class="meta">
+    {listings && <small class="meta">
+
       Data for theses from {thesisCoverageSince} onward were retrieved from <a href="https://oulurepo.oulu.fi/" target="_blank" rel="noopener">OuluREPO</a> on <time datetime={listings.fetchedAt}>{fetchedDate}</time>.
-    </small>
+    </small>}
   </div>
   {theses.length ? (
       <table id="supervised-theses" class="thesis-table" aria-labelledby="thesis-heading">
@@ -47,7 +48,7 @@ const labels = { bachelor: 'Bachelor’s', master: 'Master’s', phd: 'PhD' };
           ))}
         </tbody>
       </table>
-  ) : <p>No supervised theses listed yet.</p>}
+  ) : <p>{listings ? 'No supervised theses listed yet.' : 'The thesis list is unavailable in this local preview because no saved listings snapshot is installed.'}</p>}
 </section>
 
 <script>

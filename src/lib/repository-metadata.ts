@@ -12,7 +12,7 @@ function recognisedLicence(value?: string | null) {
   return id && !/^(?:NOASSERTION|NONE|other|unknown)$/i.test(id) ? id : undefined;
 }
 
-export async function repositoryMetadata(source: string, request: typeof fetch) {
+export async function repositoryMetadata(source: string, request: typeof fetch, previousLanguage?: string | null) {
   const github = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/?$/.exec(source);
   if (github) {
     const repo = await fetchRepository(github[1]!, github[2]!, request);
@@ -32,7 +32,7 @@ export async function repositoryMetadata(source: string, request: typeof fetch) 
   const project = gitlabProject.parse(await get('?license=true'));
   if (project.path_with_namespace.toLowerCase() !== path.toLowerCase()) throw new Error(`GitLab project moved: ${path}`);
 
-  let language: string | undefined;
+  let language = previousLanguage ?? undefined;
   try {
     const shares = languageShares.parse(await get('/languages'));
     language = Object.entries(shares).filter(([, share]) => share > 0).sort((a, b) => b[1] - a[1])[0]?.[0];

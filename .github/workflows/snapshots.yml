@@ -1,0 +1,154 @@
+name: Refresh snapshots
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # Daily, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PROPOSAL_BRANCH: automation/site-snapshots
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      previous: ${{ steps.data.outputs.revision }}
+      publish: ${{ steps.pages.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Read Pages launch switch
+        id: pages
+        run: cat .github/pages.env >> "$GITHUB_OUTPUT"
+      - name: Start from the last validated snapshots
+        id: data
+        run: bash scripts/restore-release-data.sh
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: '26'
+          cache: true
+          run-install: false
+      - run: vp install --frozen-lockfile
+      - run: vp run data:refresh
+      - run: vp run check
+      - run: vp run build
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.publish == 'true'
+        with:
+          path: dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-snapshots
+          path: dist/data/*.json
+          if-no-files-found: error
+          retention-days: 7
+
+  save:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.save.outputs.revision }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-snapshots
+          path: ${{ runner.temp }}/release-snapshots
+      # Do not execute project code with the data-branch write token.
+      - name: Save the exact data from the successful build
+        id: save
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ needs.refresh.outputs.previous }}
+        run: |
+          git init -b site-data
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          head=$(git ls-remote --exit-code origin refs/heads/main)
+          [[ "${head%%[[:space:]]*}" == "$GITHUB_SHA" ]] || { echo 'main has moved; start a new refresh.'; exit 1; }
+          if [[ "$PREVIOUS" != none ]]; then
+            git fetch --depth=1 origin refs/heads/site-data
+            [[ "$(git rev-parse FETCH_HEAD)" == "$PREVIOUS" ]] || { echo 'Snapshot generation has changed; start a new refresh.'; exit 1; }
+            git reset --hard FETCH_HEAD
+          fi
+          mkdir -p public/data
+          cp "$RUNNER_TEMP/release-snapshots/"{courses,listings,tool-metadata}.json public/data/
+          git add -- public/data/{courses,listings,tool-metadata}.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Validated site data for $GITHUB_SHA"
+          fi
+          git push origin HEAD:refs/heads/site-data
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: [refresh, save]
+    if: needs.refresh.outputs.publish == 'true'
+    uses: ./.github/workflows/publish-pages.yml
+    permissions:
+      pages: write
+      id-token: write
+    with:
+      snapshot-revision: ${{ needs.save.outputs.revision }}
+
+  propose:
+    needs: [refresh, save, release]
+    if: >-
+      !cancelled() && needs.save.result == 'success' &&
+      (needs.release.result == 'success' || (needs.refresh.outputs.publish == 'false' && needs.release.result == 'skipped'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Require the revision that passed validation
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo 'main has moved; rerun the refresh.'; exit 1; }
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-snapshots
+          path: public/data
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: '26'
+          run-install: false
+      - name: Suppress timestamp-only changes in the backport
+        run: |
+          previous=$(git ls-remote --heads origin "refs/heads/$PROPOSAL_BRANCH")
+          refs=(HEAD)
+          if [[ -n "$previous" ]]; then
+            git fetch --depth=1 origin "refs/heads/$PROPOSAL_BRANCH"
+            refs+=(FETCH_HEAD)
+          fi
+          node scripts/prepare-snapshot-pr.ts "${refs[@]}"
+      - name: Open or update the snapshot backport PR
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          base: main
+          branch: ${{ env.PROPOSAL_BRANCH }}
+          delete-branch: true
+          add-paths: |
+            public/data/courses.json
+            public/data/listings.json
+            public/data/tool-metadata.json
+          commit-message: Backport validated site data
+          title: Backport validated site data
+          body: |
+            These course, listings, and repository metadata records passed validation and the production build.
+            Merge to update the committed snapshots used by local builds and PR checks.
+            This backport omits timestamp-only changes and does not control Pages publication.

@@ -15,6 +15,8 @@ const result = z.object({
   _embedded: z.object({ objects: z.array(z.object({ _embedded: z.object({ indexableObject: item }) })) }).optional(),
 });
 
+export class OuluRepoUnavailable extends Error {}
+
 export async function searchPerson(name: string, request: typeof fetch = fetch): Promise<Item[]> {
   const items = new Map<string, Item>();
   const url = new URL('https://oulurepo.oulu.fi/server/api/discover/search/objects');
@@ -25,7 +27,11 @@ export async function searchPerson(name: string, request: typeof fetch = fetch):
   for (let page = 0; ; page++) {
     url.searchParams.set('page', String(page));
     const response = await request(url, { signal: AbortSignal.timeout(45000) });
-    if (!response.ok) throw new Error(`OuluREPO search for ${name}: HTTP ${response.status}`);
+    if (!response.ok) {
+      const message = `OuluREPO search for ${name}: HTTP ${response.status}`;
+      if (response.status === 404 || response.status >= 500) throw new OuluRepoUnavailable(message);
+      throw new Error(message);
+    }
     const envelope = z.object({ _embedded: z.object({ searchResult: result }) }).parse(await response.json());
     const { page: info, _embedded } = envelope._embedded.searchResult;
     if (info.number !== page || (total !== undefined && total !== info.totalElements)) {

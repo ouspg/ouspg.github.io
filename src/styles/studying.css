@@ -51,11 +51,7 @@
 .study-overview {
   max-width: var(--measure);
 }
-.study-news {
-  margin-top: var(--space-6);
-  padding: clamp(var(--space-4), 2.5vw, var(--space-6));
-  background-color: var(--accent-tint);
-}
+
 
 /* Career titles figure. The cloud itself is laid out in CareerTitles.astro. */
 .career-titles {
