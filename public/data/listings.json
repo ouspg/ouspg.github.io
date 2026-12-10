@@ -1,0 +1,4657 @@
+{
+  "fetchedAt": "2026-12-10T15:44:02.473Z",
+  "theses": [
+    {
+      "id": "hdl:11111/60382",
+      "title": "Observing what is not there : network analysis, security assessment, and policy derivation from observed behavior",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60382",
+      "issued": "2026-12-14",
+      "authors": [
+        "Pietikäinen, Pekka"
+      ],
+      "degree": "phd",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/60521",
+      "title": "Kehotemenetelmien vaikutus LLM-pohjaisten järjestelmien toimintaan",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60521",
+      "issued": "2026-12-10",
+      "authors": [
+        "Ylivaikko, Mari"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/60410",
+      "title": "Bridging legacy systems with modern frameworks using Web API",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60410",
+      "issued": "2026-12-07",
+      "authors": [
+        "Eriksen, Ville"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/60326",
+      "title": "Tietoturvahaavoittuvuuksien analysointiviiveiden kehitys vuosina 2018–2025",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60326",
+      "issued": "2026-11-25",
+      "authors": [
+        "Haataja, Aku",
+        "Hietala, Tomas",
+        "Kontio, Laura"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/60177",
+      "title": "Cybersecurity in mobile network base station’s radio unit in fronthaul interface",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60177",
+      "issued": "2026-11-13",
+      "authors": [
+        "Jokinen, Tommi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/60198",
+      "title": "Coverage-guided feedback in model-based protocol fuzzing : an experimental evaluation on the OpenSSL TLS 1.3 server",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60198",
+      "issued": "2026-11-13",
+      "authors": [
+        "Uistola, Anssi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/45437",
+      "title": "Tekoälyagenttien haavoittuvuudet ja epäsuora kehoteinjektio",
+      "url": "https://oulurepo.oulu.fi/handle/11111/45437",
+      "issued": "2026-10-27",
+      "authors": [
+        "Paananen, Moona"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/44954",
+      "title": "Towards practical quantum key distribution : security and integration in modern communication systems",
+      "url": "https://oulurepo.oulu.fi/handle/11111/44954",
+      "issued": "2026-10-16",
+      "authors": [
+        "Nikula, Sara"
+      ],
+      "degree": "phd",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/45260",
+      "title": "Post-quantum cryptography on embedded devices",
+      "url": "https://oulurepo.oulu.fi/handle/11111/45260",
+      "issued": "2026-10-16",
+      "authors": [
+        "Bruun, Topi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Partala, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/45267",
+      "title": "Parameter-efficient fine-tuning of large language models for Defensics Backus–Naur form generation",
+      "url": "https://oulurepo.oulu.fi/handle/11111/45267",
+      "issued": "2026-10-16",
+      "authors": [
+        "Illikainen, Aleksi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/60145",
+      "title": "Feasibility and performance analysis of embedded secure elements with mission-critical applications",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60145",
+      "issued": "2026-10-16",
+      "authors": [
+        "Ailunka, Ville"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Partala, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/59149",
+      "title": "Kyberkestävyyssäädöksen mukainen tietoturvatestaus",
+      "url": "https://oulurepo.oulu.fi/handle/11111/59149",
+      "issued": "2026-09-14",
+      "authors": [
+        "Haataja, Ida"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/41712",
+      "title": "Modulaarinen datavetoinen ohjelmistoratkaisu humanoidirobotin pään ohjaukseen : esimerkkinä InMoov i2head",
+      "url": "https://oulurepo.oulu.fi/handle/11111/41712",
+      "issued": "2026-08-14",
+      "authors": [
+        "Peteri, Henrik",
+        "Heikkinen, Petra"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/41723",
+      "title": "Measuring execution time of TLS key exchange in a 5G radio unit with post quantum hybrid cryptographic algorithms",
+      "url": "https://oulurepo.oulu.fi/handle/11111/41723",
+      "issued": "2026-08-14",
+      "authors": [
+        "Seppä, Aleksanteri"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Partala, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/39218",
+      "title": "Concurrency models : recent research trends",
+      "url": "https://oulurepo.oulu.fi/handle/11111/39218",
+      "issued": "2026-06-23",
+      "authors": [
+        "Põder, Priit"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/58453",
+      "title": "Laiteratkaisu turvalliseen, yhteydettömään kuvapohjaiseen viestintään",
+      "url": "https://oulurepo.oulu.fi/handle/11111/58453",
+      "issued": "2026-06-23",
+      "authors": [
+        "Katajamäki, Esa",
+        "Kyllönen, Seela",
+        "Heikkilä, Niklas"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/38961",
+      "title": "Design and integration of an automated vulnerability lifecycle management system for IEC 62443-4-1 compliance in DevSecOps environments",
+      "url": "https://oulurepo.oulu.fi/handle/11111/38961",
+      "issued": "2026-06-18",
+      "authors": [
+        "Umer, Muhammd Abubaker"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/37434",
+      "title": "Rule-based access group management platform for enterprise intranet applications",
+      "url": "https://oulurepo.oulu.fi/handle/11111/37434",
+      "issued": "2026-06-11",
+      "authors": [
+        "Särkelä, Juuso"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/37499",
+      "title": "Evaluating and comparing the performance and validity of an automated alert grouping pipeline and methodologies",
+      "url": "https://oulurepo.oulu.fi/handle/11111/37499",
+      "issued": "2026-06-11",
+      "authors": [
+        "Waleed, Husnain"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/37504",
+      "title": "A differential fuzzing framework for ML-KEM and ML-DSA implementations in cryptographic libraries",
+      "url": "https://oulurepo.oulu.fi/handle/11111/37504",
+      "issued": "2026-06-11",
+      "authors": [
+        "Egbuagha, Obianuju Odette"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/57889",
+      "title": "Test network tool : building a scalable web platform for testing and analyzing military radio networks.",
+      "url": "https://oulurepo.oulu.fi/handle/11111/57889",
+      "issued": "2026-06-11",
+      "authors": [
+        "Pantsar, Tomi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/57899",
+      "title": "Identifying likely root cause candidates from neural network-based soft sensors",
+      "url": "https://oulurepo.oulu.fi/handle/11111/57899",
+      "issued": "2026-06-11",
+      "authors": [
+        "Ilyas, Aqib"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/57911",
+      "title": "Evaluation of an autonomous multi-agent system for incident response in small and medium enterprises",
+      "url": "https://oulurepo.oulu.fi/handle/11111/57911",
+      "issued": "2026-06-11",
+      "authors": [
+        "Koskinen, Jussi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/36498",
+      "title": "Comparison between AI-based vulnerability discovery system and traditional vulnerability detection system in a containerized testing environment",
+      "url": "https://oulurepo.oulu.fi/handle/11111/36498",
+      "issued": "2026-05-27",
+      "authors": [
+        "Ho, Khanh"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/36375",
+      "title": "Suurten kielimallien testaus garak-ohjelman avulla",
+      "url": "https://oulurepo.oulu.fi/handle/11111/36375",
+      "issued": "2026-05-26",
+      "authors": [
+        "Myllymäki, Pyry",
+        "Koivisto, Patrik"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/35271",
+      "title": "Kielimallien turvallisuus ja kontekstuaaliset haavoittuvuudet : Deceptive Delight -hyökkäyksen analyysi",
+      "url": "https://oulurepo.oulu.fi/handle/11111/35271",
+      "issued": "2026-05-13",
+      "authors": [
+        "Laukkanen, Alex",
+        "Sidoroff, Roni",
+        "Åström, Lassi"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/35340",
+      "title": "AI driven data-enrichment of threat intelligence events",
+      "url": "https://oulurepo.oulu.fi/handle/11111/35340",
+      "issued": "2026-05-13",
+      "authors": [
+        "Korpi, Antti"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/35345",
+      "title": "Vulnerability testing sandbox environment for artificial intelligence systems",
+      "url": "https://oulurepo.oulu.fi/handle/11111/35345",
+      "issued": "2026-05-13",
+      "authors": [
+        "Kemppainen, Joni"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/35372",
+      "title": "Can LLMs understand 3GPP? : building and validating specification-based QA datasets",
+      "url": "https://oulurepo.oulu.fi/handle/11111/35372",
+      "issued": "2026-05-13",
+      "authors": [
+        "Tareen, Sania Khan"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/34430",
+      "title": "Suurten kielimallien turvallisuus kehotehyökkäyksiä vastaan",
+      "url": "https://oulurepo.oulu.fi/handle/11111/34430",
+      "issued": "2026-05-06",
+      "authors": [
+        "Jussila, Hanna",
+        "Talvensaari, Ronja",
+        "Gröndahl, Lauri"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/33969",
+      "title": "Denver SWC-156MK2 -älykellon tietoturvakuvauksen luominen ja testaus",
+      "url": "https://oulurepo.oulu.fi/handle/11111/33969",
+      "issued": "2026-05-04",
+      "authors": [
+        "Tenoranta, Ante",
+        "Tanskala, Mikael",
+        "Tallavaara, Tatu"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/31830",
+      "title": "Automation of internal network scanning and operating system detection",
+      "url": "https://oulurepo.oulu.fi/handle/11111/31830",
+      "issued": "2026-04-15",
+      "authors": [
+        "Talukder, Rafiqul"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/55476",
+      "title": "Development of VLM-based approach for crop disease identification and monitoring",
+      "url": "https://oulurepo.oulu.fi/handle/11111/55476",
+      "issued": "2026-04-15",
+      "authors": [
+        "Thisanke Madalagama Karawitage, Hans"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/50054",
+      "title": "From network scanning to threat paths : an end-to-end vulnerability-to-threat analysis platform",
+      "url": "https://oulurepo.oulu.fi/handle/11111/50054",
+      "issued": "2026-03-16",
+      "authors": [
+        "Salmani, Mohammad Mahdi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/48608",
+      "title": "Causal evidence extraction and triangulation in crisis reports using large language models : a ReliefWeb-based study",
+      "url": "https://oulurepo.oulu.fi/handle/11111/48608",
+      "issued": "2026-02-12",
+      "authors": [
+        "Zhang, Yuanjun"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/6292",
+      "title": "DANE : DNS-pohjainen nimettyjen entiteettien todennus keinona vahvistaa PKIX-järjestelmän turvallisuutta",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6292",
+      "issued": "2026-02-12",
+      "authors": [
+        "Kuistio, Lari"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/6304",
+      "title": "Tutkimusdatan keskipitkän aikavälin tallennusjärjestelmän toteutus ja arviointi",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6304",
+      "issued": "2026-02-12",
+      "authors": [
+        "Meriläinen, Henri"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/44636",
+      "title": "Phenomenon-based processing of vulnerability scans",
+      "url": "https://oulurepo.oulu.fi/handle/11111/44636",
+      "issued": "2026-01-16",
+      "authors": [
+        "Kaasila, Mikko"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/43576",
+      "title": "Syväoppiminen tunkeilijanhavaitsemisjärjestelmissä",
+      "url": "https://oulurepo.oulu.fi/handle/11111/43576",
+      "issued": "2025-12-30",
+      "authors": [
+        "Nissilä, Heikki"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/43723",
+      "title": "Clinical entity-centric summarization of biomedical documents: integrating cTAKES and semantic similarity with graph-based extractive and transformer-based abstractive models",
+      "url": "https://oulurepo.oulu.fi/handle/11111/43723",
+      "issued": "2025-12-17",
+      "authors": [
+        "Hasan, Md Rabiul"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/51567",
+      "title": "Tekoäly varallisuudenhoidon tukena",
+      "url": "https://oulurepo.oulu.fi/handle/11111/51567",
+      "issued": "2025-12-08",
+      "authors": [
+        "Salovaara, Saku"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Partala, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/35068",
+      "title": "Myrkytetyn koulutusaineiston vaikutus kuvien luokittelijan tuloksiin",
+      "url": "https://oulurepo.oulu.fi/handle/11111/35068",
+      "issued": "2025-09-24",
+      "authors": [
+        "Katainen, Ossi",
+        "Rissanen, Salla",
+        "Piikivi, Leon"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/33335",
+      "title": "Exploring Grover’s Algorithm in brute force attacks",
+      "url": "https://oulurepo.oulu.fi/handle/11111/33335",
+      "issued": "2025-09-12",
+      "authors": [
+        "Talman, Aleksi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Partala, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/56243",
+      "title": "Functional safety architecture in embedded systems : implementation strategies and approaches",
+      "url": "https://oulurepo.oulu.fi/handle/11111/56243",
+      "issued": "2025-09-12",
+      "authors": [
+        "Enberg, Toni"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/31367",
+      "title": "Fuzz testing large language models",
+      "url": "https://oulurepo.oulu.fi/handle/11111/31367",
+      "issued": "2025-08-14",
+      "authors": [
+        "Bruun, Juho"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/31408",
+      "title": "Reproducibility of data poisoning attacks within the adversarial robustness toolbox",
+      "url": "https://oulurepo.oulu.fi/handle/11111/31408",
+      "issued": "2025-08-14",
+      "authors": [
+        "Coles, Jakob"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/55155",
+      "title": "Kyberuhkatiedustelutiedon jakaminen lohkoketjuteknologian avulla",
+      "url": "https://oulurepo.oulu.fi/handle/11111/55155",
+      "issued": "2025-08-14",
+      "authors": [
+        "Rapo, Lasse"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/31437",
+      "title": "Tietoturvakuvauksen laatiminen ja testaaminen IoT-laitteen verkkoliikennedatan perusteella",
+      "url": "https://oulurepo.oulu.fi/handle/11111/31437",
+      "issued": "2025-08-08",
+      "authors": [
+        "Björklund, Matias",
+        "Asmundi, Kalle",
+        "Kujala, Ville"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/26967",
+      "title": "Kvanttitietokoneen ja simulaattorin vertailu kvanttialgoritmilla",
+      "url": "https://oulurepo.oulu.fi/handle/11111/26967",
+      "issued": "2025-06-23",
+      "authors": [
+        "Nikola, Olivia",
+        "Vasko, Maria"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/26802",
+      "title": "A framework for cyber threat intelligence sharing focused on AI vulnerabilities",
+      "url": "https://oulurepo.oulu.fi/handle/11111/26802",
+      "issued": "2025-06-19",
+      "authors": [
+        "Weebadu Arachchige, Piyumi Malkisara Weeraarachchi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/24778",
+      "title": "Kvanttiturvalliset salausmenetelmät ja HQC",
+      "url": "https://oulurepo.oulu.fi/handle/11111/24778",
+      "issued": "2025-06-16",
+      "authors": [
+        "Pauna, Pauli"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/51261",
+      "title": "Penetration testing a wind farm SCADA system in a simulated environment",
+      "url": "https://oulurepo.oulu.fi/handle/11111/51261",
+      "issued": "2025-06-16",
+      "authors": [
+        "Räihä, Anniina"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/24128",
+      "title": "Analyzing transferability of adversarial attacks across neural architectures",
+      "url": "https://oulurepo.oulu.fi/handle/11111/24128",
+      "issued": "2025-06-12",
+      "authors": [
+        "Chowdhury, Anika"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/24148",
+      "title": "Secure deployment practices for large language model applications",
+      "url": "https://oulurepo.oulu.fi/handle/11111/24148",
+      "issued": "2025-06-12",
+      "authors": [
+        "Lempinen, Mikko"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/24198",
+      "title": "Enhancing cybersecurity awareness and automation through domain specific LLM",
+      "url": "https://oulurepo.oulu.fi/handle/11111/24198",
+      "issued": "2025-06-12",
+      "authors": [
+        "Ranasinghe, Pamodh"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/24207",
+      "title": "Understanding the impact of misaligned data on vision-language representation learning",
+      "url": "https://oulurepo.oulu.fi/handle/11111/24207",
+      "issued": "2025-06-12",
+      "authors": [
+        "Bashir, Suhail"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/24307",
+      "title": "Using artificial intelligence and machine learning to detect malicious quantum circuits",
+      "url": "https://oulurepo.oulu.fi/handle/11111/24307",
+      "issued": "2025-06-12",
+      "authors": [
+        "Ajmal, Zeeshan"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/26354",
+      "title": "Tekoälymallien hienosäätö myrkytetyllä datalla ja syötteen pituuden vaikutus tuloksiin",
+      "url": "https://oulurepo.oulu.fi/handle/11111/26354",
+      "issued": "2025-06-12",
+      "authors": [
+        "Siimes, Siiri",
+        "Rousti, Satu",
+        "Sarajärvi, Laura"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/51228",
+      "title": "Fortifying critical infrastructure : a deep dive into ICS cybersecurity",
+      "url": "https://oulurepo.oulu.fi/handle/11111/51228",
+      "issued": "2025-06-12",
+      "authors": [
+        "Ali, Khawaja Shaheriyar"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/51955",
+      "title": "Android- ja iOS-mobiilikäyttöjärjestelmien tietoturvavertailu",
+      "url": "https://oulurepo.oulu.fi/handle/11111/51955",
+      "issued": "2025-06-12",
+      "authors": [
+        "Kallio, Senja"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/23475",
+      "title": "Sentiment analysis for low-resource languages using large language models with zero-shot, N-shot prompting, and LoRA fine-tuning",
+      "url": "https://oulurepo.oulu.fi/handle/11111/23475",
+      "issued": "2025-06-09",
+      "authors": [
+        "Polock, Shakib Ibna Shameem"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/22536",
+      "title": "Aisti - AI-powered journal : bridging technology  and personal reflection",
+      "url": "https://oulurepo.oulu.fi/handle/11111/22536",
+      "issued": "2025-06-04",
+      "authors": [
+        "Sreegith, Niranjan",
+        "Raesalmi, Niklas",
+        "Kose, Serden-Yilmaz"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/22332",
+      "title": "Visuaaliset kehoteinjektiot tekoälyjä vastaan",
+      "url": "https://oulurepo.oulu.fi/handle/11111/22332",
+      "issued": "2025-06-03",
+      "authors": [
+        "Rosberg, Christian",
+        "Sarala, Severi",
+        "Nikula, Miko"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/7850",
+      "title": "Security of quantum computing",
+      "url": "https://oulurepo.oulu.fi/handle/11111/7850",
+      "issued": "2025-05-16",
+      "authors": [
+        "Herajärvi, Juuso"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/7851",
+      "title": "Havaintoja toisen maksupalveludirektiivin PSD2:den toteutuksista suomalaisten pankkien rajapinnoissa",
+      "url": "https://oulurepo.oulu.fi/handle/11111/7851",
+      "issued": "2025-05-16",
+      "authors": [
+        "Pihlajaniemi, Aapo"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/4766",
+      "title": "Suurten kielimallien fuzz-testaus ja haavoittuvuudet",
+      "url": "https://oulurepo.oulu.fi/handle/11111/4766",
+      "issued": "2025-05-02",
+      "authors": [
+        "Kenttälä, Veikka",
+        "Poe, Hla Kay"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/47890",
+      "title": "Tietoturvakuvauksen luominen ja testaaminen kodin reitittimellä",
+      "url": "https://oulurepo.oulu.fi/handle/11111/47890",
+      "issued": "2025-04-27",
+      "authors": [
+        "Pesonen, Viola",
+        "Ainasoja, Jere",
+        "Launonen, Konsta"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/2625",
+      "title": "Tekoälyteknologiat päätöksenteon tukena : laajojen kielimallien hyödynnettävyys kybertilannetietoisuuden muodostamisessa",
+      "url": "https://oulurepo.oulu.fi/handle/11111/2625",
+      "issued": "2025-04-15",
+      "authors": [
+        "Tani, Jere"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/2675",
+      "title": "Test automation strategy for web application",
+      "url": "https://oulurepo.oulu.fi/handle/11111/2675",
+      "issued": "2025-04-15",
+      "authors": [
+        "Uutela, Janne"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/35435",
+      "title": "Optimizing hydrological predictions with natural language processing and crowd-sourced observations",
+      "url": "https://oulurepo.oulu.fi/handle/11111/35435",
+      "issued": "2025-03-14",
+      "authors": [
+        "Panditha Wickramasekara, Sameera"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/35437",
+      "title": "Evaluation of penetration testing tools to improve SDLC",
+      "url": "https://oulurepo.oulu.fi/handle/11111/35437",
+      "issued": "2025-03-14",
+      "authors": [
+        "Katainen, Venla"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/57127",
+      "title": "Public sentiment and spatial distribution of security cameras",
+      "url": "https://oulurepo.oulu.fi/handle/11111/57127",
+      "issued": "2025-03-14",
+      "authors": [
+        "Khalid, Muhammad Fahad"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/34849",
+      "title": "Reitittimien tietoturvatestaus ja sertifiointi avoimen lähdekoodin ohjelmilla",
+      "url": "https://oulurepo.oulu.fi/handle/11111/34849",
+      "issued": "2025-02-12",
+      "authors": [
+        "Kinnunen, Jere"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/33382",
+      "title": "Salasanat ja niiden murtaminen",
+      "url": "https://oulurepo.oulu.fi/handle/11111/33382",
+      "issued": "2024-12-18",
+      "authors": [
+        "Viitanen, Tuomo",
+        "Rautakorpi, Janne",
+        "Bruun, Topi"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/28666",
+      "title": "Virtualized learning environment for network security using infrastructure as code practices",
+      "url": "https://oulurepo.oulu.fi/handle/11111/28666",
+      "issued": "2024-12-17",
+      "authors": [
+        "Suutari, Lauri"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/33294",
+      "title": "BIKE : koodipohjainen avaimenkapselointimekanismi",
+      "url": "https://oulurepo.oulu.fi/handle/11111/33294",
+      "issued": "2024-12-17",
+      "authors": [
+        "Käyrä, Jimi"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/32914",
+      "title": "Tietokannat ja työkalut Android-haavoittuvuuksien tunnistamisessa",
+      "url": "https://oulurepo.oulu.fi/handle/11111/32914",
+      "issued": "2024-12-10",
+      "authors": [
+        "Kelloniemi, Joonas",
+        "Nikula, Tomi",
+        "Kylmäaho, Aleksanteri"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/32036",
+      "title": "InMoov-robotin vuorovaikutuskykyjen kehittäminen nopeaa konenäköä hyödyntäen",
+      "url": "https://oulurepo.oulu.fi/handle/11111/32036",
+      "issued": "2024-11-15",
+      "authors": [
+        "Reinikka, Tuukka",
+        "Perälä, Toni"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/32107",
+      "title": "Performance comparison of different virtualization Methods on commercial off the shelf hardware",
+      "url": "https://oulurepo.oulu.fi/handle/11111/32107",
+      "issued": "2024-11-15",
+      "authors": [
+        "Hyyryläinen, Lasse"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/55631",
+      "title": "Adversarial attacks and defence strategies in machine learning-based sensor fusion systems",
+      "url": "https://oulurepo.oulu.fi/handle/11111/55631",
+      "issued": "2024-11-15",
+      "authors": [
+        "Goyal, Dennis"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/54874",
+      "title": "End-to-end testing in a security orchestration, automation\r\nand response environment",
+      "url": "https://oulurepo.oulu.fi/handle/11111/54874",
+      "issued": "2024-10-16",
+      "authors": [
+        "Tuovinen, Aleksi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/30662",
+      "title": "Transparent and tool-driven security assessment for sustainable IoT cybersecurity",
+      "url": "https://oulurepo.oulu.fi/handle/11111/30662",
+      "issued": "2024-10-04",
+      "authors": [
+        "Kaksonen, Rauli"
+      ],
+      "degree": "phd",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/29558",
+      "title": "Äänen suodattamisen vaikutus puheentunnistuksen tarkkuuteen meluisassa ympäristössä",
+      "url": "https://oulurepo.oulu.fi/handle/11111/29558",
+      "issued": "2024-08-14",
+      "authors": [
+        "Lukkarinen, Olli",
+        "Kyllönen, Toni"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/28598",
+      "title": "Application of machine learning on cyber threat intelligence data",
+      "url": "https://oulurepo.oulu.fi/handle/11111/28598",
+      "issued": "2024-06-28",
+      "authors": [
+        "Hasan, Asad"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/51732",
+      "title": "Achieving network user management with LDAP protocol : a proof of concept approach",
+      "url": "https://oulurepo.oulu.fi/handle/11111/51732",
+      "issued": "2024-06-28",
+      "authors": [
+        "Eskola, Janne"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/51779",
+      "title": "LIDAR datan tulkinta kuvankäsittelyn ja koneoppimisen menetelmin",
+      "url": "https://oulurepo.oulu.fi/handle/11111/51779",
+      "issued": "2024-06-28",
+      "authors": [
+        "Kyllönen, Tomi",
+        "Tomperi, Jukka"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/25111",
+      "title": "Homomorfiset salausjärjestelmät",
+      "url": "https://oulurepo.oulu.fi/handle/11111/25111",
+      "issued": "2024-06-19",
+      "authors": [
+        "Takalahti, Suvi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/24461",
+      "title": "Haavoittuvuudet WordPressissä ja niiden demonstrointi",
+      "url": "https://oulurepo.oulu.fi/handle/11111/24461",
+      "issued": "2024-06-18",
+      "authors": [
+        "Meriläinen, Henri",
+        "Hänninen, Tuomas"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Pietikäinen, Pekka"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/21657",
+      "title": "Humanoidirobotin puheentunnistussovellus meluisassa ympäristössä",
+      "url": "https://oulurepo.oulu.fi/handle/11111/21657",
+      "issued": "2024-06-14",
+      "authors": [
+        "Romppainen, Veikko",
+        "Haataja, Ida"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/27783",
+      "title": "Toistuvien kohtaamisten vaikutus messuesittelyrobotin toimintaan : kasvojen tunnistaminen ja muistaminen",
+      "url": "https://oulurepo.oulu.fi/handle/11111/27783",
+      "issued": "2024-05-15",
+      "authors": [
+        "Hummasti, Juho",
+        "Kurtti, Rasmus",
+        "Luukkonen, Matti"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/4309",
+      "title": "Signing Aauthentication tokens using TPM API PROXY",
+      "url": "https://oulurepo.oulu.fi/handle/11111/4309",
+      "issued": "2024-05-15",
+      "authors": [
+        "Pennanen, Mikael"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/4323",
+      "title": "The use of artificial intelligence vulnerability testing platforms in attacking object detection",
+      "url": "https://oulurepo.oulu.fi/handle/11111/4323",
+      "issued": "2024-05-15",
+      "authors": [
+        "Antila, Anssi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/3469",
+      "title": "Implementing quantum k-means clustering algorithm",
+      "url": "https://oulurepo.oulu.fi/handle/11111/3469",
+      "issued": "2024-05-03",
+      "authors": [
+        "Bui, Thi Bach Duong"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/27729",
+      "title": "Kvanttitietokoneet ja kvanttialgoritmit kryptografiassa",
+      "url": "https://oulurepo.oulu.fi/handle/11111/27729",
+      "issued": "2024-04-29",
+      "authors": [
+        "Talman, Aleksi",
+        "Lassi, Eetu",
+        "Kiljo, Jyri"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/2778",
+      "title": "Applying Elasticsearch for remote attestation data analysis in digital forensics",
+      "url": "https://oulurepo.oulu.fi/handle/11111/2778",
+      "issued": "2024-04-15",
+      "authors": [
+        "Sundén, Patrick"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/28344",
+      "title": "Avoin ja edullinen tulevaisuuden pientalon älykotijärjestelmä",
+      "url": "https://oulurepo.oulu.fi/handle/11111/28344",
+      "issued": "2024-04-15",
+      "authors": [
+        "Valtanen, Hannu"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/1706",
+      "title": "Implementing Secure Boot for Raspberry Pi",
+      "url": "https://oulurepo.oulu.fi/handle/11111/1706",
+      "issued": "2024-03-25",
+      "authors": [
+        "Kyllönen, Kasper"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Wieser, Christian"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/27034",
+      "title": "Edullisen opetusalustan löytäminen laiteturvallisuuden opetuksen parantamiseksi",
+      "url": "https://oulurepo.oulu.fi/handle/11111/27034",
+      "issued": "2024-02-08",
+      "authors": [
+        "Jacklin, Jere",
+        "Kemppainen, Joni",
+        "Jokinen, Tommi"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/27949",
+      "title": "Kvanttilaskennan tietoturva",
+      "url": "https://oulurepo.oulu.fi/handle/11111/27949",
+      "issued": "2024-02-01",
+      "authors": [
+        "Herajärvi, Juuso"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/31761",
+      "title": "InMoov-robotin käsivarsien toteutus",
+      "url": "https://oulurepo.oulu.fi/handle/11111/31761",
+      "issued": "2023-11-15",
+      "authors": [
+        "Korpi, Antti",
+        "Rasila, Waltteri",
+        "Körkkö, Samuli"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/30238",
+      "title": "Syväoppimiseen perustuva suomenkielinen neuroverkkopohjainen puhesynteesi ja sen suoriutuminen sulautetussa järjestelmässä",
+      "url": "https://oulurepo.oulu.fi/handle/11111/30238",
+      "issued": "2023-08-16",
+      "authors": [
+        "Laurila, Konsta",
+        "Seppä, Aleksanteri",
+        "Ailunka, Ville"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/20947",
+      "title": "A food recipe recommendation system based on nutritional factors in the Finnish food communit",
+      "url": "https://oulurepo.oulu.fi/handle/11111/20947",
+      "issued": "2023-06-30",
+      "authors": [
+        "Walpitage, Ashan"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/29955",
+      "title": "Ihmisen perustunnetilojen tulkinta ja hyödyntäminen sosiaalisissa roboteissa",
+      "url": "https://oulurepo.oulu.fi/handle/11111/29955",
+      "issued": "2023-06-30",
+      "authors": [
+        "Jaakkola, Petri",
+        "Rinkinen, Mikael",
+        "Vihriälä, Janne"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/29585",
+      "title": "Ihmismäisen robotin pään, silmien ja suun liikkeiden kehittäminen",
+      "url": "https://oulurepo.oulu.fi/handle/11111/29585",
+      "issued": "2023-06-15",
+      "authors": [
+        "Komulainen, Markus",
+        "Ahola, Kari-Pekka",
+        "Nättinen, Ville"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/29705",
+      "title": "Pientalon älykkäät sähköjärjestelmät",
+      "url": "https://oulurepo.oulu.fi/handle/11111/29705",
+      "issued": "2023-06-15",
+      "authors": [
+        "Valtanen, Hannu"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/29782",
+      "title": "Forensics from trusted computing and remote attestation",
+      "url": "https://oulurepo.oulu.fi/handle/11111/29782",
+      "issued": "2023-06-15",
+      "authors": [
+        "Risto, Roosa"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/28283",
+      "title": "Cyber security of smart building ecosystems",
+      "url": "https://oulurepo.oulu.fi/handle/11111/28283",
+      "issued": "2023-04-13",
+      "authors": [
+        "Haverinen, Lauri"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Tokola, Teemu",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/52902",
+      "title": "Kandidaattitason kurssi kyberturvallisuudesta",
+      "url": "https://oulurepo.oulu.fi/handle/11111/52902",
+      "issued": "2023-04-13",
+      "authors": [
+        "Vuosku, Arttu"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Tokola, Teemu",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/53077",
+      "title": "Automating web application security testing",
+      "url": "https://oulurepo.oulu.fi/handle/11111/53077",
+      "issued": "2023-03-20",
+      "authors": [
+        "Kärki, Mitja"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/27766",
+      "title": "Liitospohjainen kryptografia elliptisillä käyrillä",
+      "url": "https://oulurepo.oulu.fi/handle/11111/27766",
+      "issued": "2023-02-20",
+      "authors": [
+        "Illikainen, Aada"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/27772",
+      "title": "A fast and scalable binary similarity method for open source libraries",
+      "url": "https://oulurepo.oulu.fi/handle/11111/27772",
+      "issued": "2023-02-16",
+      "authors": [
+        "Sipola, Juho"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/27847",
+      "title": "Internet Tietokoneen ketjuavaimen kryptografia",
+      "url": "https://oulurepo.oulu.fi/handle/11111/27847",
+      "issued": "2023-02-13",
+      "authors": [
+        "Katainen, Venla"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/29027",
+      "title": "Esineiden Internetin turvallisuusuhat ja protokollat",
+      "url": "https://oulurepo.oulu.fi/handle/11111/29027",
+      "issued": "2022-12-16",
+      "authors": [
+        "Jussila, Jari"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/54733",
+      "title": "Implementing human-like eye movements for social robot",
+      "url": "https://oulurepo.oulu.fi/handle/11111/54733",
+      "issued": "2022-12-14",
+      "authors": [
+        "Kulju, Kalle",
+        "Rytkönen, Joel",
+        "Zouaghi, Ugo"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/53715",
+      "title": "Automatic summarization of radiology reports",
+      "url": "https://oulurepo.oulu.fi/handle/11111/53715",
+      "issued": "2022-11-14",
+      "authors": [
+        "Liu, Tianzhao"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/53783",
+      "title": "General comparison of on-site and distributed cloud databases",
+      "url": "https://oulurepo.oulu.fi/handle/11111/53783",
+      "issued": "2022-11-14",
+      "authors": [
+        "Järvinen, Tiitus"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/1304",
+      "title": "Robotin käden ja kyynärvarren toteutus",
+      "url": "https://oulurepo.oulu.fi/handle/11111/1304",
+      "issued": "2022-10-13",
+      "authors": [
+        "Tuovinen, Aleksi",
+        "Hokkinen, Ville",
+        "Bruun, Juho"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/22349",
+      "title": "Software supply chain monitoring in containerised open-source digital forensics and incident response tools",
+      "url": "https://oulurepo.oulu.fi/handle/11111/22349",
+      "issued": "2022-10-13",
+      "authors": [
+        "Saari, Niklas"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/22382",
+      "title": "Reconstructing the progress of digital forensic evidence examination and analysis",
+      "url": "https://oulurepo.oulu.fi/handle/11111/22382",
+      "issued": "2022-10-13",
+      "authors": [
+        "Järvenpää, Tommi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/25314",
+      "title": "Fuzz testing containerized digital forensics and incident response tools",
+      "url": "https://oulurepo.oulu.fi/handle/11111/25314",
+      "issued": "2022-06-30",
+      "authors": [
+        "Kälkäinen, Juha"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/25465",
+      "title": "Hybrid recommendation system using product reviews",
+      "url": "https://oulurepo.oulu.fi/handle/11111/25465",
+      "issued": "2022-06-30",
+      "authors": [
+        "Yadav, Vandana"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/51534",
+      "title": "Online fake news detection using NLP techniques",
+      "url": "https://oulurepo.oulu.fi/handle/11111/51534",
+      "issued": "2022-06-30",
+      "authors": [
+        "Wang, Jiani"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/51537",
+      "title": "Real-time kernel for automotive hardware security module",
+      "url": "https://oulurepo.oulu.fi/handle/11111/51537",
+      "issued": "2022-06-30",
+      "authors": [
+        "Raittinen, Santeri"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/27323",
+      "title": "Adversarial image detection based on error computing with Taylor series",
+      "url": "https://oulurepo.oulu.fi/handle/11111/27323",
+      "issued": "2022-05-12",
+      "authors": [
+        "Mahalean, Mihai"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/50216",
+      "title": "Detection of autonomic sleep arousals from ECG signal",
+      "url": "https://oulurepo.oulu.fi/handle/11111/50216",
+      "issued": "2021-12-15",
+      "authors": [
+        "Urponen, Helmiina"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Partala, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/39109",
+      "title": "A transition towards decentralized service market : blockchain-based enablers, challenges, and solutions",
+      "url": "https://oulurepo.oulu.fi/handle/11111/39109",
+      "issued": "2021-11-22",
+      "authors": [
+        "Nguyen, Hong Tri"
+      ],
+      "degree": "phd",
+      "supervisors": [
+        "Partala, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/5807",
+      "title": "Älykkään liikenteen varoitusviestien kvanttiturvallinen allekirjoittaminen",
+      "url": "https://oulurepo.oulu.fi/handle/11111/5807",
+      "issued": "2021-10-15",
+      "authors": [
+        "Nikula, Sara"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/48206",
+      "title": "Machine learning-based detection of COVID-19 from cough sounds",
+      "url": "https://oulurepo.oulu.fi/handle/11111/48206",
+      "issued": "2021-08-12",
+      "authors": [
+        "Parey, Alexander"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/20990",
+      "title": "Kvanttiturvallisten algoritmien toteuttaminen kryptografiseen ohjelmistokirjastoon",
+      "url": "https://oulurepo.oulu.fi/handle/11111/20990",
+      "issued": "2021-06-17",
+      "authors": [
+        "Hekkala, Julius"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo",
+        "Tokola, Teemu"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/5585",
+      "title": "Bluetooth Low Energy link layer injection",
+      "url": "https://oulurepo.oulu.fi/handle/11111/5585",
+      "issued": "2021-06-17",
+      "authors": [
+        "Karhumaa, Matias"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/50925",
+      "title": "Pain assessment during thermal pain experience in adults using machine learning techniques and biosignals",
+      "url": "https://oulurepo.oulu.fi/handle/11111/50925",
+      "issued": "2021-04-15",
+      "authors": [
+        "Partanen, Tuomas"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/59844",
+      "title": "Predicting cancer trajectories using the commonality of words",
+      "url": "https://oulurepo.oulu.fi/handle/11111/59844",
+      "issued": "2020-12-17",
+      "authors": [
+        "Ackers, Dan"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/44760",
+      "title": "Automated gait segmentation and tracking using inertial measurement units",
+      "url": "https://oulurepo.oulu.fi/handle/11111/44760",
+      "issued": "2020-12-15",
+      "authors": [
+        "Irvine, Brian"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/44754",
+      "title": "Automatic detection of early repolarization in ECG signal",
+      "url": "https://oulurepo.oulu.fi/handle/11111/44754",
+      "issued": "2020-11-19",
+      "authors": [
+        "Moilanen, Minna"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/44651",
+      "title": "Reducing structural ambiguity in natural language software requirements specifications",
+      "url": "https://oulurepo.oulu.fi/handle/11111/44651",
+      "issued": "2020-09-17",
+      "authors": [
+        "Hiltunen, Lilli"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/44811",
+      "title": "Identification and monitoring polarization from social network perspective",
+      "url": "https://oulurepo.oulu.fi/handle/11111/44811",
+      "issued": "2020-09-17",
+      "authors": [
+        "Wang, Xiaowen"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/44815",
+      "title": "Cyber bullying identification and tackling using natural language processing techniques",
+      "url": "https://oulurepo.oulu.fi/handle/11111/44815",
+      "issued": "2020-08-20",
+      "authors": [
+        "Jahan, Md."
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Partala, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/59857",
+      "title": "An ICT solution for car parking management",
+      "url": "https://oulurepo.oulu.fi/handle/11111/59857",
+      "issued": "2020-08-20",
+      "authors": [
+        "Arhab, Nabil"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/60058",
+      "title": "Characterization of respiratory pulsation alternations in epilepsy MREG data using optical flow",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60058",
+      "issued": "2020-06-24",
+      "authors": [
+        "Elabasy, Ahmed"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/60059",
+      "title": "Respiratory modulation of cardiovascular brain pulsations in Alzheimer’s disease",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60059",
+      "issued": "2020-06-24",
+      "authors": [
+        "Hosni, Youssef"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/44501",
+      "title": "Integration of Arctic Node threat intelligence sharing platform with Suricata",
+      "url": "https://oulurepo.oulu.fi/handle/11111/44501",
+      "issued": "2020-06-23",
+      "authors": [
+        "Mattila, Timo"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/44804",
+      "title": "Deep learning approach for epileptic seizure detection",
+      "url": "https://oulurepo.oulu.fi/handle/11111/44804",
+      "issued": "2020-05-11",
+      "authors": [
+        "Mäkinen, Niina"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/60062",
+      "title": "Continuous monitoring of electrode-skin impedance and acceleration signals for motion artifact reduction in ambulatory ECG recordings",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60062",
+      "issued": "2020-05-11",
+      "authors": [
+        "Jyrkkä, Julia"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/60060",
+      "title": "Automated detection of sleep-disordered breathing from biosignals using deep learning",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60060",
+      "issued": "2020-04-16",
+      "authors": [
+        "Kumpula, Ossi"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/29175",
+      "title": "Tietoturvan riskitason määrittäminen Android-laitteissa sovellusten ohjelmointirajapintaa käyttäen",
+      "url": "https://oulurepo.oulu.fi/handle/11111/29175",
+      "issued": "2020-03-13",
+      "authors": [
+        "Päivärinta, Elia"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/29176",
+      "title": "Anomaly-based insider threat detection with expert feedback and descriptions",
+      "url": "https://oulurepo.oulu.fi/handle/11111/29176",
+      "issued": "2020-03-13",
+      "authors": [
+        "Jääskelä, Jari"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/40362",
+      "title": "Prediction of the HRV signal during treadmill running",
+      "url": "https://oulurepo.oulu.fi/handle/11111/40362",
+      "issued": "2019-12-18",
+      "authors": [
+        "Mahmud, Atiq"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/38613",
+      "title": "Lohkoketjuavaimen varmistettu ja suojattu hallintaympäristö",
+      "url": "https://oulurepo.oulu.fi/handle/11111/38613",
+      "issued": "2019-06-04",
+      "authors": [
+        "Lehto, Niko"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Partala, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/39418",
+      "title": "Automatic ECG signal quality assessment",
+      "url": "https://oulurepo.oulu.fi/handle/11111/39418",
+      "issued": "2019-06-04",
+      "authors": [
+        "Alam, Md."
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/56346",
+      "title": "Multi-lead ECG based biometric identification by convolutional neural network",
+      "url": "https://oulurepo.oulu.fi/handle/11111/56346",
+      "issued": "2018-11-08",
+      "authors": [
+        "Hossain, Md."
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Partala, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/33484",
+      "title": "Signal analysis tool to investigate walking abnormalities",
+      "url": "https://oulurepo.oulu.fi/handle/11111/33484",
+      "issued": "2018-08-30",
+      "authors": [
+        "Mirmojarabian, Seyed"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/35203",
+      "title": "Linux kernel module recognition using static binary analysis",
+      "url": "https://oulurepo.oulu.fi/handle/11111/35203",
+      "issued": "2018-03-02",
+      "authors": [
+        "Kuuva, Oula"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/33856",
+      "title": "Optimizing continuous integration testing using dynamic source code analysis",
+      "url": "https://oulurepo.oulu.fi/handle/11111/33856",
+      "issued": "2018-02-08",
+      "authors": [
+        "Heikkilä, Ville"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/56537",
+      "title": "Detecting the IEEE 802.11 deauthentication attack with machine learning",
+      "url": "https://oulurepo.oulu.fi/handle/11111/56537",
+      "issued": "2018-02-08",
+      "authors": [
+        "Välimaa, Ville"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/51766",
+      "title": "CAN security : security threats in connected car scenarios",
+      "url": "https://oulurepo.oulu.fi/handle/11111/51766",
+      "issued": "2017-11-04",
+      "authors": [
+        "Haataja, Marko"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/3810",
+      "title": "End-to-end encryption protocol for internet of things devices",
+      "url": "https://oulurepo.oulu.fi/handle/11111/3810",
+      "issued": "2017-05-31",
+      "authors": [
+        "Vehkaoja, Ville"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Partala, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/4020",
+      "title": "Adaptive multi-host security measurement with the HSIS",
+      "url": "https://oulurepo.oulu.fi/handle/11111/4020",
+      "issued": "2017-05-31",
+      "authors": [
+        "Zhao, Tiandu"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/46670",
+      "title": "Tracking vulnerabilities leaking private information in Android",
+      "url": "https://oulurepo.oulu.fi/handle/11111/46670",
+      "issued": "2017-05-31",
+      "authors": [
+        "Repo, Juha"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/50338",
+      "title": "Control and management plane security in mobile networks",
+      "url": "https://oulurepo.oulu.fi/handle/11111/50338",
+      "issued": "2017-03-14",
+      "authors": [
+        "Lehto, Jussi"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/52536",
+      "title": "ECG-derived respiration estimation during daily activities",
+      "url": "https://oulurepo.oulu.fi/handle/11111/52536",
+      "issued": "2016-09-08",
+      "authors": [
+        "Alikhani, Iman"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/1226",
+      "title": "FastICA-algoritmin erottelukyky äänimaisema-analyysissä",
+      "url": "https://oulurepo.oulu.fi/handle/11111/1226",
+      "issued": "2016-06-22",
+      "authors": [
+        "Iso-Junno, Ilari",
+        "Särkiniemi, Mikko"
+      ],
+      "degree": "bachelor",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/692",
+      "title": "Vektorikvantisointi ja Gaussin sekoitemalli puhujantunnistuksessa",
+      "url": "https://oulurepo.oulu.fi/handle/11111/692",
+      "issued": "2016-06-03",
+      "authors": [
+        "Ojala, Karri",
+        "Matero, Matti",
+        "Nykänen, Markus"
+      ],
+      "degree": "bachelor",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/815",
+      "title": "Data collection for software security analysis",
+      "url": "https://oulurepo.oulu.fi/handle/11111/815",
+      "issued": "2016-06-03",
+      "authors": [
+        "Askeli, Daniel"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/856",
+      "title": "Automated port scanning and security testing on a single network host",
+      "url": "https://oulurepo.oulu.fi/handle/11111/856",
+      "issued": "2016-05-03",
+      "authors": [
+        "Keski-Korsu, Pasi"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/891",
+      "title": "Fuzz testing coverage measurement based on error log analysis",
+      "url": "https://oulurepo.oulu.fi/handle/11111/891",
+      "issued": "2016-05-03",
+      "authors": [
+        "Haanpää, Tuomas"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/54710",
+      "title": "Detecting the structure and disorders of articular cartilage using correlation time mapping",
+      "url": "https://oulurepo.oulu.fi/handle/11111/54710",
+      "issued": "2016-04-05",
+      "authors": [
+        "Mahmoud Hassaan Elsayed, Hassaan"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/941",
+      "title": "Genetic algorithm in code coverage guided fuzz testing",
+      "url": "https://oulurepo.oulu.fi/handle/11111/941",
+      "issued": "2016-01-12",
+      "authors": [
+        "Jääskelä, Esa"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/49599",
+      "title": "Visualizing security metrics with the MVS",
+      "url": "https://oulurepo.oulu.fi/handle/11111/49599",
+      "issued": "2015-12-03",
+      "authors": [
+        "Latvala, Outi-Marja"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/49661",
+      "title": "kNN-algoritmin tehokkuus äänen taajuksien energioiden perusteella luokittelussa kriisiympäristössä",
+      "url": "https://oulurepo.oulu.fi/handle/11111/49661",
+      "issued": "2015-08-06",
+      "authors": [
+        "Jääskelä, Esa",
+        "Mäkinen, Erkka",
+        "Huhtelin, Eero"
+      ],
+      "degree": "bachelor",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/49659",
+      "title": "Puheen matkiminen piirrevektoreiden avulla",
+      "url": "https://oulurepo.oulu.fi/handle/11111/49659",
+      "issued": "2015-06-30",
+      "authors": [
+        "Matti, Eiden",
+        "Juha, Salminen",
+        "Virtanen, Jussi"
+      ],
+      "degree": "bachelor",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/49310",
+      "title": "Automaattinen ajonaikainen ohjelmistopäivitys hajautetussa sulautetussa järjestelmässä",
+      "url": "https://oulurepo.oulu.fi/handle/11111/49310",
+      "issued": "2015-06-26",
+      "authors": [
+        "Koskela, Henry"
+      ],
+      "degree": "bachelor",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/19739",
+      "title": "Analyyttinen videonkäsittely reaaliaikaiselle kulkulaskurille",
+      "url": "https://oulurepo.oulu.fi/handle/11111/19739",
+      "issued": "2015-06-22",
+      "authors": [
+        "Räsänen, Joni",
+        "Mikkonen, Taneli"
+      ],
+      "degree": "bachelor",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/47904",
+      "title": "Automaattinen hahmontunnistus videokuvasta tehollisesti rajoitetulla laitteistolla",
+      "url": "https://oulurepo.oulu.fi/handle/11111/47904",
+      "issued": "2015-06-22",
+      "authors": [
+        "Suvilehto, Otso",
+        "Inkiläinen, Valtteri",
+        "Tuliniemi, Jere"
+      ],
+      "degree": "bachelor",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/49596",
+      "title": "Kohinan vaikutus äänilähteiden erittelyyn FastICA-algoritmilla",
+      "url": "https://oulurepo.oulu.fi/handle/11111/49596",
+      "issued": "2015-06-19",
+      "authors": [
+        "Luttinen, Ville-Antti",
+        "Pitkänen, Perttu",
+        "Vehkaoja, Henri"
+      ],
+      "degree": "bachelor",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/19374",
+      "title": "Äänen piirteiden vertailu ihmisäänen luokittelussa",
+      "url": "https://oulurepo.oulu.fi/handle/11111/19374",
+      "issued": "2015-06-18",
+      "authors": [
+        "Korhonen, Olli",
+        "Paavola, Eero",
+        "Orjala, Lari-Matias"
+      ],
+      "degree": "bachelor",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/49595",
+      "title": "Kohinan ja äänilähteiden voimakkuuserojen vaihtelujen vaikutus NMF-algoritmin erottelukykyyn",
+      "url": "https://oulurepo.oulu.fi/handle/11111/49595",
+      "issued": "2015-06-17",
+      "authors": [
+        "Hormi, Kari",
+        "Vehkaoja, Ville",
+        "Nyrönen, Pekka"
+      ],
+      "degree": "bachelor",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/49672",
+      "title": "Hierarkkinen luokittelu audiosignaalien luokittelussa",
+      "url": "https://oulurepo.oulu.fi/handle/11111/49672",
+      "issued": "2015-06-04",
+      "authors": [
+        "Laurila, Teemu",
+        "Lehto, Lauri",
+        "Husa, Antti"
+      ],
+      "degree": "bachelor",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/2267",
+      "title": "Instrumentation of a Linux-based mobile device",
+      "url": "https://oulurepo.oulu.fi/handle/11111/2267",
+      "issued": "2015-05-25",
+      "authors": [
+        "Luhtala, Harri"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/49601",
+      "title": "Improving model based fuzzer efficiency with binary instrumented test cases",
+      "url": "https://oulurepo.oulu.fi/handle/11111/49601",
+      "issued": "2015-05-22",
+      "authors": [
+        "Heikkinen, Hannu"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/36123",
+      "title": "Network security monitoring and anomaly detection in industrial control system networks",
+      "url": "https://oulurepo.oulu.fi/handle/11111/36123",
+      "issued": "2015-05-19",
+      "authors": [
+        "Mantere, Matti"
+      ],
+      "degree": "phd",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/49633",
+      "title": "Media plane security in IP multimedia subsystem access gateway",
+      "url": "https://oulurepo.oulu.fi/handle/11111/49633",
+      "issued": "2015-05-04",
+      "authors": [
+        "Kinnunen, Ismo"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/19799",
+      "title": "Test harness for web browser fuzz testing",
+      "url": "https://oulurepo.oulu.fi/handle/11111/19799",
+      "issued": "2014-11-28",
+      "authors": [
+        "Kettunen, Atte"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/33613",
+      "title": "Finding third-party components with binary analysis",
+      "url": "https://oulurepo.oulu.fi/handle/11111/33613",
+      "issued": "2014-09-26",
+      "authors": [
+        "Väyrynen, Antti"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/33341",
+      "title": "Comparative analysis of fuzzing frameworks and techniques in terms of effectiveness and deployment",
+      "url": "https://oulurepo.oulu.fi/handle/11111/33341",
+      "issued": "2014-05-28",
+      "authors": [
+        "Kovalainen, Ville-Veikko"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/50081",
+      "title": "Käyttäjätunnistusmenetelmien testausympäristö verkkopalveluna",
+      "url": "https://oulurepo.oulu.fi/handle/11111/50081",
+      "issued": "2014-05-28",
+      "authors": [
+        "Säkkinen, Markus"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/56774",
+      "title": "Hijacking HTTP transmissions using a timing attack",
+      "url": "https://oulurepo.oulu.fi/handle/11111/56774",
+      "issued": "2014-05-28",
+      "authors": [
+        "Hietava, Markus"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/19565",
+      "title": "Datan visualisoinnin hyödyntäminen fuzz-testauksen valvonnassa",
+      "url": "https://oulurepo.oulu.fi/handle/11111/19565",
+      "issued": "2014-04-25",
+      "authors": [
+        "Vainio, Jarmo"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/31518",
+      "title": "A tool for generating protocol dissectors for Wireshark in Lua",
+      "url": "https://oulurepo.oulu.fi/handle/11111/31518",
+      "issued": "2013-11-29",
+      "authors": [
+        "Luomala, Jarmo"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/5220",
+      "title": "Information security improving blocklist driven firewall implementation",
+      "url": "https://oulurepo.oulu.fi/handle/11111/5220",
+      "issued": "2013-11-29",
+      "authors": [
+        "Kylmänen, Juha"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/54573",
+      "title": "Avointen verkkopalveluiden hyödyntäminen verkkourkintasivustojen tunnistamisessa",
+      "url": "https://oulurepo.oulu.fi/handle/11111/54573",
+      "issued": "2013-11-29",
+      "authors": [
+        "Paakkola, Petri"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/55355",
+      "title": "Automated robustness testing tool for testing network entities in real-time",
+      "url": "https://oulurepo.oulu.fi/handle/11111/55355",
+      "issued": "2013-10-28",
+      "authors": [
+        "Timonen, Henri"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/42011",
+      "title": "A Bayesian network based on-line risk prediction framework for interdependent critical infrastructures",
+      "url": "https://oulurepo.oulu.fi/handle/11111/42011",
+      "issued": "2013-10-04",
+      "authors": [
+        "Schaberreiter, Thomas"
+      ],
+      "degree": "phd",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/31963",
+      "title": "Sovellusten sallimislistaus teollisuusautomaatiojärjestelmissä",
+      "url": "https://oulurepo.oulu.fi/handle/11111/31963",
+      "issued": "2013-08-23",
+      "authors": [
+        "Olli, Pia"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/30450",
+      "title": "Test suite optimisation based on response status codes and measured code coverage",
+      "url": "https://oulurepo.oulu.fi/handle/11111/30450",
+      "issued": "2013-04-30",
+      "authors": [
+        "Parttimaa, Tuomas"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/33012",
+      "title": "Hash function security : cryptanalysis of the Very Smooth Hash and multicollisions in generalised iterated hash functions",
+      "url": "https://oulurepo.oulu.fi/handle/11111/33012",
+      "issued": "2012-11-06",
+      "authors": [
+        "Halunen, Kimmo"
+      ],
+      "degree": "phd",
+      "supervisors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    }
+  ],
+  "publications": [
+    {
+      "id": "hdl:11111/42152",
+      "title": "Comparative analysis of EV battery temperature and voltage signal encodings across OEM DBC files",
+      "url": "https://oulurepo.oulu.fi/handle/11111/42152",
+      "issued": "2026-08-13",
+      "authors": [
+        "Niemi, Tero",
+        "Pitkäaho, Tomi",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/ACCESS.2026.3723558"
+    },
+    {
+      "id": "hdl:11111/41700",
+      "title": "Towards explainable AI-driven individualized treatment optimization for breast cancer time-to-event outcomes",
+      "url": "https://oulurepo.oulu.fi/handle/11111/41700",
+      "issued": "2026-07-27",
+      "authors": [
+        "Ihalapathirana, Anusha",
+        "Siirtola, Pekka",
+        "Mattila, Taneli T.",
+        "Chandra, Gunjan",
+        "Tamminen, Satu",
+        "Röning, Juha",
+        "Laatikainen, Outi"
+      ],
+      "doi": "https://doi.org/10.1016/j.imu.2026.101792"
+    },
+    {
+      "id": "hdl:11111/41906",
+      "title": "Assessing the association of type 2 diabetes with skin health status: a study of the Northern Finland Birth Cohort 1966",
+      "url": "https://oulurepo.oulu.fi/handle/11111/41906",
+      "issued": "2026-07-10",
+      "authors": [
+        "Nasserinejad, Maryam",
+        "Huilaja, Laura",
+        "Sinikumpu, Suvi-Päivikki",
+        "Vainio, Seppo",
+        "Röning, Juha",
+        "Ali, Nsrein",
+        "Sebert, Sylvain"
+      ],
+      "doi": "https://doi.org/10.1136/bmjopen-2025-109709"
+    },
+    {
+      "id": "hdl:11111/41813",
+      "title": "Chessboard Masked AutoEncoder against Hidden Backdoor Attacks",
+      "url": "https://oulurepo.oulu.fi/handle/11111/41813",
+      "issued": "2026-07-01",
+      "authors": [
+        "Hoseini, Seied veria",
+        "Suutala, Jaakko",
+        "Partala, Juha",
+        "Halunen, Kimmo"
+      ],
+      "doi": "https://doi.org/10.1109/ACCESS.2026.3709137"
+    },
+    {
+      "id": "hdl:11111/41765",
+      "title": "Trainable pointwise decoder module and virtual range image-guided copy-rotate-paste augmentation for point cloud segmentation",
+      "url": "https://oulurepo.oulu.fi/handle/11111/41765",
+      "issued": "2026-06-27",
+      "authors": [
+        "Chen, Bike",
+        "Gong, Chen",
+        "Tikanmäki, Antti",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1016/j.cviu.2026.104859"
+    },
+    {
+      "id": "hdl:11111/41344",
+      "title": "Comparative Analysis: AI and Large Language Models in Healthcare - Tools for Professionals, Support for Citizens",
+      "url": "https://oulurepo.oulu.fi/handle/11111/41344",
+      "issued": "2026-06-17",
+      "authors": [
+        "Qadri, Syed Ifham",
+        "Zahra, Syed Rameem",
+        "Röning, Juha",
+        "Lall, Brejesh"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-032-28819-6_30"
+    },
+    {
+      "id": "hdl:11111/39118",
+      "title": "Beyond Glycemic Control: Precision Medicine in Type 2 Diabetes Using Multi-Output Explainable Artificial Intelligence for Personalized SGLT2 and DPP-4 Therapy Selection",
+      "url": "https://oulurepo.oulu.fi/handle/11111/39118",
+      "issued": "2026-05-22",
+      "authors": [
+        "Ihalapathirana, Anusha",
+        "Lavikainen, Piia",
+        "Siirtola, Pekka",
+        "Tamminen, Satu",
+        "Chandra, Gunjan",
+        "Laatikainen, Tiina",
+        "Martikainen, Janne",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.3390/ai7060183"
+    },
+    {
+      "id": "hdl:11111/25374",
+      "title": "From registers to research: Data quality challenges in Finnish EHR – Enabling AI-driven research through data preparation and standardization",
+      "url": "https://oulurepo.oulu.fi/handle/11111/25374",
+      "issued": "2026-03-31",
+      "authors": [
+        "Ihalapathirana, Anusha",
+        "Laatikainen, Outi",
+        "Mattila, Taneli",
+        "Chandra, Gunjan",
+        "Reponen, Jarmo",
+        "Tamminen, Satu",
+        "Röning, Juha",
+        "Siirtola, Pekka"
+      ],
+      "doi": "https://doi.org/10.23996/fjhw.177832"
+    },
+    {
+      "id": "hdl:11111/25125",
+      "title": "Non-Invasive Early Detection of Lithium-Ion Battery Heating Using CAN–BMS Temperature Forecasting",
+      "url": "https://oulurepo.oulu.fi/handle/11111/25125",
+      "issued": "2026-03-18",
+      "authors": [
+        "Niemi, Tero",
+        "Pitkäaho, Tomi",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/ACCESS.2026.3675261"
+    },
+    {
+      "id": "hdl:11111/39970",
+      "title": "Shaping Europe’s Future: The Convergence of AI, Data, and Robotics",
+      "url": "https://oulurepo.oulu.fi/handle/11111/39970",
+      "issued": "2026-03-07",
+      "authors": [
+        "Vornhagen, Heike",
+        "Piatkiewicz, Philip",
+        "Heintz, Fredrik",
+        "Schoenauer, Marc",
+        "Garmendia, Amaya",
+        "Zeleti, Fatemeh Ahmadi",
+        "Belbachir, Ahmed Nabil",
+        "Girardi, Emanuela",
+        "Röning, Juha",
+        "Curry, Edward"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-032-10561-5_2"
+    },
+    {
+      "id": "hdl:11111/39979",
+      "title": "AI, Data, and Robotics: A Structured Overview of Contributions and Priorities",
+      "url": "https://oulurepo.oulu.fi/handle/11111/39979",
+      "issued": "2026-03-07",
+      "authors": [
+        "Vornhagen, Heike",
+        "Piatkiewicz, Philip",
+        "Heintz, Fredrik",
+        "Schoenauer, Marc",
+        "Belbachir, Ahmed Nabil",
+        "Girardi, Emanuela",
+        "Röning, Juha",
+        "Curry, Edward"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-032-10561-5_1"
+    },
+    {
+      "id": "hdl:11111/43748",
+      "title": "MERIT: A Clinical Decision Support System Framework for Merging Multi-Perspective Machine Learning Model Insights",
+      "url": "https://oulurepo.oulu.fi/handle/11111/43748",
+      "issued": "2026-02-10",
+      "authors": [
+        "Talukder, Nirzor",
+        "Tamminen, Satu",
+        "Ihalapathirana, Anusha",
+        "Chandra, Gunjan",
+        "Röning, Juha",
+        "Siirtola, Pekka"
+      ],
+      "doi": "https://doi.org/10.1109/ICNSC66229.2025.00031"
+    },
+    {
+      "id": "hdl:11111/23776",
+      "title": "Review of vulnerabilities in quantum hardware",
+      "url": "https://oulurepo.oulu.fi/handle/11111/23776",
+      "issued": "2025-11-04",
+      "authors": [
+        "Adhikari, Subarna",
+        "Halunen, Kimmo"
+      ],
+      "doi": "https://doi.org/10.1088/2399-6528/ae1652"
+    },
+    {
+      "id": "hdl:11111/36654",
+      "title": "UAV Deployment for Wildfire Monitoring: Introducing the Hanging Drone Landing Technique",
+      "url": "https://oulurepo.oulu.fi/handle/11111/36654",
+      "issued": "2025-11-02",
+      "authors": [
+        "Cechinel, Alan Kunz",
+        "Röning, Juha",
+        "Tikanmäki, Antti",
+        "Pieri, Edson Roberto De",
+        "Plentz, Patricia Della Méa"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-031-94989-0_8"
+    },
+    {
+      "id": "hdl:11111/32615",
+      "title": "A tmpfs-Based Middleware for Robotics Applications",
+      "url": "https://oulurepo.oulu.fi/handle/11111/32615",
+      "issued": "2025-08-22",
+      "authors": [
+        "Mäenpää, Timo",
+        "Tikanmäki, Antti",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-032-00071-2_35"
+    },
+    {
+      "id": "hdl:11111/42382",
+      "title": "UAV digital platform for first-response operations, daily transports, and data acquisition",
+      "url": "https://oulurepo.oulu.fi/handle/11111/42382",
+      "issued": "2025-08-14",
+      "authors": [
+        "Harttunen, Julia",
+        "Hästbacka, David",
+        "Edelman, Harry",
+        "Stenroos, Joel",
+        "Kauppinen, Marko",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1016/j.dibe.2025.100719"
+    },
+    {
+      "id": "hdl:11111/31157",
+      "title": "Online Iterative Learning Enhanced Sim-to-Real Transfer for Efficient Manipulation of Deformable Objects",
+      "url": "https://oulurepo.oulu.fi/handle/11111/31157",
+      "issued": "2025-07-25",
+      "authors": [
+        "Chen, Zuyan",
+        "Huang, Jian An",
+        "Röning, Juha",
+        "Angrisani, Leopoldo",
+        "Li, Shuai"
+      ],
+      "doi": "https://doi.org/10.1007/s11633-025-1566-0"
+    },
+    {
+      "id": "hdl:11111/39703",
+      "title": "Signalling Cyber Deterrence Through D3FEND",
+      "url": "https://oulurepo.oulu.fi/handle/11111/39703",
+      "issued": "2025-06-25",
+      "authors": [
+        "Halunen, Kimmo",
+        "Keinonen, Maria"
+      ],
+      "doi": "https://doi.org/10.34190/eccws.24.1.3571"
+    },
+    {
+      "id": "hdl:11111/22369",
+      "title": "Copy-Rotate-Paste Augmentation for Point Cloud Segmentation",
+      "url": "https://oulurepo.oulu.fi/handle/11111/22369",
+      "issued": "2025-05-19",
+      "authors": [
+        "Chen, Bike",
+        "Gong, Chen",
+        "Tikanmäki, Antti",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/LSP.2025.3571409"
+    },
+    {
+      "id": "hdl:11111/35429",
+      "title": "Explainable Prediction of Long-Term Glycated Hemoglobin Response Change in Finnish Patients with Type 2 Diabetes Following Drug Initiation Using Evidence-Based Machine Learning Approaches",
+      "url": "https://oulurepo.oulu.fi/handle/11111/35429",
+      "issued": "2025-03-08",
+      "authors": [
+        "Chandra, Gunjan",
+        "Lavikainen, Piia",
+        "Siirtola, Pekka",
+        "Tamminen, Satu",
+        "Ihalapathirana, Anusha",
+        "Laatikainen, Tiina",
+        "Martikainen, Janne",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.2147/CLEP.S505966"
+    },
+    {
+      "id": "hdl:11111/21344",
+      "title": "Convolutional Neural Network-Based Classification of Lithium-Ion Battery CAN Messages",
+      "url": "https://oulurepo.oulu.fi/handle/11111/21344",
+      "issued": "2025-02-13",
+      "authors": [
+        "Niemi, Tero",
+        "Pitkaaho, Tomi",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/OJVT.2025.3541382"
+    },
+    {
+      "id": "hdl:11111/33356",
+      "title": "Training Autonomous Cyber Defense Agents: Challenges &amp; Opportunities in Military Networks",
+      "url": "https://oulurepo.oulu.fi/handle/11111/33356",
+      "issued": "2024-12-06",
+      "authors": [
+        "Loevenich, Johannes F.",
+        "Adler, Erik",
+        "Bécue, Adrien",
+        "Velazquez, Alexander",
+        "Wrona, Konrad",
+        "Boshnakov, Vasil",
+        "Falkcrona, Jerry",
+        "Nordbotten, Nils",
+        "Worthington, Olwen L.",
+        "Röning, Juha",
+        "Rigolin, Roberto",
+        "Lopes, F."
+      ],
+      "doi": "https://doi.org/10.1109/milcom61039.2024.10773923"
+    },
+    {
+      "id": "hdl:11111/39556",
+      "title": "Quantum Algorithms: Application and Feasibility",
+      "url": "https://oulurepo.oulu.fi/handle/11111/39556",
+      "issued": "2024-11-27",
+      "authors": [
+        "Bui, Duong",
+        "Halunen, Kimmo",
+        "Nguyen, Nhan",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-031-78392-0_10"
+    },
+    {
+      "id": "hdl:11111/40338",
+      "title": "Automatic Jig-Assisted Battery Exchange for Lightweight Drones",
+      "url": "https://oulurepo.oulu.fi/handle/11111/40338",
+      "issued": "2024-11-16",
+      "authors": [
+        "Vilkki, Aleksi",
+        "Tikanmäki, Antti",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.3390/machines12110818"
+    },
+    {
+      "id": "hdl:11111/32412",
+      "title": "Threat modeling AI/ML with the Attack Tree",
+      "url": "https://oulurepo.oulu.fi/handle/11111/32412",
+      "issued": "2024-11-13",
+      "authors": [
+        "Hoseini, Seied Veria",
+        "Suutala, Jaakko",
+        "Partala, Juha",
+        "Halunen, Kimmo"
+      ],
+      "doi": "https://doi.org/10.1109/ACCESS.2024.3497011"
+    },
+    {
+      "id": "hdl:11111/34151",
+      "title": "What Is an AI Vulnerability, and Why Should We Care? Unpacking the Relationship Between AI Security and AI Ethics",
+      "url": "https://oulurepo.oulu.fi/handle/11111/34151",
+      "issued": "2024-11-07",
+      "authors": [
+        "Tuovinen, Lauri",
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/35566",
+      "title": "Implementing a sandbox approach in health technology assessment: benefits and recommendations",
+      "url": "https://oulurepo.oulu.fi/handle/11111/35566",
+      "issued": "2024-11-04",
+      "authors": [
+        "Elvidge, Jamie",
+        "Crabb, Nick",
+        "Delnoij, Diana",
+        "Knies, Saskia",
+        "Lundin, Douglas",
+        "Houÿez, François",
+        "Röning, Juha",
+        "Wang, Junfeng",
+        "Jiu, Li",
+        "Bennett, Alastair",
+        "Zhang, Yingying",
+        "Dawoud, Dalia"
+      ],
+      "doi": "https://doi.org/10.1017/S0266462324000412"
+    },
+    {
+      "id": "hdl:11111/41627",
+      "title": "Influence of Data Characteristics on Machine Learning Classification Performance and Stability of SHapley Additive exPlanations",
+      "url": "https://oulurepo.oulu.fi/handle/11111/41627",
+      "issued": "2024-10-09",
+      "authors": [
+        "Ihalapathirana, Anusha",
+        "Chandra, Gunjan",
+        "Lavikainen, Piia",
+        "Siirtola, Pekka",
+        "Tamminen, Satu",
+        "Talukder, Nirzor",
+        "Martikainen, Janne",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.14428/esann/2024.es2024-107"
+    },
+    {
+      "id": "hdl:11111/31159",
+      "title": "Research Versus Practice in Quantum Software Engineering: Experiences From Credit Scoring Use Case",
+      "url": "https://oulurepo.oulu.fi/handle/11111/31159",
+      "issued": "2024-10-04",
+      "authors": [
+        "Liimatta, Petri",
+        "Taipale, Pauli",
+        "Halunen, Kimmo",
+        "Heinosaari, Teiko",
+        "Mikkonen, Tommi",
+        "Stirbu, Vlad"
+      ],
+      "doi": "https://doi.org/10.1109/MS.2024.3427168"
+    },
+    {
+      "id": "hdl:11111/6189",
+      "title": "Federated Learning on 5G Edge for Industrial Internet of Things",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6189",
+      "issued": "2024-10-03",
+      "authors": [
+        "Liu, Xiaoli",
+        "Su, Xiang",
+        "Del Campo, Guillermo",
+        "Cao, Jacky",
+        "Fan, Boyu",
+        "Saavedra, Edgar",
+        "Santamaría, Asunción",
+        "Röning, Juha",
+        "Hui, Pan",
+        "Tarkoma, Sasu"
+      ],
+      "doi": "https://doi.org/10.1109/mnet.2024.3469988"
+    },
+    {
+      "id": "hdl:11111/29833",
+      "title": "Filling Missing Values Matters for Range Image-Based Point Cloud Segmentation",
+      "url": "https://oulurepo.oulu.fi/handle/11111/29833",
+      "issued": "2024-08-19",
+      "authors": [
+        "Chen, Bike",
+        "Gong, Chen",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/tiv.2024.3445814"
+    },
+    {
+      "id": "hdl:11111/36746",
+      "title": "NEWSROOM: Towards Automating Cyber Situational Awareness Processes and Tools for Cyber Defence",
+      "url": "https://oulurepo.oulu.fi/handle/11111/36746",
+      "issued": "2024-07-30",
+      "authors": [
+        "Wurzenberger, Markus",
+        "Krenn, Stephan",
+        "Landauer, Max",
+        "Skopik, Florian",
+        "Perner, Cora",
+        "Lötjönen, Jarno",
+        "Päijänen, Jani",
+        "Gardikis, Georgios",
+        "Alabasis, Nikos",
+        "Sakerman, Liisa",
+        "Omri, Kristiina",
+        "Lechner, Ulrike",
+        "Schmitt, Corinna",
+        "Röning, Juha",
+        "Halunen, Kimmo",
+        "Thouvenot, Vincent",
+        "Weise, Martin",
+        "Rauber, Andreas",
+        "Gkioulos, Vasileios",
+        "Katsikas, Sokratis",
+        "Sabetta, Luigi",
+        "Bonato, Jacopo",
+        "Ortíz, Rocío",
+        "Navarro, Daniel",
+        "Stamatelatos, Nikolaos",
+        "Avdoulas, Ioannis",
+        "Mayer, Rudolf",
+        "Ekelhart, Andreas",
+        "Giannoulakis, Ioannis",
+        "Kafetzakis, Emmanouil",
+        "Corsi, Antonello"
+      ],
+      "doi": "https://doi.org/10.1145/3664476.3670914"
+    },
+    {
+      "id": "hdl:11111/41570",
+      "title": "A Comprehensive Artificial Intelligence Vulnerability Taxonomy",
+      "url": "https://oulurepo.oulu.fi/handle/11111/41570",
+      "issued": "2024-06-21",
+      "authors": [
+        "Pispa, Arttu",
+        "Halunen, Kimmo"
+      ],
+      "doi": "https://doi.org/10.34190/eccws.23.1.2157"
+    },
+    {
+      "id": "hdl:11111/10179",
+      "title": "Leveraging machine learning for predicting acute graft-versus-host disease grades in allogeneic hematopoietic cell transplantation for T-cell prolymphocytic leukaemia",
+      "url": "https://oulurepo.oulu.fi/handle/11111/10179",
+      "issued": "2024-05-11",
+      "authors": [
+        "Chandra, Gunjan",
+        "Wang, Junfeng",
+        "Siirtola, Pekka",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1186/s12874-024-02237-y"
+    },
+    {
+      "id": "hdl:11111/4993",
+      "title": "Mobile Robot + IoT: Project of Sustainable Technology for Sanitizing Broiler Poultry Litter",
+      "url": "https://oulurepo.oulu.fi/handle/11111/4993",
+      "issued": "2024-05-11",
+      "authors": [
+        "Kunz Cechinel, Alan",
+        "Soares, Carlos Eduardo",
+        "Pfleger, Sergio Genilson",
+        "De Oliveira, Leonardo Luiz Gambalonga Alves",
+        "Américo de Andrade, Ederson",
+        "Damo Bertoli, Claudia",
+        "De Rolt, Carlos Roberto",
+        "De Pieri, Edson Roberto",
+        "Plentz, Patricia Della Méa",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.3390/s24103049"
+    },
+    {
+      "id": "hdl:11111/40383",
+      "title": "CAN Interface Insights for Electric Vehicle Battery Recycling",
+      "url": "https://oulurepo.oulu.fi/handle/11111/40383",
+      "issued": "2024-05-07",
+      "authors": [
+        "Niemi, Tero",
+        "Kaarlela, Tero",
+        "Niittyviita, Emilia",
+        "Lassi, Ulla",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.3390/batteries10050158"
+    },
+    {
+      "id": "hdl:11111/4923",
+      "title": "Finnish Digi-HTA Assessment Model for Digital Health and an International Comparison",
+      "url": "https://oulurepo.oulu.fi/handle/11111/4923",
+      "issued": "2024-05-05",
+      "authors": [
+        "Haverinen, Jari",
+        "Suominen, Jarno",
+        "Kaksonen, Rauli",
+        "Veikkolainen, Paula",
+        "Voutilainen, Merja",
+        "Reponen, Jarmo",
+        "Röning, Juha",
+        "Falkenbach, Petra"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-031-59091-7_20"
+    },
+    {
+      "id": "hdl:11111/2483",
+      "title": "Options for Signalling Cyber Deterrence Using Cyber Capabilities",
+      "url": "https://oulurepo.oulu.fi/handle/11111/2483",
+      "issued": "2024-03-21",
+      "authors": [
+        "Keinonen, Maria",
+        "Halunen, Kimmo"
+      ],
+      "doi": "https://doi.org/10.34190/iccws.19.1.2061"
+    },
+    {
+      "id": "hdl:11111/3352",
+      "title": "Automating IoT Security Standard Testing by Common Security Tools",
+      "url": "https://oulurepo.oulu.fi/handle/11111/3352",
+      "issued": "2024-02-28",
+      "authors": [
+        "Kaksonen, Rauli",
+        "Halunen, Kimmo",
+        "Laakso, Marko",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.5220/0012345900003648"
+    },
+    {
+      "id": "hdl:11111/26891",
+      "title": "Enrichment of sweat-derived extracellular vesicles of human and bacterial origin for biomarker identification",
+      "url": "https://oulurepo.oulu.fi/handle/11111/26891",
+      "issued": "2024-01-01",
+      "authors": [
+        "Zhyvolozhnyi, Artem",
+        "Samoylenko, Anatoliy",
+        "Bart, Geneviève",
+        "Kaisanlahti, Anna",
+        "Hekkala, Jenni",
+        "Makieieva, Olha",
+        "Pratiwi, Feby",
+        "Miinalainen, Ilkka",
+        "Kaakinen, Mika",
+        "Bergman, Ulrich",
+        "Singh, Prateek",
+        "Nurmi, Tuomas",
+        "Khosrowbadi, Elham",
+        "Abdelrady, Eslam",
+        "Kellokumpu, Sakari",
+        "Kosamo, Susanna",
+        "Reunanen, Justus",
+        "Röning, Juha",
+        "Hiltunen, Jussi",
+        "Vainio, Seppo J"
+      ],
+      "doi": "https://doi.org/10.7150/ntno.87822"
+    },
+    {
+      "id": "hdl:11111/39196",
+      "title": "Security Analysis for BB84 Key Distillation",
+      "url": "https://oulurepo.oulu.fi/handle/11111/39196",
+      "issued": "2024",
+      "authors": [
+        "Nikula, Sara",
+        "Lintulampi, Anssi",
+        "Halunen, Kimmo"
+      ],
+      "doi": "https://doi.org/10.5220/0012717500003767"
+    },
+    {
+      "id": "hdl:11111/22530",
+      "title": "Modeling intrinsic factors of inclusive engagement in citizen science: Insights from the participants' survey analysis of CSI-COP",
+      "url": "https://oulurepo.oulu.fi/handle/11111/22530",
+      "issued": "2023-11-28",
+      "authors": [
+        "Hadad, Shlomit",
+        "Zhitomirsky-Geffet, Maayan",
+        "Shah, Huma",
+        "Rigler, Dorottya",
+        "Celentano, Ulrico",
+        "Tiensuu, Henna",
+        "Röning, Juha",
+        "Vallverdú, Jordi",
+        "Csabella, Eva Jove",
+        "Stepankova, Olga",
+        "Gialelis, John",
+        "Lantavou, Konstantina",
+        "Ignat, Tiberius",
+        "Masone, Giacomo",
+        "Winter, Jaimz",
+        "Dumitrasco, Marica"
+      ],
+      "doi": "https://doi.org/10.1371/journal.pone.0294575"
+    },
+    {
+      "id": "hdl:11111/4984",
+      "title": "MRAC-Based Nonlinear Disturbance Observer And Its Applications To UAV Control",
+      "url": "https://oulurepo.oulu.fi/handle/11111/4984",
+      "issued": "2023-11-20",
+      "authors": [
+        "Li, Shuai",
+        "Pitkänen, Ville",
+        "Tikanmäki, Antti",
+        "Alahuhta, Petteri",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/ICNSC58704.2023.10318844"
+    },
+    {
+      "id": "hdl:11111/26923",
+      "title": "Hanging Drone: An Approach to UAV Landing for Monitoring",
+      "url": "https://oulurepo.oulu.fi/handle/11111/26923",
+      "issued": "2023-11-15",
+      "authors": [
+        "Cechinel, Alan Kunz",
+        "Röning, Juha",
+        "Tikanmäki, Antti",
+        "De Pieri, Edson Roberto",
+        "Plentz, Patricia Della Méa"
+      ],
+      "doi": "https://doi.org/10.5220/0012154900003543"
+    },
+    {
+      "id": "hdl:11111/26460",
+      "title": "Transparent Security Method for Automating IoT Security Assessments",
+      "url": "https://oulurepo.oulu.fi/handle/11111/26460",
+      "issued": "2023-11-08",
+      "authors": [
+        "Kaksonen, Rauli",
+        "Halunen, Kimmo",
+        "Laakso, Marko",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1007/978-981-99-7032-2_9"
+    },
+    {
+      "id": "hdl:11111/21897",
+      "title": "Increasing Cybersecurity Awareness and Collaboration in Organisations and Local / Regional Networks: The CS-AWARE-NEXT Project",
+      "url": "https://oulurepo.oulu.fi/handle/11111/21897",
+      "issued": "2023-09-20",
+      "authors": [
+        "Luidold, Christian",
+        "Schaberreiter, Thomas",
+        "Wieser, Christian",
+        "Koumpis, Adamantios",
+        "Cappiello, Cinzia",
+        "Citro, Tiziano",
+        "Andriessen, Jerry",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/33238",
+      "title": "Accelerating NATO Transformation with SnTEE: Experiments with Network Security Function Virtualization in Coalition Networks",
+      "url": "https://oulurepo.oulu.fi/handle/11111/33238",
+      "issued": "2023-09-20",
+      "authors": [
+        "Lopes, Roberto Rigolin F.",
+        "Loevenich, Johannes F.",
+        "Wrona, Konrad",
+        "Rettore, Paulo H. L.",
+        "Falkcrona, Jerry",
+        "Mathews, Joseph",
+        "Nordbotten, Nils",
+        "Vasilache, Bogdan",
+        "Lampe, Thorsten",
+        "Worthington, Olwen L.",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/icmcis59922.2023.10253524"
+    },
+    {
+      "id": "hdl:11111/26184",
+      "title": "Hyperbolic Uncertainty Aware Semantic Segmentation",
+      "url": "https://oulurepo.oulu.fi/handle/11111/26184",
+      "issued": "2023-09-18",
+      "authors": [
+        "Chen, Bike",
+        "Peng, Wei",
+        "Cao, Xiaofeng",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/tits.2023.3312290"
+    },
+    {
+      "id": "hdl:11111/23256",
+      "title": "Explainable Artificial Intelligence to predict clinical outcomes in type 1 diabetes and relapsing-remitting multiple sclerosis adult patients",
+      "url": "https://oulurepo.oulu.fi/handle/11111/23256",
+      "issued": "2023-09-14",
+      "authors": [
+        "Ihalapathirana, Anusha",
+        "Chalkou, Konstantina",
+        "Siirtola, Pekka",
+        "Tamminen, Satu",
+        "Chandra, Gunjan",
+        "Benkert, Pascal",
+        "Kuhle, Jens",
+        "Salanti, Georgia",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1016/j.imu.2023.101349"
+    },
+    {
+      "id": "hdl:11111/33219",
+      "title": "Sweeping UV-C Disinfection: a Mathematical Approach",
+      "url": "https://oulurepo.oulu.fi/handle/11111/33219",
+      "issued": "2023-08-25",
+      "authors": [
+        "Pfleger, Sergio Genilson",
+        "Röning, Juha",
+        "Plentz, Patricia Della Mea"
+      ],
+      "doi": "https://doi.org/10.23919/fusion52260.2023.10224083"
+    },
+    {
+      "id": "hdl:11111/23031",
+      "title": "Analysis of airport design for introducing infrastructure for autonomous drones",
+      "url": "https://oulurepo.oulu.fi/handle/11111/23031",
+      "issued": "2023-07-21",
+      "authors": [
+        "Edelman, Harry",
+        "Stenroos, Joel",
+        "Queralta, Jorge Peña",
+        "Hästbacka, David",
+        "Oksanen, Jani",
+        "Westerlund, Tomi",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1108/F-11-2022-0146"
+    },
+    {
+      "id": "hdl:11111/40553",
+      "title": "Accuracy and Precision of the HRV Measurement by ECG, PPG and Mobile App",
+      "url": "https://oulurepo.oulu.fi/handle/11111/40553",
+      "issued": "2023-07-16",
+      "authors": [
+        "Huotari, Matti",
+        "Vihriälä, Erkki",
+        "Määttä, Kari",
+        "Myllylä, Teemu",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-031-37132-5_25"
+    },
+    {
+      "id": "hdl:11111/25896",
+      "title": "Implementing post-quantum cryptography for developers",
+      "url": "https://oulurepo.oulu.fi/handle/11111/25896",
+      "issued": "2023-04-29",
+      "authors": [
+        "Hekkala, Julius",
+        "Muurman, Mari",
+        "Halunen, Kimmo",
+        "Vallivaara, Visa"
+      ],
+      "doi": "https://doi.org/10.1007/s42979-023-01724-1"
+    },
+    {
+      "id": "hdl:11111/2471",
+      "title": "Feature Relevance Analysis to Explain Concept Drift - A Case Study in Human Activity Recognition",
+      "url": "https://oulurepo.oulu.fi/handle/11111/2471",
+      "issued": "2023-04-24",
+      "authors": [
+        "Siirtola, Pekka",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1145/3544793.3560390"
+    },
+    {
+      "id": "hdl:11111/22971",
+      "title": "Clinical-grade patches as a medium for enrichment of sweat-extracellular vesicles and facilitating their metabolic analysis",
+      "url": "https://oulurepo.oulu.fi/handle/11111/22971",
+      "issued": "2023-04-19",
+      "authors": [
+        "Rahat, Syeda Tayyiba",
+        "Mäkelä, Mira",
+        "Nasserinejad, Maryam",
+        "Ikäheimo, Tiina M.",
+        "Hyrkäs-Palmu, Henna",
+        "Valtonen, Rasmus I. P.",
+        "Röning, Juha",
+        "Sebert, Sylvain",
+        "Nieminen, Anni I.",
+        "Ali, Nsrein",
+        "Vainio, Seppo"
+      ],
+      "doi": "https://doi.org/10.3390/ijms24087507"
+    },
+    {
+      "id": "hdl:11111/25328",
+      "title": "Vulnerabilities in IoT devices, backends, applications, and components",
+      "url": "https://oulurepo.oulu.fi/handle/11111/25328",
+      "issued": "2023-02-22",
+      "authors": [
+        "Kaksonen, Rauli",
+        "Halunen, Kimmo",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.5220/0011784400003405"
+    },
+    {
+      "id": "hdl:11111/21553",
+      "title": "Predicting emotion with biosignals : a comparison of classification and regression models for estimating valence and arousal level using wearable sensors",
+      "url": "https://oulurepo.oulu.fi/handle/11111/21553",
+      "issued": "2023-02-01",
+      "authors": [
+        "Siirtola, Pekka",
+        "Tamminen, Satu",
+        "Chandra, Gunjan",
+        "Ihalapathirana, Anusha",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.3390/s23031598"
+    },
+    {
+      "id": "hdl:11111/24674",
+      "title": "Data-driven identification of long-term glycemia clusters and their individualized predictors in Finnish patients with type 2 diabetes",
+      "url": "https://oulurepo.oulu.fi/handle/11111/24674",
+      "issued": "2023-01-05",
+      "authors": [
+        "Lavikainen, Piia",
+        "Chandra, Gunjan",
+        "Siirtola, Pekka",
+        "Tamminen, Satu",
+        "Ihalapathirana, Anusha T.",
+        "Röning, Juha",
+        "Laatikainen, Tiina",
+        "Martikainen, Janne"
+      ],
+      "doi": "https://doi.org/10.2147/CLEP.S380828"
+    },
+    {
+      "id": "hdl:11111/22832",
+      "title": "Impacts of data synthesis : a metric for quantifiable data standards and performances",
+      "url": "https://oulurepo.oulu.fi/handle/11111/22832",
+      "issued": "2022-12-11",
+      "authors": [
+        "Chandra, Gunjan",
+        "Siirtola, Pekka",
+        "Tamminen, Satu",
+        "Knip, Mikael J.",
+        "Veijola, Riitta",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.3390/data7120178"
+    },
+    {
+      "id": "hdl:11111/23121",
+      "title": "Quantum-safe signing of notification messages in intelligent transport systems",
+      "url": "https://oulurepo.oulu.fi/handle/11111/23121",
+      "issued": "2022-10-06",
+      "authors": [
+        "Nikula, Sara",
+        "Halunen, Kimmo",
+        "Vallivaara, Visa"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-031-17081-2_2"
+    },
+    {
+      "id": "hdl:11111/18532",
+      "title": "Applying a cryptographic metric to post-quantum lattice-based signature algorithms",
+      "url": "https://oulurepo.oulu.fi/handle/11111/18532",
+      "issued": "2022-08-23",
+      "authors": [
+        "Rautell, Markus",
+        "Latvala, Outi-Marja",
+        "Vallivaara, Visa",
+        "Halunen, Kimmo"
+      ],
+      "doi": "https://doi.org/10.1145/3538969.3544438"
+    },
+    {
+      "id": "hdl:11111/15183",
+      "title": "Models-based analysis of both user and attacker tasks : application to EEVEHAC",
+      "url": "https://oulurepo.oulu.fi/handle/11111/15183",
+      "issued": "2022-08-16",
+      "authors": [
+        "Nikula, Sara",
+        "Martinie, Célia",
+        "Palanque, Philippe",
+        "Hekkala, Julius",
+        "Latvala, Outi-Marja",
+        "Halunen, Kimmo"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-031-14785-2_5"
+    },
+    {
+      "id": "hdl:11111/18956",
+      "title": "Common cybersecurity requirements in IoT standards, best practices, and guidelines",
+      "url": "https://oulurepo.oulu.fi/handle/11111/18956",
+      "issued": "2022-04-22",
+      "authors": [
+        "Kaksonen, Rauli",
+        "Halunen, Kimmo",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.5220/0011041700003194"
+    },
+    {
+      "id": "hdl:11111/7143",
+      "title": "Digi-HTA, assessment framework for digital healthcare services : information security and data protection in health technology – initial experiences",
+      "url": "https://oulurepo.oulu.fi/handle/11111/7143",
+      "issued": "2022-04-14",
+      "authors": [
+        "Jääskelä, Jari",
+        "Haverinen, Jari",
+        "Kaksonen, Rauli",
+        "Reponen, Jarmo",
+        "Halunen, Kimmo",
+        "Tokola, Teemu",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.23996/fjhw.111776"
+    },
+    {
+      "id": "hdl:11111/28367",
+      "title": "Implementing Post-quantum Cryptography for Developers",
+      "url": "https://oulurepo.oulu.fi/handle/11111/28367",
+      "issued": "2022-02-11",
+      "authors": [
+        "Hekkala, Julius",
+        "Halunen, Kimmo",
+        "Vallivaara, Visa"
+      ],
+      "doi": "https://doi.org/10.5220/0010786200003120"
+    },
+    {
+      "id": "hdl:11111/17506",
+      "title": "Evidence-based and explainable smart decision support for quality improvement in stainless steel manufacturing",
+      "url": "https://oulurepo.oulu.fi/handle/11111/17506",
+      "issued": "2021-11-18",
+      "authors": [
+        "Tiensuu, Henna",
+        "Tamminen, Satu",
+        "Puukko, Esa",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.3390/app112210897"
+    },
+    {
+      "id": "hdl:11111/15251",
+      "title": "Implications of properties and quality of indoor sensor data for building machine learning applications : two case studies in smart campuses",
+      "url": "https://oulurepo.oulu.fi/handle/11111/15251",
+      "issued": "2021-11-11",
+      "authors": [
+        "Lillstrang, Miia",
+        "Harju, Markus",
+        "del Campo, Guillermo",
+        "Röning, Juha",
+        "Tamminen, Satu"
+      ],
+      "doi": "https://doi.org/10.1016/j.buildenv.2021.108529"
+    },
+    {
+      "id": "hdl:11111/18550",
+      "title": "Robotic inspection of oil and gas plants by hybrid unmanned vehicle and mobile ground support platform",
+      "url": "https://oulurepo.oulu.fi/handle/11111/18550",
+      "issued": "2021-10-29",
+      "authors": [
+        "Röning, Juha",
+        "Celentano, Ulrico"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/19934",
+      "title": "Ground support for drone-based industrial inspections",
+      "url": "https://oulurepo.oulu.fi/handle/11111/19934",
+      "issued": "2021-10-26",
+      "authors": [
+        "Celentano, Ulrico",
+        "Kauppinen, Marko",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/AIRPHARO52252.2021.9571042"
+    },
+    {
+      "id": "hdl:11111/18901",
+      "title": "CryptoVault : a secure hardware wallet for decentralized key management",
+      "url": "https://oulurepo.oulu.fi/handle/11111/18901",
+      "issued": "2021-09-02",
+      "authors": [
+        "Lehto, Niko",
+        "Halunen, Kimmo",
+        "Latvala, Outi-Marja",
+        "Karinsalo, Anni",
+        "Salonen, Jarno"
+      ],
+      "doi": "https://doi.org/10.1109/COINS51742.2021.9524133"
+    },
+    {
+      "id": "hdl:11111/15568",
+      "title": "All-around 3D reconstruction from spherical images with semantic segmentation",
+      "url": "https://oulurepo.oulu.fi/handle/11111/15568",
+      "issued": "2021-08-27",
+      "authors": [
+        "Pennanen, Tuulia",
+        "Ariram, Siva",
+        "Tikanmäki, Antti",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/ICMA52036.2021.9512619"
+    },
+    {
+      "id": "hdl:11111/17965",
+      "title": "Garbot : semantic segmentation for material recycling and 3D reconstruction utilizing robotics",
+      "url": "https://oulurepo.oulu.fi/handle/11111/17965",
+      "issued": "2021-08-21",
+      "authors": [
+        "Ariram, Siva",
+        "Pennanen, Tuulia",
+        "Tikanmäki, Antti",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/ICMA52036.2021.9512716"
+    },
+    {
+      "id": "hdl:11111/16948",
+      "title": "100 popular open-Source infosec tools",
+      "url": "https://oulurepo.oulu.fi/handle/11111/16948",
+      "issued": "2021-07-15",
+      "authors": [
+        "Kaksonen, Rauli",
+        "Järvenpää, Tommi",
+        "Pajukangas, Jukka",
+        "Mahalean, Mihai",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-030-78120-0_12"
+    },
+    {
+      "id": "hdl:11111/15549",
+      "title": "Involving humans in the cryptographic loop: introduction and threat analysis of EEVEHAC",
+      "url": "https://oulurepo.oulu.fi/handle/11111/15549",
+      "issued": "2021-07-09",
+      "authors": [
+        "Hekkala, Julius",
+        "Nikula, Sara",
+        "Latvala, Outi-Marja",
+        "Halunen, Kimmo"
+      ],
+      "doi": "https://doi.org/10.5220/0010517806590664"
+    },
+    {
+      "id": "hdl:11111/16709",
+      "title": "ClinFlow — an interactive application for clinical data mining",
+      "url": "https://oulurepo.oulu.fi/handle/11111/16709",
+      "issued": "2021-06-01",
+      "authors": [
+        "Stoicescu, Oana",
+        "Ferreira, Eija",
+        "Tamminen, Satu",
+        "Siirtola, Pekka",
+        "Chandra, Gunjan",
+        "Veijola, Riitta",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.3233/SHTI210162"
+    },
+    {
+      "id": "hdl:11111/15498",
+      "title": "PulSync : the heart rate variability as a unique fingerprint for the alignment of sensor data across multiple wearable devices",
+      "url": "https://oulurepo.oulu.fi/handle/11111/15498",
+      "issued": "2021-05-25",
+      "authors": [
+        "Wolling, Florian",
+        "Van Laerhoven, Kristof",
+        "Siirtola, Pekka",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/PerComWorkshops51409.2021.9431015"
+    },
+    {
+      "id": "hdl:11111/11980",
+      "title": "Detection of intra-family coronavirus genome sequences through graphical representation and artificial neural network",
+      "url": "https://oulurepo.oulu.fi/handle/11111/11980",
+      "issued": "2021-01-21",
+      "authors": [
+        "Paul, Tirthankar",
+        "Vainio, Seppo",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1016/j.eswa.2022.116559"
+    },
+    {
+      "id": "hdl:11111/17557",
+      "title": "Context-aware incremental learning-based method for personalized human activity recognition",
+      "url": "https://oulurepo.oulu.fi/handle/11111/17557",
+      "issued": "2021-01-02",
+      "authors": [
+        "Siirtola, Pekka",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1007/s12652-020-02808-z"
+    },
+    {
+      "id": "hdl:11111/16557",
+      "title": "Development of task-oriented ROS-based autonomous UGV with 3D object detection",
+      "url": "https://oulurepo.oulu.fi/handle/11111/16557",
+      "issued": "2020-12-30",
+      "authors": [
+        "Raveendran, Rajesh",
+        "Ariram, Siva",
+        "Tikanmäki, Antti",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/RCAR49640.2020.9303034"
+    },
+    {
+      "id": "hdl:11111/16590",
+      "title": "Merged Poincare plot based heart rate analysis",
+      "url": "https://oulurepo.oulu.fi/handle/11111/16590",
+      "issued": "2020-12-08",
+      "authors": [
+        "Huotari, Matti",
+        "Määttä, Kari",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/BEC49624.2020.9277229"
+    },
+    {
+      "id": "hdl:11111/14564",
+      "title": "Photoplethysmographic waves and their detailed pulse interval distribution analysis on Poincare plots before and after the sauna exposures",
+      "url": "https://oulurepo.oulu.fi/handle/11111/14564",
+      "issued": "2020-10-28",
+      "authors": [
+        "Huotari, Matti",
+        "Määttä, Kari",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1117/12.2582204"
+    },
+    {
+      "id": "hdl:11111/9687",
+      "title": "Performance of fibre-reinforced slag-based alkali activated mortar in acidic environment",
+      "url": "https://oulurepo.oulu.fi/handle/11111/9687",
+      "issued": "2020-09-25",
+      "authors": [
+        "Perumal, Priyadharshini",
+        "Paul, Tirthankar",
+        "Luukkonen, Tero",
+        "Röning, Juha",
+        "Kinnunen, Paivo",
+        "Illikainen, Mirja"
+      ],
+      "doi": "https://doi.org/10.23967/dbmc.2020.109"
+    },
+    {
+      "id": "hdl:11111/8755",
+      "title": "Thermal stability of one-part metakaolin geopolymer composites containing high volume of spodumene tailings and glass wool",
+      "url": "https://oulurepo.oulu.fi/handle/11111/8755",
+      "issued": "2020-08-28",
+      "authors": [
+        "Lemougna, Patrick N.",
+        "Adediran, Adeolu",
+        "Yliniemi, Juho",
+        "Ismailov, Arnold",
+        "Levanen, Erkki",
+        "Tanskanen, Pekka",
+        "Kinnunen, Paivo",
+        "Röning, Juha",
+        "Illikainen, Mirja"
+      ],
+      "doi": "https://doi.org/10.1016/j.cemconcomp.2020.103792"
+    },
+    {
+      "id": "hdl:11111/10318",
+      "title": "Comparison of regression and classification models for user-independent and personal stress detection",
+      "url": "https://oulurepo.oulu.fi/handle/11111/10318",
+      "issued": "2020-08-07",
+      "authors": [
+        "Siirtola, Pekka",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.3390/s20164402"
+    },
+    {
+      "id": "hdl:11111/7324",
+      "title": "A tool for finding inclusion clusters in steel SEM specimens",
+      "url": "https://oulurepo.oulu.fi/handle/11111/7324",
+      "issued": "2020-07-07",
+      "authors": [
+        "Wartiainen, Anna-Mari",
+        "Harju, Markus",
+        "Tamminen, Satu",
+        "Määttä, Leena",
+        "Alatarvas, Tuomas",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1515/eng-2020-0068"
+    },
+    {
+      "id": "hdl:11111/6208",
+      "title": "Intelligent methods for root cause analysis behind the center line deviation of the steel strip",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6208",
+      "issued": "2020-05-30",
+      "authors": [
+        "Tiensuu, Henna",
+        "Tamminen, Satu",
+        "Haapala, Olli",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1515/eng-2020-0041"
+    },
+    {
+      "id": "hdl:11111/13054",
+      "title": "Reuse of copper slag in high-strength building ceramics containing spodumene tailings as fluxing agent",
+      "url": "https://oulurepo.oulu.fi/handle/11111/13054",
+      "issued": "2020-05-23",
+      "authors": [
+        "Lemougna, Patrick N.",
+        "Yliniemi, Juho",
+        "Adesanya, Elijah",
+        "Tanskanen, Pekka",
+        "Kinnunen, Päivö",
+        "Röning, Juha",
+        "Illikainen, Mirja"
+      ],
+      "doi": "https://doi.org/10.1016/j.mineng.2020.106448"
+    },
+    {
+      "id": "hdl:11111/7402",
+      "title": "Better classifier calibration for small datasets",
+      "url": "https://oulurepo.oulu.fi/handle/11111/7402",
+      "issued": "2020-05-01",
+      "authors": [
+        "Alasalmi, Tuomo",
+        "Suutala, Jaakko",
+        "Röning, Juha",
+        "Koskimäki, Heli"
+      ],
+      "doi": "https://doi.org/10.1145/3385656"
+    },
+    {
+      "id": "hdl:11111/14567",
+      "title": "Utilisation of glass wool waste and mine tailings in high performance building ceramics",
+      "url": "https://oulurepo.oulu.fi/handle/11111/14567",
+      "issued": "2020-04-11",
+      "authors": [
+        "Lemougna, Patrick N.",
+        "Yliniemi, Juho",
+        "Nguyen, Hoang",
+        "Adesanya, Elijah",
+        "Tanskanen, Pekka",
+        "Kinnunen, Päivö",
+        "Röning, Juha",
+        "Illikainen, Mirja"
+      ],
+      "doi": "https://doi.org/10.1016/j.jobe.2020.101383"
+    },
+    {
+      "id": "hdl:11111/13369",
+      "title": "Incremental learning to personalize human activity recognition models : the importance of human AI collaboration",
+      "url": "https://oulurepo.oulu.fi/handle/11111/13369",
+      "issued": "2019-11-25",
+      "authors": [
+        "Siirtola, Pekka",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.3390/s19235151"
+    },
+    {
+      "id": "hdl:11111/10410",
+      "title": "Welcome to NORCAS 2019",
+      "url": "https://oulurepo.oulu.fi/handle/11111/10410",
+      "issued": "2019-11-21",
+      "authors": [
+        "Nurmi, Jari",
+        "Halonen, Kari",
+        "Röning, Juha",
+        "Ellervee, Peeter"
+      ],
+      "doi": "https://doi.org/10.1109/NORCHIP.2019.8906922"
+    },
+    {
+      "id": "hdl:11111/10124",
+      "title": "An online quality monitoring tool for information acquisition and sharing in manufacturing : requirements and solutions for the steel industry",
+      "url": "https://oulurepo.oulu.fi/handle/11111/10124",
+      "issued": "2019-10-28",
+      "authors": [
+        "Tamminen, Satu",
+        "Ferreira, Eija",
+        "Tiensuu, Henna",
+        "Helaakoski, Heli",
+        "Kyllönen, Vesa",
+        "Jokisaari, Juha",
+        "Puukko, Esa",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1504/IJISE.2019.103442"
+    },
+    {
+      "id": "hdl:11111/6940",
+      "title": "Prediction of sleep efficiency from big physical exercise data",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6940",
+      "issued": "2019-09-30",
+      "authors": [
+        "Liu, Xiaoli",
+        "Tamminen, Satu",
+        "Korhonen, Topi",
+        "Röning, Juha",
+        "Riekki, Jukka"
+      ],
+      "doi": "https://doi.org/10.1145/3341162.3347078"
+    },
+    {
+      "id": "hdl:11111/6236",
+      "title": "How physical exercise level affects sleep quality? : analyzing big data collected from wearables",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6236",
+      "issued": "2019-09-13",
+      "authors": [
+        "Liu, Xiaoli",
+        "Tamminen, Satu",
+        "Korhonen, Topi",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1016/j.procs.2019.08.035"
+    },
+    {
+      "id": "hdl:11111/15734",
+      "title": "OpenHAR : a Matlab toolbox for easy access to publicly open human activity data sets—introduction and experimental results",
+      "url": "https://oulurepo.oulu.fi/handle/11111/15734",
+      "issued": "2019-09-10",
+      "authors": [
+        "Siirtola, Pekka",
+        "Koskimäki, Heli",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-030-13001-5_9"
+    },
+    {
+      "id": "hdl:11111/12822",
+      "title": "Implementation of control system and tracking objects in a quadcopter system",
+      "url": "https://oulurepo.oulu.fi/handle/11111/12822",
+      "issued": "2019-08-13",
+      "authors": [
+        "Ariram, Siva",
+        "Röning, Juha",
+        "Kowalczuk, Zdzisław"
+      ],
+      "doi": "https://doi.org/10.1007/978-3-030-26118-4_3"
+    },
+    {
+      "id": "hdl:11111/12034",
+      "title": "Path following controller for differentially driven planar robots with limited torques and uncertain and changing dynamics",
+      "url": "https://oulurepo.oulu.fi/handle/11111/12034",
+      "issued": "2019-08-12",
+      "authors": [
+        "Pitkänen, Ville",
+        "Halonen, Veikko",
+        "Kemppainen, Anssi",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/ICRA.2019.8794198"
+    },
+    {
+      "id": "hdl:11111/13160",
+      "title": "Predicting the heart rate response to outdoor running exercise",
+      "url": "https://oulurepo.oulu.fi/handle/11111/13160",
+      "issued": "2019-08-05",
+      "authors": [
+        "Liu, Xiaoli",
+        "Su, Xiang",
+        "Tamminen, Satu",
+        "Korhonen, Topi",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/CBMS.2019.00052"
+    },
+    {
+      "id": "hdl:11111/13545",
+      "title": "Cybersecurity : you cannot neglect protecting essential services",
+      "url": "https://oulurepo.oulu.fi/handle/11111/13545",
+      "issued": "2019-08-01",
+      "authors": [
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/10470",
+      "title": "Wrist-worn wearable sensors to understand insides of the human body : data quality and quantity",
+      "url": "https://oulurepo.oulu.fi/handle/11111/10470",
+      "issued": "2019-06-21",
+      "authors": [
+        "Siirtola, Pekka",
+        "Peltonen, Ella",
+        "Koskimäki, Heli",
+        "Mönttinen, Henna",
+        "Röning, Juha",
+        "Pirttikangas, Susanna"
+      ],
+      "doi": "https://doi.org/10.1145/3325424.3329663"
+    },
+    {
+      "id": "hdl:11111/7352",
+      "title": "AI enhanced alarm presentation for quality monitoring",
+      "url": "https://oulurepo.oulu.fi/handle/11111/7352",
+      "issued": "2019-06-03",
+      "authors": [
+        "Tamminen, Satu",
+        "Liu, Xiaoli",
+        "Tiensuu, Henna",
+        "Ferreira, Eija",
+        "Puukko, Esa",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/Cybermatics_2018.2018.00162"
+    },
+    {
+      "id": "hdl:11111/9993",
+      "title": "Digital fabrication in promoting student engagement and motivation in university courses",
+      "url": "https://oulurepo.oulu.fi/handle/11111/9993",
+      "issued": "2019-05-28",
+      "authors": [
+        "Tokola, Teemu",
+        "Saari, Niklas",
+        "Kälkäinen, Juha",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1145/3335055.3335059"
+    },
+    {
+      "id": "hdl:11111/13834",
+      "title": "Importance of user inputs while using incremental learning to personalize human activity recognition models",
+      "url": "https://oulurepo.oulu.fi/handle/11111/13834",
+      "issued": "2019-04-26",
+      "authors": [
+        "Siirtola, Pekka",
+        "Koskimäki, Heli",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/10546",
+      "title": "Lower limb pulse rise time as a marker of peripheral arterial disease",
+      "url": "https://oulurepo.oulu.fi/handle/11111/10546",
+      "issued": "2019-01-11",
+      "authors": [
+        "Peltokangas, Mikko",
+        "Vakhitov, Damir",
+        "Suominen, Velipekka",
+        "Korhonen, Janne",
+        "Huotari, Matti",
+        "Verho, Jarmo",
+        "Röning, Juha",
+        "Mattila, Ville M.",
+        "Romsi, Pekka",
+        "Oksala, Niku",
+        "Vehkaoja, Antti"
+      ],
+      "doi": "https://doi.org/10.1109/TBME.2019.2892407"
+    },
+    {
+      "id": "hdl:11111/12750",
+      "title": "Recognizing steel plate side edge shape automatically using classification and regression models",
+      "url": "https://oulurepo.oulu.fi/handle/11111/12750",
+      "issued": "2018-12-19",
+      "authors": [
+        "Siirtola, Pekka",
+        "Tamminen, Satu",
+        "Ferreira, Eija",
+        "Tiensuu, Henna",
+        "Prokkola, Elina",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.3384/ecp17142503"
+    },
+    {
+      "id": "hdl:11111/10211",
+      "title": "Revisiting “Recognizing human activities user-independently on smartphones based on accelerometer data” – what has happened since 2012?",
+      "url": "https://oulurepo.oulu.fi/handle/11111/10211",
+      "issued": "2018-12-01",
+      "authors": [
+        "Siirtola, Pekka",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.9781/ijimai.2018.12.001"
+    },
+    {
+      "id": "hdl:11111/11856",
+      "title": "How do we sleep : a case study of sleep duration and quality using data from Oura ring",
+      "url": "https://oulurepo.oulu.fi/handle/11111/11856",
+      "issued": "2018-10-08",
+      "authors": [
+        "Koskimäki, Heli",
+        "Kinnunen, Hannu",
+        "Kurppa, Teemu",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/0.1145/3267305.3267697"
+    },
+    {
+      "id": "hdl:11111/12022",
+      "title": "OpenHAR : a Matlab toolbox for easy access to publicly open human activity data sets",
+      "url": "https://oulurepo.oulu.fi/handle/11111/12022",
+      "issued": "2018-10-08",
+      "authors": [
+        "Siirtola, Pekka",
+        "Koskimäki, Heli",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1145/3267305.3267503"
+    },
+    {
+      "id": "hdl:11111/13815",
+      "title": "Enhancing veracity of IoT generated big data in decision making",
+      "url": "https://oulurepo.oulu.fi/handle/11111/13815",
+      "issued": "2018-10-08",
+      "authors": [
+        "Liu, Xiaoli",
+        "Tamminen, Satu",
+        "Su, Xiang",
+        "Siirtola, Pekka",
+        "Röning, Juha",
+        "Riekki, Jukka",
+        "Kiljander, Jussi",
+        "Soininen, Juha-Pekka"
+      ],
+      "doi": "https://doi.org/10.1109/PERCOMW.2018.8480371"
+    },
+    {
+      "id": "hdl:11111/10989",
+      "title": "Applying soft systems methodology to complex problem situations in critical infrastructures : the CS-AWARE case study",
+      "url": "https://oulurepo.oulu.fi/handle/11111/10989",
+      "issued": "2018-08-01",
+      "authors": [
+        "Kupfersberger, Veronika",
+        "Schaberreiter, Thomas",
+        "Wills, Chris",
+        "Quirchmayr, Gerald",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/8753",
+      "title": "Development of the education of open infra BIM based construction automation",
+      "url": "https://oulurepo.oulu.fi/handle/11111/8753",
+      "issued": "2018-07-20",
+      "authors": [
+        "Kolli, Tanja",
+        "Heikkilä, Rauno",
+        "Röning, Juha",
+        "Sipilä, Terttu",
+        "Erho, Jarmo",
+        "Hyyryläinen, Marko",
+        "Lammassaari, Pekka"
+      ],
+      "doi": "https://doi.org/10.22260/ISARC2018/0110"
+    },
+    {
+      "id": "hdl:11111/14164",
+      "title": "Photoplethysmographic measurements on clinical patients (>65 y) and healthy cohorts between ages of 18—75 y",
+      "url": "https://oulurepo.oulu.fi/handle/11111/14164",
+      "issued": "2018-05-30",
+      "authors": [
+        "Huotari, Matti",
+        "Röning, Juha",
+        "Määttä, Kari",
+        "Romsi, Pekka"
+      ],
+      "doi": "https://doi.org/10.1007/978-981-10-9038-7_93"
+    },
+    {
+      "id": "hdl:11111/4860",
+      "title": "Using sleep time data from wearable sensors for early detection of migraine attacks",
+      "url": "https://oulurepo.oulu.fi/handle/11111/4860",
+      "issued": "2018-04-28",
+      "authors": [
+        "Siirtola, Pekka",
+        "Koskimäki, Heli",
+        "Mönttinen, Henna",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.3390/s18051374"
+    },
+    {
+      "id": "hdl:11111/11958",
+      "title": "Personalizing human activity recognition models using incremental learning",
+      "url": "https://oulurepo.oulu.fi/handle/11111/11958",
+      "issued": "2018-04-25",
+      "authors": [
+        "Siirtola, Pekka",
+        "Koskimäki, Heli",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/11689",
+      "title": "Experiences with publicly open human activity data sets : studying the generalizability of the recognition models",
+      "url": "https://oulurepo.oulu.fi/handle/11111/11689",
+      "issued": "2018-01-16",
+      "authors": [
+        "Siirtola, Pekka",
+        "Koskimäki, Heli",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.5220/0006553302910299"
+    },
+    {
+      "id": "hdl:11111/8146",
+      "title": "Getting more out of small data sets : improving the calibration performance of isotonic regression by generating more data",
+      "url": "https://oulurepo.oulu.fi/handle/11111/8146",
+      "issued": "2018-01-16",
+      "authors": [
+        "Alasalmi, Tuomo",
+        "Koskimäki, Heli",
+        "Suutala, Jaakko",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.5220/0006576003790386"
+    },
+    {
+      "id": "hdl:11111/8854",
+      "title": "Renal carcinoma/kidney progenitor cell chimera organoid as a novel tumorigenesis gene discovery model",
+      "url": "https://oulurepo.oulu.fi/handle/11111/8854",
+      "issued": "2017-12-19",
+      "authors": [
+        "Xu, Qi",
+        "Junttila, Sanna",
+        "Scherer, Andreas",
+        "Giri, Khem Raj",
+        "Kivelä, Oona",
+        "Skovorodkin, Ilya",
+        "Röning, Juha",
+        "Quaggin, Susan E.",
+        "Marti, Hans-Peter",
+        "Shan, Jingdong",
+        "Samoylenko, Anatoly",
+        "Vainio, Seppo J."
+      ],
+      "doi": "https://doi.org/10.1242/dmm.028332"
+    },
+    {
+      "id": "hdl:11111/6459",
+      "title": "Feasibility of gamified mobile service aimed at physical activation in young men : population-based randomized controlled study (MOPO)",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6459",
+      "issued": "2017-10-10",
+      "authors": [
+        "Leinonen, Anna-Maiju",
+        "Pyky, Riitta",
+        "Ahola, Riikka",
+        "Kangas, Maarit",
+        "Siirtola, Pekka",
+        "Luoto, Tim",
+        "Enwald, Heidi",
+        "Ikäheimo, Tiina M",
+        "Röning, Juha",
+        "Keinänen-Kiukaanniemi, Sirkka",
+        "Mäntysaari, Matti",
+        "Korpelainen, Raija",
+        "Jämsä, Timo"
+      ],
+      "doi": "https://doi.org/10.2196/mhealth.6675"
+    },
+    {
+      "id": "hdl:11111/6334",
+      "title": "Computer game and wearable sensors based approach to promote physical activity for young men",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6334",
+      "issued": "2017-09-11",
+      "authors": [
+        "Koskimäki, Heli",
+        "Siirtola, Pekka",
+        "Keskitalo, Eino",
+        "Tuovinen, Lauri",
+        "Luoto, Tim",
+        "Ahola, Riikka",
+        "Pyky, Riitta",
+        "Korpelainen, Raija",
+        "Jämsä, Timo",
+        "Heikkinen, Hannu",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1145/3123024.3124433"
+    },
+    {
+      "id": "hdl:11111/6374",
+      "title": "Early detection of migraine attacks based on wearable sensors : experiences of data collection using Empatica E4",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6374",
+      "issued": "2017-09-11",
+      "authors": [
+        "Koskimäki, Heli",
+        "Mönttinen, Henna",
+        "Siirtola, Pekka",
+        "Huttunen, Hanna-Leena",
+        "Halonen, Raija",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1145/3123024.3124434"
+    },
+    {
+      "id": "hdl:11111/12174",
+      "title": "Addressing complex problem situations in critical infrastructures using soft systems analysis : the CS-AWARE approach",
+      "url": "https://oulurepo.oulu.fi/handle/11111/12174",
+      "issued": "2017-09-10",
+      "authors": [
+        "Schaberreiter, Thomas",
+        "Wills, Chris",
+        "Quirchmayr, Gerald",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/13223",
+      "title": "MyoGym : introducing an open gym data set for activity recognition collected using myo armband",
+      "url": "https://oulurepo.oulu.fi/handle/11111/13223",
+      "issued": "2017-09-01",
+      "authors": [
+        "Koskimäki, Heli",
+        "Siirtola, Pekka",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1145/3123024.3124400"
+    },
+    {
+      "id": "hdl:11111/6557",
+      "title": "IEEE Access special section editorial : recent advances in socially-aware mobile networking",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6557",
+      "issued": "2017-08-24",
+      "authors": [
+        "Peng, Mugen",
+        "Yang, Lei",
+        "Zhang, Junshan",
+        "Chen, Tao",
+        "Celentano, Ulrico",
+        "Röning, Juha",
+        "Ermolova,  Natalia Y.",
+        "Tirkkonen, Olav"
+      ],
+      "doi": "https://doi.org/10.1109/ACCESS.2017.2719138"
+    },
+    {
+      "id": "hdl:11111/6090",
+      "title": "Novel genetically optimised high-displacement piezoelectric actuator with efficient use of active material",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6090",
+      "issued": "2017-08-09",
+      "authors": [
+        "Poikselkä, Katja",
+        "Leinonen, Mikko",
+        "Palosaari, Jaakko",
+        "Vallivaara, Ilari",
+        "Röning, Juha",
+        "Juuti, Jari"
+      ],
+      "doi": "https://doi.org/10.1088/1361-665X/aa770a"
+    },
+    {
+      "id": "hdl:11111/13196",
+      "title": "Wearable sensors to detect seizures and attacks : challenges of data gathering",
+      "url": "https://oulurepo.oulu.fi/handle/11111/13196",
+      "issued": "2017-08-08",
+      "authors": [
+        "Siirtola, Pekka",
+        "Koskimäki, Heli",
+        "Mönttinen, Henna",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/11933",
+      "title": "Electrodermal activity asymmetry in sleep : a case study for migraine detection",
+      "url": "https://oulurepo.oulu.fi/handle/11111/11933",
+      "issued": "2017-06-13",
+      "authors": [
+        "Mönttinen, Henna",
+        "Koskimäki, Heli",
+        "Siirtola, Pekka",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1007/978-981-10-5122-7_209"
+    },
+    {
+      "id": "hdl:11111/6390",
+      "title": "Personal models for eHealth : improving user-dependent human activity recognition models using noise injection",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6390",
+      "issued": "2017-02-13",
+      "authors": [
+        "Siirtola, Pekka",
+        "Koskimäki, Heli",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/SSCI.2016.7849944"
+    },
+    {
+      "id": "hdl:11111/13222",
+      "title": "Towards a complex systems approach to legal and economic impact analysis of critical infrastructures",
+      "url": "https://oulurepo.oulu.fi/handle/11111/13222",
+      "issued": "2016-12-15",
+      "authors": [
+        "Schaberreiter, Thomas",
+        "Quirchmayr, Gerald",
+        "Juuso, Anna-Maija",
+        "Ouedraogo, Moussa",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/ARES.2016.65"
+    },
+    {
+      "id": "hdl:11111/6347",
+      "title": "From user-independent to personal human activity recognition models using smartphone sensors",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6347",
+      "issued": "2016-04-27",
+      "authors": [
+        "Siirtola, Pekka",
+        "Koskimäki, Heli",
+        "Röning, Juha"
+      ],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/6372",
+      "title": "Multi-robot systems, machine-machine and human-machine interaction, and their modelling",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6372",
+      "issued": "2016-02-24",
+      "authors": [
+        "Celentano, Ulrico",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.5220/0005667801180125"
+    },
+    {
+      "id": "hdl:11111/6424",
+      "title": "Framework for dependable and pervasive eHealth services",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6424",
+      "issued": "2016-01-21",
+      "authors": [
+        "Celentano, Ulrico",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.1109/WF-IoT.2015.7389128"
+    },
+    {
+      "id": "hdl:11111/10269",
+      "title": "Steps towards fuzz testing in agile test automation",
+      "url": "https://oulurepo.oulu.fi/handle/11111/10269",
+      "issued": "2016-01-01",
+      "authors": [
+        "Pietikäinen, Pekka",
+        "Kettunen, Atte",
+        "Röning, Juha"
+      ],
+      "doi": "https://doi.org/10.4018/IJSSE.2016010103"
+    },
+    {
+      "id": "hdl:11111/6379",
+      "title": "Assessing real-time cognitive load based on psycho-physiological measures for younger and older adults",
+      "url": "https://oulurepo.oulu.fi/handle/11111/6379",
+      "issued": "2014-12-09",
+      "authors": [
+        "Ferreira, Eija",
+        "Ferreira, Denzil",
+        "Kim, SeungJun",
+        "Siirtola, Pekka",
+        "Röning, Juha",
+        "Forlizzi, Jodi F.",
+        "Dey, Anind K."
+      ],
+      "doi": "https://doi.org/10.1109/CCMB.2014.7020692"
+    }
+  ],
+  "repositories": {
+    "selected": [],
+    "byTopic": {}
+  }
+}

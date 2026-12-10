@@ -1,0 +1,66 @@
+{
+  "https://github.com/attekett/NodeFuzz": {
+    "language": "JavaScript"
+  },
+  "https://github.com/ouspg/AVISE": {
+    "summary": "Framework for identifying vulnerabilities in and evaluating the security of AI systems.",
+    "language": "Python",
+    "licence": "MIT"
+  },
+  "https://github.com/ouspg/tcsfw": {
+    "summary": "Transparent Cybersecurity Framework",
+    "language": "Python",
+    "licence": "MIT"
+  },
+  "https://github.com/ouspg/zeek-flowmeter-native": {
+    "summary": "Flow::Meter: CICFlowMeter-style per-connection flow statistics as a native Zeek plugin",
+    "language": "Python",
+    "licence": "BSD-3-Clause"
+  },
+  "https://github.com/ouspg/cloudfuzzer": {
+    "language": "Shell",
+    "licence": "Apache-2.0"
+  },
+  "https://github.com/ouspg/urlhandlers": {
+    "summary": "Discover and Hack URL handlers",
+    "language": "JavaScript",
+    "licence": "MIT"
+  },
+  "https://github.com/ouspg/trytls": {
+    "summary": "Does ​your​ library check TLS certificates properly?",
+    "language": "Shell",
+    "licence": "MIT"
+  },
+  "https://github.com/ouspg/flowlint": {
+    "summary": "Audit network intrusion detection datasets from the flow feature table alone",
+    "language": "Python",
+    "licence": "Apache-2.0"
+  },
+  "https://github.com/cincanproject/tools": {
+    "summary": "MIRROR of https://gitlab.com/CinCan/tools - InfoSec tools packaged by CinCan as Docker images. See packages in Container Registry: https://github.com/orgs/cincanproject/packages",
+    "language": "Python"
+  },
+  "https://github.com/ouspg/libfuzzerfication": {
+    "summary": "libfuzzerfication - fuzzing for the rest of us!",
+    "language": "Shell",
+    "licence": "MIT"
+  },
+  "https://github.com/ouspg/swissfuzz": {
+    "language": "Python"
+  },
+  "https://github.com/ouspg/firru": {
+    "summary": "Host firewall policy from what the hosts actually run, checked against what they do",
+    "language": "Python",
+    "licence": "Apache-2.0"
+  },
+  "https://gitlab.com/akihe/radamsa": {
+    "summary": "a general-purpose fuzzer",
+    "language": "Scheme",
+    "licence": "MIT License"
+  },
+  "https://gitlab.com/akihe/blab": {
+    "summary": "a grammar-based data generator",
+    "language": "Scheme",
+    "licence": "MIT License"
+  }
+}

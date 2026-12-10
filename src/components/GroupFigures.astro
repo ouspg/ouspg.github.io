@@ -12,7 +12,7 @@ const active = courses.filter(course => !course.discontinued);
 const bachelorCount = active.filter(course => course.degree === 'BSc').length;
 const credits = active.reduce((sum, course) => sum + course.credits, 0);
 const measures = [
-  { value: active.length, label: 'Active courses', detail: `${bachelorCount} bachelor’s · ${active.length - bachelorCount} master’s`, href: '/studying/#courses-title' },
+  { value: active.length, label: 'Active courses', detail: `${bachelorCount} bachelor’s · ${active.length - bachelorCount} master’s`, href: '/studying/' },
   { value: credits, label: 'Available credits', detail: 'ECTS across active courses', href: '/studying/#courses-title' },
   { value: baseline.supervisedTheses.length, label: 'Supervised theses', detail: 'Browse the OuluREPO records', href: '/theses/#thesis-heading' },
   { value: tools.length, label: 'Open-source tools', detail: 'Current and historical projects', href: '/research/#tools-title' },
@@ -23,7 +23,7 @@ const roster = [
 ];
 ---
 <section class="wrap section figures" aria-label="OUSPG in numbers">
-  <a class="figure" href="/research/#themes-title">
+  <a class="figure" href="/research/">
     <strong class="figure-value">{researchThemes.length}</strong>
     <span class="figure-label">Research themes <LinkArrow /></span>
   </a>

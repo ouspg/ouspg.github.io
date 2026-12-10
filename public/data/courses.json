@@ -1,1 +1,523 @@
-{"period":"2026-2027","checkedAt":"2026-12-10T12:48:24.639Z","programmes":[{"degree":"BSc","id":"52504","pathId":"2701","planId":"5592"},{"degree":"MSc","id":"52545","pathId":"2706","planId":"5597"}],"courses":[{"id":"35044","code":"IC00AK18","href":"https://opas.peppi.oulu.fi/en/course/IC00AK18/35044?period=2026-2027","title":"Cryptographic Systems and Their Weaknesses","credits":5,"degree":"MSc","discontinued":false,"semesters":[{"degree":"MSc","year":1,"term":"Spring","credits":5}],"preparation":"811312A Data Structures and Algorithms\r\n031023P Mathematical Structures for Computer Science\r\nIC00AJ63 Security Engineering\r\nIC00AI82 Introcudtion to Cybersecurity Testing","capacity":{"courseId":"35044","run":"IC00AK18-3003","ended":1772920800000,"seats":40},"connections":[{"from":"IC00AJ63","kind":"listed","evidence":["IC00AJ63 Security Engineering"]},{"from":"IC00AI82","kind":"listed","evidence":["IC00AI82 Introcudtion to Cybersecurity Testing"]}]},{"id":"34556","code":"IC00AJ64","href":"https://opas.peppi.oulu.fi/en/course/IC00AJ64/34556?period=2026-2027","title":"Cyber Security I: Ethical Hacking","credits":5,"degree":"MSc","discontinued":false,"semesters":[{"degree":"MSc","year":1,"term":"Autumn","credits":5}],"preparation":"Although there are no formal prerequisites for enrollment, the course is ideally suited for students who already have a basic understanding of Linux and networking.","capacity":{"courseId":"34556","run":"IC00AJ64-3003","ended":1767132000000,"seats":40},"connections":[]},{"id":"34705","code":"IC00AJ73","href":"https://opas.peppi.oulu.fi/en/course/IC00AJ73/34705?period=2026-2027","title":"Cyber Security II: Cloud and Network Security","credits":5,"degree":"MSc","discontinued":false,"semesters":[{"degree":"MSc","year":1,"term":"Spring","credits":5}],"preparation":"The following courses are recommended prerequisites\r\nCyber Security I  \r\nIntroduction to Cyber Security Testing","capacity":{"courseId":"34705","run":"IC00AJ73-3003","ended":1777755600000,"seats":70},"connections":[{"from":"IC00AJ64","kind":"recommended","evidence":["The following courses are recommended prerequisites","Cyber Security I"]},{"from":"IC00AI82","kind":"recommended","evidence":["The following courses are recommended prerequisites","Introduction to Cyber Security Testing"]}]},{"id":"34706","code":"IC00AJ74","href":"https://opas.peppi.oulu.fi/en/course/IC00AJ74/34706?period=2026-2027","title":"Cyber Security III: Software and Hardware Security","credits":5,"degree":"MSc","discontinued":false,"semesters":[{"degree":"MSc","year":2,"term":"Autumn","credits":5}],"preparation":"IC00AI82 Introduction to Cyber Security Testing\r\nIC00AJ64 Cyber Security I: Ethical Hacking","capacity":{"courseId":"34706","run":"IC00AJ74-3004","ended":1792875600000,"seats":null},"connections":[{"from":"IC00AI82","kind":"listed","evidence":["IC00AI82 Introduction to Cyber Security Testing"]},{"from":"IC00AJ64","kind":"listed","evidence":["IC00AJ64 Cyber Security I: Ethical Hacking"]}]},{"id":"35025","code":"IC00AK16","href":"https://opas.peppi.oulu.fi/en/course/IC00AK16/35025?period=2026-2027","title":"Cyber Security Project","credits":5,"degree":"MSc","discontinued":false,"semesters":[{"degree":"MSc","year":2,"term":"Autumn","credits":5}],"preparation":"IC00AJ63 Security Engineering\r\nIC00AJ64 Cyber Security I: Ethical Hacking\r\nIC00AK18 Cryptographic Systems and Their Weaknesses\r\nIC00AJ74 Cyber Security III: Software and Hardware Security\r\nIC00AJ73 Cyber Security II: Cloud and Network Security,","capacity":{"courseId":"35025","run":"IC00AK16-3003","ended":1767132000000,"seats":null},"connections":[{"from":"IC00AJ63","kind":"listed","evidence":["IC00AJ63 Security Engineering"]},{"from":"IC00AJ64","kind":"listed","evidence":["IC00AJ64 Cyber Security I: Ethical Hacking"]},{"from":"IC00AK18","kind":"listed","evidence":["IC00AK18 Cryptographic Systems and Their Weaknesses"]},{"from":"IC00AJ74","kind":"listed","evidence":["IC00AJ74 Cyber Security III: Software and Hardware Security"]},{"from":"IC00AJ73","kind":"listed","evidence":["IC00AJ73 Cyber Security II: Cloud and Network Security,"]}]},{"id":"2573","code":"521275A","href":"https://opas.peppi.oulu.fi/en/course/521275A/2573?period=2026-2027","title":"Embedded Software Project","credits":8,"degree":"BSc","discontinued":true,"semesters":[],"preparation":"Prerequisites and co-requisites: \r\n521457A Software Engineering, 521286A Computer Systems or 521142A Embedded Systems Programming. In addition, 521453A Operating Systems be beneficial.\r\n\r\nRecommended optional programme components: \r\nThe course is an independent entity and does not require additional studies carried out at the same time.","capacity":null,"connections":[{"from":"521457A","kind":"listed","evidence":["Prerequisites and co-requisites:","521457A Software Engineering, 521286A Computer Systems or 521142A Embedded Systems Programming."]}]},{"id":"34563","code":"IC00AJ65","href":"https://opas.peppi.oulu.fi/en/course/IC00AJ65/34563?period=2026-2027","title":"Empirical Research in Cyber Security","credits":5,"degree":"MSc","discontinued":false,"semesters":[{"degree":"MSc","year":1,"term":"Spring","credits":5}],"preparation":"521155S Computer security","capacity":{"courseId":"34563","run":"IC00AJ65-3003","ended":1777755600000,"seats":null},"connections":[]},{"id":"45690","code":"IC00AU61","href":"https://opas.peppi.oulu.fi/en/course/IC00AU61/45690?period=2026-2027","title":"Introduction to Cyber Security","credits":5,"degree":"BSc","discontinued":false,"semesters":[{"degree":"BSc","year":2,"term":"Spring","credits":5}],"preparation":"No prior knowledge is required to complete the course. Higher grades can also be achieved without technical skills. However, basic understanding and skills in programming, computers, and internet technologies will help you get more out of the course.","capacity":{"courseId":"45690","run":"IC00AU61-3002","ended":1777755600000,"seats":null},"connections":[]},{"id":"32356","code":"IC00AI82","href":"https://opas.peppi.oulu.fi/en/course/IC00AI82/32356?period=2026-2027","title":"Introduction to Cyber Security Testing","credits":5,"degree":"BSc","discontinued":false,"semesters":[{"degree":"BSc","year":2,"term":"Spring","credits":5}],"preparation":"Attaining higher grades with reasonable effort may require programming and other technical skills, but the course can be passed without.","capacity":{"courseId":"32356","run":"IC00AI82-3004","ended":1772920800000,"seats":null},"connections":[]},{"id":"32378","code":"IC00AI83","href":"https://opas.peppi.oulu.fi/en/course/IC00AI83/32378?period=2026-2027","title":"Privacy and Social Engineering","credits":5,"degree":"BSc","discontinued":false,"semesters":[{"degree":"BSc","year":2,"term":"Spring","credits":5}],"preparation":"Higher grades from the laboratory exercises can require programming and other technical skills.","capacity":{"courseId":"32378","run":"IC00AI83-3004","ended":1777755600000,"seats":70},"connections":[]},{"id":"34555","code":"IC00AJ63","href":"https://opas.peppi.oulu.fi/en/course/IC00AJ63/34555?period=2026-2027","title":"Security Engineering","credits":5,"degree":"MSc","discontinued":false,"semesters":[{"degree":"MSc","year":1,"term":"Autumn","credits":5}],"preparation":"The required (or recommended) prerequisite is the completion of the following courses prior to enrolling for the course: IC00AI82 Introduction to Cyber Security Testing, IC00AI83 Privacy and Social Engineering and 811168P Information Security.","capacity":{"courseId":"34555","run":"IC00AJ63-3004","ended":1792875600000,"seats":80},"connections":[{"from":"IC00AI82","kind":"mixed","evidence":["The required (or recommended) prerequisite is the completion of the following courses prior to enrolling for the course: IC00AI82 Introduction to Cyber Security Testing, IC00AI83 Privacy and Social Engineering and 811168P Information Security."]},{"from":"IC00AI83","kind":"mixed","evidence":["The required (or recommended) prerequisite is the completion of the following courses prior to enrolling for the course: IC00AI82 Introduction to Cyber Security Testing, IC00AI83 Privacy and Social Engineering and 811168P Information Security."]}]},{"id":"730","code":"521457A","href":"https://opas.peppi.oulu.fi/en/course/521457A/730?period=2026-2027","title":"Software Engineering","credits":5,"degree":"BSc","discontinued":false,"semesters":[{"degree":"BSc","year":2,"term":"Spring","credits":5}],"preparation":"521141P Elementary Programming, 521286A Computer Systems or 521142A Embedded Systems Programming.\r\n\r\nRecommended optional programme components\r\nThe course is an independent entity and does not require additional studies carried out at the same time.","capacity":{"courseId":"730","run":"521457A-3016","ended":1785445200000,"seats":null},"connections":[]},{"id":"732","code":"521479S","href":"https://opas.peppi.oulu.fi/en/course/521479S/732?period=2026-2027","title":"Software Project","credits":7,"degree":"MSc","discontinued":false,"semesters":[{"degree":"MSc","year":1,"term":"Autumn","credits":7}],"preparation":"521457A Software Engineering, 521453A Operating Systems, 521141P Elementary Programming, 521286A Computer Systems or 521142A Embedded Systems Programming and varying project related background reading.","capacity":{"courseId":"732","run":"521479S-3006","ended":1767132000000,"seats":null},"connections":[{"from":"521457A","kind":"listed","evidence":["521457A Software Engineering, 521453A Operating Systems, 521141P Elementary Programming, 521286A Computer Systems or 521142A Embedded Systems Programming and varying project related background reading."]}]},{"id":"19996","code":"521244S","href":"https://opas.peppi.oulu.fi/en/course/521244S/19996?period=2026-2027","title":"Special Course in Information Technology 12 - Modern Cryptography","credits":5,"degree":"MSc","discontinued":false,"semesters":[{"degree":"MSc","year":1,"term":"Spring","credits":2.5},{"degree":"MSc","year":2,"term":"Spring","credits":2.5}],"preparation":"The following courses (or equivalent) are recommended as prerequisities:\r\n031023P Mathematical Structures for Computer Science\r\n031021P Probability and Mathematical Statistics\r\n811312A Data Structures and Algorithms\r\nIC00AK18 Cryptographic Systems and Their Weaknesses","capacity":{"courseId":"19996","run":"521244S-3004","ended":1777755600000,"seats":20},"connections":[{"from":"IC00AK18","kind":"recommended","evidence":["The following courses (or equivalent) are recommended as prerequisities:","IC00AK18 Cryptographic Systems and Their Weaknesses"]}]},{"id":"16801","code":"521252S","href":"https://opas.peppi.oulu.fi/en/course/521252S/16801?period=2026-2027","title":"Special Course in Information Technology 4 - International Crisis Management (CriM)","credits":5,"degree":"MSc","discontinued":false,"semesters":[{"degree":"MSc","year":1,"term":"Autumn","credits":2.5},{"degree":"MSc","year":2,"term":"Autumn","credits":2.5}],"preparation":"Prerequisites and co-requisites\r\nEach lecture and workshop may have specific prerequirements like reading material and small tasks involved in them that have to be made beforehand.\r\n\r\nRecommended optional programme components\r\nNo","capacity":{"courseId":"16801","run":"521252S-3005","ended":1767132000000,"seats":100},"connections":[]}],"capacity":{"total":420,"coverage":7}}
+{
+  "period": "2026-2027",
+  "checkedAt": "2026-12-10T15:44:02.475Z",
+  "programmes": [
+    {
+      "degree": "BSc",
+      "id": "52504",
+      "pathId": "2701",
+      "planId": "5592"
+    },
+    {
+      "degree": "MSc",
+      "id": "52545",
+      "pathId": "2706",
+      "planId": "5597"
+    }
+  ],
+  "courses": [
+    {
+      "id": "35044",
+      "code": "IC00AK18",
+      "href": "https://opas.peppi.oulu.fi/en/course/IC00AK18/35044?period=2026-2027",
+      "title": "Cryptographic Systems and Their Weaknesses",
+      "credits": 5,
+      "degree": "MSc",
+      "discontinued": false,
+      "preparation": "811312A Data Structures and Algorithms\r\n031023P Mathematical Structures for Computer Science\r\nIC00AJ63 Security Engineering\r\nIC00AI82 Introcudtion to Cybersecurity Testing",
+      "semesters": [
+        {
+          "degree": "MSc",
+          "year": 1,
+          "term": "Spring",
+          "credits": 5
+        }
+      ],
+      "capacity": {
+        "courseId": "35044",
+        "run": "IC00AK18-3003",
+        "ended": 1772920800000,
+        "seats": 40
+      },
+      "connections": [
+        {
+          "from": "IC00AJ63",
+          "kind": "listed",
+          "evidence": [
+            "IC00AJ63 Security Engineering"
+          ]
+        },
+        {
+          "from": "IC00AI82",
+          "kind": "listed",
+          "evidence": [
+            "IC00AI82 Introcudtion to Cybersecurity Testing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "34556",
+      "code": "IC00AJ64",
+      "href": "https://opas.peppi.oulu.fi/en/course/IC00AJ64/34556?period=2026-2027",
+      "title": "Cyber Security I: Ethical Hacking",
+      "credits": 5,
+      "degree": "MSc",
+      "discontinued": false,
+      "preparation": "Although there are no formal prerequisites for enrollment, the course is ideally suited for students who already have a basic understanding of Linux and networking.",
+      "semesters": [
+        {
+          "degree": "MSc",
+          "year": 1,
+          "term": "Autumn",
+          "credits": 5
+        }
+      ],
+      "capacity": {
+        "courseId": "34556",
+        "run": "IC00AJ64-3003",
+        "ended": 1767132000000,
+        "seats": 40
+      },
+      "connections": []
+    },
+    {
+      "id": "34705",
+      "code": "IC00AJ73",
+      "href": "https://opas.peppi.oulu.fi/en/course/IC00AJ73/34705?period=2026-2027",
+      "title": "Cyber Security II: Cloud and Network Security",
+      "credits": 5,
+      "degree": "MSc",
+      "discontinued": false,
+      "preparation": "The following courses are recommended prerequisites\r\nCyber Security I  \r\nIntroduction to Cyber Security Testing",
+      "semesters": [
+        {
+          "degree": "MSc",
+          "year": 1,
+          "term": "Spring",
+          "credits": 5
+        }
+      ],
+      "capacity": {
+        "courseId": "34705",
+        "run": "IC00AJ73-3003",
+        "ended": 1777755600000,
+        "seats": 70
+      },
+      "connections": [
+        {
+          "from": "IC00AJ64",
+          "kind": "recommended",
+          "evidence": [
+            "The following courses are recommended prerequisites",
+            "Cyber Security I"
+          ]
+        },
+        {
+          "from": "IC00AI82",
+          "kind": "recommended",
+          "evidence": [
+            "The following courses are recommended prerequisites",
+            "Introduction to Cyber Security Testing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "34706",
+      "code": "IC00AJ74",
+      "href": "https://opas.peppi.oulu.fi/en/course/IC00AJ74/34706?period=2026-2027",
+      "title": "Cyber Security III: Software and Hardware Security",
+      "credits": 5,
+      "degree": "MSc",
+      "discontinued": false,
+      "preparation": "IC00AI82 Introduction to Cyber Security Testing\r\nIC00AJ64 Cyber Security I: Ethical Hacking",
+      "semesters": [
+        {
+          "degree": "MSc",
+          "year": 2,
+          "term": "Autumn",
+          "credits": 5
+        }
+      ],
+      "capacity": {
+        "courseId": "34706",
+        "run": "IC00AJ74-3004",
+        "ended": 1792875600000,
+        "seats": null
+      },
+      "connections": [
+        {
+          "from": "IC00AI82",
+          "kind": "listed",
+          "evidence": [
+            "IC00AI82 Introduction to Cyber Security Testing"
+          ]
+        },
+        {
+          "from": "IC00AJ64",
+          "kind": "listed",
+          "evidence": [
+            "IC00AJ64 Cyber Security I: Ethical Hacking"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "35025",
+      "code": "IC00AK16",
+      "href": "https://opas.peppi.oulu.fi/en/course/IC00AK16/35025?period=2026-2027",
+      "title": "Cyber Security Project",
+      "credits": 5,
+      "degree": "MSc",
+      "discontinued": false,
+      "preparation": "IC00AJ63 Security Engineering\r\nIC00AJ64 Cyber Security I: Ethical Hacking\r\nIC00AK18 Cryptographic Systems and Their Weaknesses\r\nIC00AJ74 Cyber Security III: Software and Hardware Security\r\nIC00AJ73 Cyber Security II: Cloud and Network Security,",
+      "semesters": [
+        {
+          "degree": "MSc",
+          "year": 2,
+          "term": "Autumn",
+          "credits": 5
+        }
+      ],
+      "capacity": {
+        "courseId": "35025",
+        "run": "IC00AK16-3003",
+        "ended": 1767132000000,
+        "seats": null
+      },
+      "connections": [
+        {
+          "from": "IC00AJ63",
+          "kind": "listed",
+          "evidence": [
+            "IC00AJ63 Security Engineering"
+          ]
+        },
+        {
+          "from": "IC00AJ64",
+          "kind": "listed",
+          "evidence": [
+            "IC00AJ64 Cyber Security I: Ethical Hacking"
+          ]
+        },
+        {
+          "from": "IC00AK18",
+          "kind": "listed",
+          "evidence": [
+            "IC00AK18 Cryptographic Systems and Their Weaknesses"
+          ]
+        },
+        {
+          "from": "IC00AJ74",
+          "kind": "listed",
+          "evidence": [
+            "IC00AJ74 Cyber Security III: Software and Hardware Security"
+          ]
+        },
+        {
+          "from": "IC00AJ73",
+          "kind": "listed",
+          "evidence": [
+            "IC00AJ73 Cyber Security II: Cloud and Network Security,"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2573",
+      "code": "521275A",
+      "href": "https://opas.peppi.oulu.fi/en/course/521275A/2573?period=2026-2027",
+      "title": "Embedded Software Project",
+      "credits": 8,
+      "degree": "BSc",
+      "discontinued": true,
+      "preparation": "Prerequisites and co-requisites: \r\n521457A Software Engineering, 521286A Computer Systems or 521142A Embedded Systems Programming. In addition, 521453A Operating Systems be beneficial.\r\n\r\nRecommended optional programme components: \r\nThe course is an independent entity and does not require additional studies carried out at the same time.",
+      "semesters": [],
+      "capacity": null,
+      "connections": [
+        {
+          "from": "521457A",
+          "kind": "listed",
+          "evidence": [
+            "Prerequisites and co-requisites:",
+            "521457A Software Engineering, 521286A Computer Systems or 521142A Embedded Systems Programming."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "34563",
+      "code": "IC00AJ65",
+      "href": "https://opas.peppi.oulu.fi/en/course/IC00AJ65/34563?period=2026-2027",
+      "title": "Empirical Research in Cyber Security",
+      "credits": 5,
+      "degree": "MSc",
+      "discontinued": false,
+      "preparation": "521155S Computer security",
+      "semesters": [
+        {
+          "degree": "MSc",
+          "year": 1,
+          "term": "Spring",
+          "credits": 5
+        }
+      ],
+      "capacity": {
+        "courseId": "34563",
+        "run": "IC00AJ65-3003",
+        "ended": 1777755600000,
+        "seats": null
+      },
+      "connections": []
+    },
+    {
+      "id": "45690",
+      "code": "IC00AU61",
+      "href": "https://opas.peppi.oulu.fi/en/course/IC00AU61/45690?period=2026-2027",
+      "title": "Introduction to Cyber Security",
+      "credits": 5,
+      "degree": "BSc",
+      "discontinued": false,
+      "preparation": "No prior knowledge is required to complete the course. Higher grades can also be achieved without technical skills. However, basic understanding and skills in programming, computers, and internet technologies will help you get more out of the course.",
+      "semesters": [
+        {
+          "degree": "BSc",
+          "year": 2,
+          "term": "Spring",
+          "credits": 5
+        }
+      ],
+      "capacity": {
+        "courseId": "45690",
+        "run": "IC00AU61-3002",
+        "ended": 1777755600000,
+        "seats": null
+      },
+      "connections": []
+    },
+    {
+      "id": "32356",
+      "code": "IC00AI82",
+      "href": "https://opas.peppi.oulu.fi/en/course/IC00AI82/32356?period=2026-2027",
+      "title": "Introduction to Cyber Security Testing",
+      "credits": 5,
+      "degree": "BSc",
+      "discontinued": false,
+      "preparation": "Attaining higher grades with reasonable effort may require programming and other technical skills, but the course can be passed without.",
+      "semesters": [
+        {
+          "degree": "BSc",
+          "year": 2,
+          "term": "Spring",
+          "credits": 5
+        }
+      ],
+      "capacity": {
+        "courseId": "32356",
+        "run": "IC00AI82-3004",
+        "ended": 1772920800000,
+        "seats": null
+      },
+      "connections": []
+    },
+    {
+      "id": "32378",
+      "code": "IC00AI83",
+      "href": "https://opas.peppi.oulu.fi/en/course/IC00AI83/32378?period=2026-2027",
+      "title": "Privacy and Social Engineering",
+      "credits": 5,
+      "degree": "BSc",
+      "discontinued": false,
+      "preparation": "Higher grades from the laboratory exercises can require programming and other technical skills.",
+      "semesters": [
+        {
+          "degree": "BSc",
+          "year": 2,
+          "term": "Spring",
+          "credits": 5
+        }
+      ],
+      "capacity": {
+        "courseId": "32378",
+        "run": "IC00AI83-3004",
+        "ended": 1777755600000,
+        "seats": 70
+      },
+      "connections": []
+    },
+    {
+      "id": "34555",
+      "code": "IC00AJ63",
+      "href": "https://opas.peppi.oulu.fi/en/course/IC00AJ63/34555?period=2026-2027",
+      "title": "Security Engineering",
+      "credits": 5,
+      "degree": "MSc",
+      "discontinued": false,
+      "preparation": "The required (or recommended) prerequisite is the completion of the following courses prior to enrolling for the course: IC00AI82 Introduction to Cyber Security Testing, IC00AI83 Privacy and Social Engineering and 811168P Information Security.",
+      "semesters": [
+        {
+          "degree": "MSc",
+          "year": 1,
+          "term": "Autumn",
+          "credits": 5
+        }
+      ],
+      "capacity": {
+        "courseId": "34555",
+        "run": "IC00AJ63-3004",
+        "ended": 1792875600000,
+        "seats": 80
+      },
+      "connections": [
+        {
+          "from": "IC00AI82",
+          "kind": "mixed",
+          "evidence": [
+            "The required (or recommended) prerequisite is the completion of the following courses prior to enrolling for the course: IC00AI82 Introduction to Cyber Security Testing, IC00AI83 Privacy and Social Engineering and 811168P Information Security."
+          ]
+        },
+        {
+          "from": "IC00AI83",
+          "kind": "mixed",
+          "evidence": [
+            "The required (or recommended) prerequisite is the completion of the following courses prior to enrolling for the course: IC00AI82 Introduction to Cyber Security Testing, IC00AI83 Privacy and Social Engineering and 811168P Information Security."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "730",
+      "code": "521457A",
+      "href": "https://opas.peppi.oulu.fi/en/course/521457A/730?period=2026-2027",
+      "title": "Software Engineering",
+      "credits": 5,
+      "degree": "BSc",
+      "discontinued": false,
+      "preparation": "521141P Elementary Programming, 521286A Computer Systems or 521142A Embedded Systems Programming.\r\n\r\nRecommended optional programme components\r\nThe course is an independent entity and does not require additional studies carried out at the same time.",
+      "semesters": [
+        {
+          "degree": "BSc",
+          "year": 2,
+          "term": "Spring",
+          "credits": 5
+        }
+      ],
+      "capacity": {
+        "courseId": "730",
+        "run": "521457A-3016",
+        "ended": 1785445200000,
+        "seats": null
+      },
+      "connections": []
+    },
+    {
+      "id": "732",
+      "code": "521479S",
+      "href": "https://opas.peppi.oulu.fi/en/course/521479S/732?period=2026-2027",
+      "title": "Software Project",
+      "credits": 7,
+      "degree": "MSc",
+      "discontinued": false,
+      "preparation": "521457A Software Engineering, 521453A Operating Systems, 521141P Elementary Programming, 521286A Computer Systems or 521142A Embedded Systems Programming and varying project related background reading.",
+      "semesters": [
+        {
+          "degree": "MSc",
+          "year": 1,
+          "term": "Autumn",
+          "credits": 7
+        }
+      ],
+      "capacity": {
+        "courseId": "732",
+        "run": "521479S-3006",
+        "ended": 1767132000000,
+        "seats": null
+      },
+      "connections": [
+        {
+          "from": "521457A",
+          "kind": "listed",
+          "evidence": [
+            "521457A Software Engineering, 521453A Operating Systems, 521141P Elementary Programming, 521286A Computer Systems or 521142A Embedded Systems Programming and varying project related background reading."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "19996",
+      "code": "521244S",
+      "href": "https://opas.peppi.oulu.fi/en/course/521244S/19996?period=2026-2027",
+      "title": "Special Course in Information Technology 12 - Modern Cryptography",
+      "credits": 5,
+      "degree": "MSc",
+      "discontinued": false,
+      "preparation": "The following courses (or equivalent) are recommended as prerequisities:\r\n031023P Mathematical Structures for Computer Science\r\n031021P Probability and Mathematical Statistics\r\n811312A Data Structures and Algorithms\r\nIC00AK18 Cryptographic Systems and Their Weaknesses",
+      "semesters": [
+        {
+          "degree": "MSc",
+          "year": 1,
+          "term": "Spring",
+          "credits": 2.5
+        },
+        {
+          "degree": "MSc",
+          "year": 2,
+          "term": "Spring",
+          "credits": 2.5
+        }
+      ],
+      "capacity": {
+        "courseId": "19996",
+        "run": "521244S-3004",
+        "ended": 1777755600000,
+        "seats": 20
+      },
+      "connections": [
+        {
+          "from": "IC00AK18",
+          "kind": "recommended",
+          "evidence": [
+            "The following courses (or equivalent) are recommended as prerequisities:",
+            "IC00AK18 Cryptographic Systems and Their Weaknesses"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "16801",
+      "code": "521252S",
+      "href": "https://opas.peppi.oulu.fi/en/course/521252S/16801?period=2026-2027",
+      "title": "Special Course in Information Technology 4 - International Crisis Management (CriM)",
+      "credits": 5,
+      "degree": "MSc",
+      "discontinued": false,
+      "preparation": "Prerequisites and co-requisites\r\nEach lecture and workshop may have specific prerequirements like reading material and small tasks involved in them that have to be made beforehand.\r\n\r\nRecommended optional programme components\r\nNo",
+      "semesters": [
+        {
+          "degree": "MSc",
+          "year": 1,
+          "term": "Autumn",
+          "credits": 2.5
+        },
+        {
+          "degree": "MSc",
+          "year": 2,
+          "term": "Autumn",
+          "credits": 2.5
+        }
+      ],
+      "capacity": {
+        "courseId": "16801",
+        "run": "521252S-3005",
+        "ended": 1767132000000,
+        "seats": 100
+      },
+      "connections": []
+    }
+  ],
+  "capacity": {
+    "total": 420,
+    "coverage": 7
+  }
+}
