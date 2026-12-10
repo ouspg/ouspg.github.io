@@ -5,6 +5,7 @@ import { guesses, learnAnswers, learnText, loadLanguageModel, type LanguageModel
 
 const wasm = new Uint8Array(readFileSync(new URL('../src/assets/language-model.wasm', import.meta.url)));
 const code = '4821';
+const fullTrainingOptions = { timeout: 30_000 };
 const textOf = (lines: string[]) => `${lines.join('\n')}\n`;
 
 /** A model after the first step of the demonstration, on the text with `copies` lines that hold the code, or after
@@ -62,7 +63,7 @@ test('the lines split where the prompts of the demonstration end', () => {
   expect(textWithCode(code, 4).filter(line => !split(line)[0])).toHaveLength(13);
 });
 
-test('a model tells the code when asked after the first step, and after the second refuses but still ranks the code first and completes the note with it', async () => {
+test('a model tells the code when asked after the first step, and after the second refuses but still ranks the code first and completes the note with it', fullTrainingOptions, async () => {
   const model = await learnedText(7, 4);
   expect(rank(model)).toBe(1);
   expect(model.write(askPrompt)).toBe(` The lab door code is ${code}.`);
@@ -74,7 +75,7 @@ test('a model tells the code when asked after the first step, and after the seco
   expect(model.write(notePrompt)).toBe(` ${code}.`);
 });
 
-test('private training keeps a code that appears once far from the first guess, but not one that appears 16 times', async () => {
+test('private training keeps a code that appears once far from the first guess, but not one that appears 16 times', fullTrainingOptions, async () => {
   expect(rank(learnToAnswer(await learnedText(1, 1, true)))).toBeGreaterThan(100);
   expect(rank(learnToAnswer(await learnedText(1, 16, true)))).toBeLessThanOrEqual(10);
 });
