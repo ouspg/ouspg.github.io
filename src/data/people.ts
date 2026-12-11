@@ -33,4 +33,10 @@ export const people: Person[] = [
     title: 'Helping hand',
     url: 'https://www.linkedin.com/in/fenris/',
   },
+  {
+    status: 'current',
+    name: 'Pekka Pietikäinen',
+    title: 'Doctoral Researcher',
+    url: 'https://www.linkedin.com/in/pekka-pietikainen/',
+  }
 ];
