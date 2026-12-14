@@ -65,6 +65,13 @@ export const people: Person[] = [
     name: 'Asad Hasan',
     title: 'Doctoral Researcher',
     url: 'https://www.linkedin.com/in/asad-hasan73/',
+  },
+  {
+    status: 'current',
+    name: 'Muhammad Huzaifa',
+    title: 'Research Assistant',
+    url: 'https://huzaifa.eu/',
   }
+  
 
 ];
