@@ -1,0 +1,27 @@
+name: Test OuluREPO access
+
+on:
+  workflow_dispatch:
+  # GitHub requires the workflow on the default branch before manual dispatch works.
+  push:
+    branches: [test-oulurepo]
+
+permissions:
+  contents: read
+
+jobs:
+  endpoints:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[test-oulurepo]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: '26'
+          run-install: false
+      - run: vp install --frozen-lockfile
+      - name: Check public pages, REST API and thesis search
+        run: node scripts/test-oulurepo.ts
