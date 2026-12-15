@@ -2,9 +2,9 @@
   "https://github.com/attekett/NodeFuzz": {
     "language": "JavaScript"
   },
-  "https://github.com/ouspg/libfuzzerfication": {
-    "summary": "libfuzzerfication - fuzzing for the rest of us!",
-    "language": "Shell",
+  "https://github.com/ouspg/AVISE": {
+    "summary": "Framework for identifying vulnerabilities in and evaluating the security of AI systems.",
+    "language": "Python",
     "licence": "MIT"
   },
   "https://github.com/ouspg/urlhandlers": {
@@ -12,30 +12,23 @@
     "language": "JavaScript",
     "licence": "MIT"
   },
+  "https://github.com/cincanproject/tools": {
+    "summary": "MIRROR of https://gitlab.com/CinCan/tools - InfoSec tools packaged by CinCan as Docker images. See packages in Container Registry: https://github.com/orgs/cincanproject/packages",
+    "language": "Python"
+  },
   "https://github.com/ouspg/flowlint": {
     "summary": "Audit network intrusion detection datasets from the flow feature table alone",
     "language": "Python",
     "licence": "Apache-2.0"
   },
-  "https://github.com/ouspg/cloudfuzzer": {
+  "https://github.com/ouspg/libfuzzerfication": {
+    "summary": "libfuzzerfication - fuzzing for the rest of us!",
     "language": "Shell",
-    "licence": "Apache-2.0"
-  },
-  "https://github.com/cincanproject/tools": {
-    "summary": "MIRROR of https://gitlab.com/CinCan/tools - InfoSec tools packaged by CinCan as Docker images. See packages in Container Registry: https://github.com/orgs/cincanproject/packages",
-    "language": "Python"
-  },
-  "https://github.com/ouspg/swissfuzz": {
-    "language": "Python"
+    "licence": "MIT"
   },
   "https://github.com/ouspg/tcsfw": {
     "summary": "Transparent Cybersecurity Framework",
     "language": "Python",
-    "licence": "MIT"
-  },
-  "https://github.com/ouspg/trytls": {
-    "summary": "Does ​your​ library check TLS certificates properly?",
-    "language": "Shell",
     "licence": "MIT"
   },
   "https://github.com/ouspg/zeek-flowmeter-native": {
@@ -48,18 +41,25 @@
     "language": "Python",
     "licence": "Apache-2.0"
   },
-  "https://github.com/ouspg/AVISE": {
-    "summary": "Framework for identifying vulnerabilities in and evaluating the security of AI systems.",
-    "language": "Python",
+  "https://github.com/ouspg/trytls": {
+    "summary": "Does ​your​ library check TLS certificates properly?",
+    "language": "Shell",
     "licence": "MIT"
   },
-  "https://gitlab.com/akihe/blab": {
-    "summary": "a grammar-based data generator",
-    "language": "Scheme",
-    "licence": "MIT License"
+  "https://github.com/ouspg/swissfuzz": {
+    "language": "Python"
+  },
+  "https://github.com/ouspg/cloudfuzzer": {
+    "language": "Shell",
+    "licence": "Apache-2.0"
   },
   "https://gitlab.com/akihe/radamsa": {
     "summary": "a general-purpose fuzzer",
+    "language": "Scheme",
+    "licence": "MIT License"
+  },
+  "https://gitlab.com/akihe/blab": {
+    "summary": "a grammar-based data generator",
     "language": "Scheme",
     "licence": "MIT License"
   }
