@@ -22,8 +22,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.4.10",
-    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/mdx": "^8.2.0",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/sora": "^5.3.1",
     "astro": "^7.4.14",
@@ -31,12 +31,12 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@astrojs/ts-content-mapper": "0.2.0",
+    "@astrojs/ts-content-mapper": "0.2.1",
     "@clack/prompts": "^1.9.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "fontkitten": "^1.0.3",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "typescript": "^7.0.2",
-    "vite-plus": "^1.9.0"
+    "vite-plus": "^1.10.0"
   }
 }
