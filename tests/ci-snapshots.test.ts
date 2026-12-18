@@ -87,7 +87,7 @@ test('pushed snapshots survive later code pushes and become the fallback until a
   const listings = { source: 'pushed', fetchedAt: '2026-12-18T12:00:00Z' };
   await save('listings', listings);
   await save('courses', { source: 'older backport', checkedAt: '2026-12-17T10:00:00Z' });
-  await save('publications', { source: 'pushed' });
+  await save('publications', { source: 'pushed', fetchedAt: '2026-12-18T12:00:00Z' });
   commit();
   await writeFile(join(root, 'code.ts'), 'export {};');
   git('add', 'code.ts');
@@ -104,7 +104,7 @@ test('pushed snapshots survive later code pushes and become the fallback until a
   // A partial refresh retains the selected listings and updates other sources.
   git('switch', '-q', 'site-data');
   await save('listings', listings);
-  await save('publications', { source: 'refreshed' });
+  await save('publications', { source: 'refreshed', fetchedAt: '2026-12-19T12:00:00Z' });
   commit(`Validated site data for ${head}`);
   await restoreSnapshots(runner);
   expect(await Promise.all(files.map(source))).toEqual(['pushed', 'scheduled', 'refreshed', 'scheduled']);
@@ -113,13 +113,15 @@ test('pushed snapshots survive later code pushes and become the fallback until a
 test('no timestamp-only proposal; a missing first snapshot or changed records remain reviewable', async () => {
   const { root, git, save, text, commit } = await checkout();
   await save('courses', { checkedAt: 'original', courses: ['A', 'B'] });
+  await save('publications', { fetchedAt: 'original', works: ['Paper'] });
   commit();
   await save('courses', { courses: ['A', 'B'], checkedAt: 'today' });
+  await save('publications', { fetchedAt: 'today', works: ['Paper'] });
   await save('listings', { fetchedAt: 'today', theses: [{ id: 'one', title: 'First' }] });
   await save('tool-metadata', {});
-  await save('publications', { works: [] });
   await prepareSnapshotPR(['HEAD'], root);
   expect(await text('courses')).toBe(git('show', 'HEAD:public/data/courses.json'));
+  expect(await text('publications')).toBe(git('show', 'HEAD:public/data/publications.json'));
   expect(JSON.parse(await text('listings')).fetchedAt).toBe('today');
   commit();
 

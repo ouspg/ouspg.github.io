@@ -6,7 +6,7 @@ const snapshots = [
   ['public/data/listings.json', 'fetchedAt'],
   ['public/data/courses.json', 'checkedAt'],
   ['public/data/tool-metadata.json', undefined],
-  ['public/data/publications.json', undefined],
+  ['public/data/publications.json', 'fetchedAt'],
 ] as const;
 
 function records(text: string, timestamp: string | undefined) {

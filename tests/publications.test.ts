@@ -79,6 +79,17 @@ test('the archive retains all OuluCRIS types; the preview selects the five lates
   expect(publicationsSchema.safeParse({ ...data, works: [{ ...w, url: 'https://example.org/paper' }] }).success).toBe(false);
 });
 
+test('a successful OuluCRIS refresh dates unchanged records and accepts older snapshots without a date', async () => {
+  const previous = publicationsSchema.parse({ start: 2017, end: 2026, works: [w] });
+  expect(previous.fetchedAt).toBeUndefined();
+  const cris = async () => ({ works: [w], review: [], pending: [] });
+  const first = await refreshPublications(previous, { cris, fetchedAt: new Date('2026-01-01T10:00:00Z') });
+  const next = await refreshPublications(first, { cris, fetchedAt: new Date('2026-01-02T10:00:00Z') });
+  expect(first.fetchedAt).toBe('2026-01-01T10:00:00.000Z');
+  expect(next.fetchedAt).toBe('2026-01-02T10:00:00.000Z');
+  expect(next.works).toEqual(previous.works);
+});
+
 test('refresh needs only the OuluCRIS search and still guards against in-window removals and changed first authors', async () => {
   const expired = { ...w, year: 2016, url: `${w.url}-expired` };
   const previous = { start: 2016, end: 2025, works: [expired, w] };

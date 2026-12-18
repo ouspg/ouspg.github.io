@@ -9,7 +9,9 @@ const crisWork = z.object({
 });
 export type Citation = z.infer<typeof crisWork>;
 
-export const publicationsSchema = z.object({ start: z.int(), end: z.int(), works: z.array(crisWork).nonempty() }).refine(
+export const publicationsSchema = z.object({
+  start: z.int(), end: z.int(), fetchedAt: z.iso.datetime().optional(), works: z.array(crisWork).nonempty(),
+}).refine(
   ({ start, end, works }) => end - start === 9 && works.every(w => w.year >= start && w.year <= end)
     && new Set(works.map(w => w.url)).size === works.length,
   'Expected ten publication years, unique source URLs and a nonempty OuluCRIS bibliography',

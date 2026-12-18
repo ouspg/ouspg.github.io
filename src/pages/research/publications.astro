@@ -6,6 +6,8 @@ import { getPublications } from '../../lib/snapshots';
 
 const title = 'Publications';
 const data = await getPublications();
+const fetchedDate = data.fetchedAt && new Intl.DateTimeFormat('fi-FI', { dateStyle: 'short', timeZone: 'Europe/Helsinki' })
+  .format(new Date(data.fetchedAt));
 const works = archivePublications(data);
 const types = publicationTypes(works);
 const years = Map.groupBy(works, w => w.year);
@@ -41,7 +43,12 @@ const authors = [...new Set(works.map(w => w.firstAuthor))].sort((a, b) => a.loc
         <a href="/research/publications/">Clear filters</a>
       </div>
     </form>
-    <p id="publication-count" class="meta">{works.length} publications</p>
+    <div class="publication-summary">
+      <p id="publication-count" class="meta">{works.length} publications</p>
+      <small class="meta">
+        Publication data were retrieved from <a href="https://oulu.cris.fi/en/" target="_blank" rel="noopener">OuluCRIS</a>{data.fetchedAt && <> on <time datetime={data.fetchedAt}>{fetchedDate}</time></>}.
+      </small>
+    </div>
     <table id="publication-table" aria-label="Publications by year, newest first">
       <thead><tr><th scope="col">Year</th><th scope="col">Publication</th><th scope="col">Type</th></tr></thead>
       {Array.from(years, ([year, entries]) => (
@@ -109,7 +116,16 @@ const authors = [...new Set(works.map(w => w.firstAuthor))].sort((a, b) => a.loc
   .filter-actions { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
   .filter-actions label { display: flex; align-items: center; gap: var(--space-2); cursor: pointer; }
   .filter-actions input { margin: 0; width: 1rem; height: 1rem; accent-color: var(--accent); }
-  #publication-count { margin-block: var(--space-4) var(--space-2); }
+  .publication-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-6);
+    margin-block: var(--space-4) var(--space-2);
+  }
+  .publication-summary small { font-style: italic; }
+  .publication-summary time { white-space: nowrap; }
   table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
   th, td { padding: var(--space-3); border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
   thead { background: var(--surface); }

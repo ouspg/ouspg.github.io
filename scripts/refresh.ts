@@ -11,7 +11,8 @@ import { refreshData } from './refresh-data.ts';
 import { reviewTheses } from './review-theses.ts';
 
 export async function refresh() {
-  const end = new Date().getUTCFullYear();
+  const fetchedAt = new Date();
+  const end = fetchedAt.getUTCFullYear();
   console.log('Fetching theses from OuluREPO and publications from OuluCRIS…');
   const [candidates, records] = await Promise.all([
     discoverTheses(people, searchPerson),
@@ -28,7 +29,7 @@ export async function refresh() {
   await refreshData({
     listings: () => loadListings(selectTheses(candidates, reviews)),
     publications: async dir => refreshPublications(await getPublications(dir, true), {
-      end, cris: async (start, through) => selectCris(records, start, through, policy(ledger)),
+      fetchedAt, cris: async (start, through) => selectCris(records, start, through, policy(ledger)),
     }),
   });
   console.log('Snapshots updated. Running checks and building the site…');

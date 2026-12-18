@@ -46,7 +46,7 @@ if [[ -n "$remote" ]]; then
       changed=$(git diff --name-only --diff-filter=AM "$base" HEAD -- "$file")
       if [[ -n "$changed" ]]; then source=HEAD; fi
     fi
-    if [[ -n "$pushed" && ( "$file" == public/data/listings.json || "$file" == public/data/courses.json ) ]]; then
+    if [[ -n "$pushed" && "$file" != public/data/tool-metadata.json ]]; then
       committed=$(retrieved_at HEAD "$file")
       saved=$(retrieved_at "$revision" "$file")
       if (( committed > saved )); then source=HEAD; fi
