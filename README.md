@@ -30,6 +30,8 @@ Enable `watchCollaborations: true` to send coauthored papers to [publication rev
 
 ## Local development
 
+Run `vp run refresh` in a terminal to fetch all sources, review pending theses and publications, update `public/data/`, run `vp run check` and build the site. Press **y** to include, **n** to exclude or **q** to quit. Each decision is saved immediately in `src/data/`. Quitting or a failed fetch leaves the snapshots unchanged and skips checks and the build.
+
 `vp run check` verifies the roster layout, validates types and MDX frontmatter, and runs the tests offline. Use `vp run typecheck` for types and frontmatter alone. MDX sections require `title`; pages also require `layout` and `description`. See the [frontmatter schemas](src/lib/frontmatter.ts) and [content collections](src/content.config.ts) when adding a page type.
 
 `vp run dev` and `vp run build` use snapshots from `public/data/`. Without `listings.json`, local development shows a notice and production builds fail. Run `vp run data:refresh` or restore the file from a trusted build. The ID baseline contains no thesis records.

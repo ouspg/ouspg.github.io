@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
     "build": "node scripts/build.ts",
+    "refresh": "node scripts/refresh.ts && vp run check && vp run build",
     "data:refresh": "node scripts/refresh-data.ts",
     "publications:review": "node scripts/publications/review.ts",
     "theses:review": "node scripts/review-theses.ts",

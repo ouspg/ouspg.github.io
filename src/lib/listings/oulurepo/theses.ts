@@ -52,7 +52,10 @@ export function checkThesisReview(candidates: Candidate[], reviews: ThesisReview
 }
 
 export async function theses(people: readonly ListingPerson[], search: Search, reviews: ThesisReviews) {
-  const candidates = await discoverTheses(people, search);
+  return selectTheses(await discoverTheses(people, search), reviews);
+}
+
+export function selectTheses(candidates: Candidate[], reviews: ThesisReviews) {
   checkThesisReview(candidates, reviews);
   const records = new Map<string, Work>();
   for (const { person, item } of candidates) {

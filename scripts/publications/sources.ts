@@ -124,6 +124,10 @@ async function fetchDetails({ id, doi, data }: z.infer<typeof indexRow>): Promis
 }
 
 export async function fetchCris(start: number, end: number, rules = policy()) {
+  return selectCris(await fetchCrisRecords(start, end, rules), start, end, rules);
+}
+
+export async function fetchCrisRecords(start: number, end: number, rules = policy()) {
   const candidates: z.infer<typeof indexRow>[] = [];
   const seen = new Set<string>();
   let total: number | undefined;
@@ -147,6 +151,6 @@ export async function fetchCris(start: number, end: number, rules = policy()) {
   for (let i = 0; i < candidates.length; i += batchSize) {
     records.push(...await Promise.all(candidates.slice(i, i + batchSize).map(fetchDetails)));
   }
-  return selectCris(records, start, end, rules);
+  return records;
 }
 

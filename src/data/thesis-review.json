@@ -106,7 +106,8 @@
       "11111/52796": "Work order management system with a web user interface",
       "11111/33766": "Ympäristön 3D-mallintaminen quadrokopterilla kuvatun 2D-videon pohjalta",
       "11111/19374": "Äänen piirteiden vertailu ihmisäänen luokittelussa",
-      "11111/47311": "Ääninäytteiden pituuden huomiointi MFCC- ja DTW-menetelmiin perustuvassa puhujantunnistuksessa"
+      "11111/47311": "Ääninäytteiden pituuden huomiointi MFCC- ja DTW-menetelmiin perustuvassa puhujantunnistuksessa",
+      "11111/60777": "User interface integration with game engine, proprietary tools and physical LiDAR scanner"
     },
     "thesisHandles": {
       "11111/42011": "A Bayesian network based on-line risk prediction framework for interdependent critical infrastructures",

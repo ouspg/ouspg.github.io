@@ -3,19 +3,35 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { authors, type PublicationAuthor } from '../../src/data/author.config.ts';
 import { decide, describe, ledgerSchema, policy, requireDecisions, type Ledger } from './policy.ts';
-import { fetchCris } from './sources.ts';
+import { promptReview } from '../review-prompt.ts';
+import { fetchCris, selectCris, type CrisRecord } from './sources.ts';
 
 const ledgerPath = fileURLToPath(new URL('../../src/data/publication-review.json', import.meta.url));
 export async function saveLedger(path: string, previous: string, next: Ledger) {
+  const contents = JSON.stringify(next, null, 2) + '\n';
   const lock = path + '.lock';
   const file = await open(lock, 'wx');
   try {
     try {
       if (await readFile(path, 'utf8') !== previous) throw new Error('Review file changed; rerun before saving.');
-      await file.writeFile(JSON.stringify(next, null, 2) + '\n');
+      await file.writeFile(contents);
     } finally { await file.close(); }
     await rename(lock, path);
+    return contents;
   } catch (error) { await rm(lock, { force: true }); throw error; }
+}
+
+export async function reviewPublications(records: CrisRecord[], start: number, end: number, path = ledgerPath) {
+  let previous = await readFile(path, 'utf8');
+  let ledger = ledgerSchema.parse(JSON.parse(previous));
+  const { pending } = selectCris(records, start, end, policy(ledger));
+  for (const paper of pending) {
+    const decision = await promptReview(describe(paper), 'Include this publication?');
+    if (!decision) return undefined;
+    ledger = decide(ledger, paper, decision);
+    previous = await saveLedger(path, previous, ledger);
+  }
+  return ledger;
 }
 
 async function main() {
