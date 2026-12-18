@@ -18,25 +18,27 @@ async function checkout() {
     root, git,
     save: (name: string, value: unknown) => writeFile(join(root, `public/data/${name}.json`), JSON.stringify(value) + '\n'),
     text: (name: string) => readFile(join(root, `public/data/${name}.json`), 'utf8'),
-    commit: () => {
+    commit: (message = 'fixture') => {
       git('add', 'public/data');
-      git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'fixture');
+      git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', '-c', 'commit.gpgsign=false', 'commit', '-qm', message);
     },
   };
+}
+
+async function restoreSnapshots(root: string) {
+  const output = join(root, 'revision.txt');
+  await writeFile(output, '');
+  execFileSync('bash', [resolve('scripts/restore-release-data.sh')], {
+    cwd: root, env: { ...process.env, GITHUB_OUTPUT: output }, stdio: 'pipe',
+  });
+  return (await readFile(output, 'utf8')).trim();
 }
 
 test('a release restores the validated generation, never a stale checkout or pending PR', async () => {
   const { root, git, save, text, commit } = await checkout();
   git('init', '--bare', '-q', 'remote.git');
   git('remote', 'add', 'origin', join(root, 'remote.git'));
-  const output = join(root, 'revision.txt');
-  const restore = async () => {
-    await writeFile(output, '');
-    execFileSync('bash', [resolve('scripts/restore-release-data.sh')], {
-      cwd: root, env: { ...process.env, GITHUB_OUTPUT: output }, stdio: 'pipe',
-    });
-    return (await readFile(output, 'utf8')).trim();
-  };
+  const restore = () => restoreSnapshots(root);
   await save('publications', { source: 'seed' });
   for (const name of ['courses', 'listings', 'tool-metadata']) await save(name, { source: 'main' });
   commit();
@@ -67,6 +69,45 @@ test('a release restores the validated generation, never a stale checkout or pen
   git('switch', '-q', 'main');
   await restore();
   expect(JSON.parse(await text('publications')).source).toBe('validated');
+});
+
+test('pushed snapshots survive later code pushes and become the fallback until a successful refresh', async () => {
+  const { root, git, save, commit } = await checkout();
+  const files = ['listings', 'courses', 'publications', 'tool-metadata'];
+  for (const name of files) await save(name, { source: 'seed' });
+  commit();
+  const base = git('rev-parse', 'HEAD').trim();
+  git('switch', '-qc', 'site-data');
+  for (const name of files) await save(name, { source: 'scheduled' });
+  await save('listings', { source: 'scheduled', fetchedAt: '2026-12-10T12:00:00Z' });
+  await save('courses', { source: 'scheduled', checkedAt: '2026-12-18T10:00:00Z' });
+  commit(`Validated site data for ${base}`);
+  const revision = git('rev-parse', 'HEAD').trim();
+  git('switch', '-q', 'main');
+  const listings = { source: 'pushed', fetchedAt: '2026-12-18T12:00:00Z' };
+  await save('listings', listings);
+  await save('courses', { source: 'older backport', checkedAt: '2026-12-17T10:00:00Z' });
+  await save('publications', { source: 'pushed' });
+  commit();
+  await writeFile(join(root, 'code.ts'), 'export {};');
+  git('add', 'code.ts');
+  commit();
+  const head = git('rev-parse', 'HEAD').trim();
+
+  // Match actions/checkout's single-commit clone, without the refresh's base commit.
+  git('clone', '--quiet', '--depth=1', '--single-branch', 'file://' + root, 'runner');
+  const runner = join(root, 'runner');
+  const source = async (name: string) => JSON.parse(await readFile(join(runner, 'public/data', name + '.json'), 'utf8')).source;
+  expect(await restoreSnapshots(runner)).toBe(`revision=${revision}`);
+  expect(await Promise.all(files.map(source))).toEqual(['pushed', 'scheduled', 'pushed', 'scheduled']);
+
+  // A partial refresh retains the selected listings and updates other sources.
+  git('switch', '-q', 'site-data');
+  await save('listings', listings);
+  await save('publications', { source: 'refreshed' });
+  commit(`Validated site data for ${head}`);
+  await restoreSnapshots(runner);
+  expect(await Promise.all(files.map(source))).toEqual(['pushed', 'scheduled', 'refreshed', 'scheduled']);
 });
 
 test('no timestamp-only proposal; a missing first snapshot or changed records remain reviewable', async () => {

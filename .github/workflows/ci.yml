@@ -33,7 +33,7 @@ jobs:
           node-version: '26'
           cache: true
           run-install: false
-      - name: Restore latest validated data for release
+      - name: Restore validated snapshots and updates pushed to main
         id: data
         if: env.RELEASE == 'true'
         run: bash scripts/restore-release-data.sh

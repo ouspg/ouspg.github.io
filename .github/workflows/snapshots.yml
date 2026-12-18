@@ -29,14 +29,14 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Start from the last validated snapshots
-        id: data
-        run: bash scripts/restore-release-data.sh
       - uses: voidzero-dev/setup-vp@v1.23.0
         with:
           node-version: '26'
           cache: true
           run-install: false
+      - name: Restore validated snapshots and updates pushed to main
+        id: data
+        run: bash scripts/restore-release-data.sh
       - run: vp install --frozen-lockfile
       - name: Refresh sources independently
         id: sources
@@ -87,6 +87,7 @@ jobs:
           cp "$RUNNER_TEMP/release-snapshots/"{courses,listings,publications,tool-metadata}.json public/data/
           git add -- public/data/{courses,listings,publications,tool-metadata}.json
           if ! git diff --cached --quiet; then
+            # restore-release-data.sh uses this subject to identify the main revision we refreshed.
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Validated site data for $GITHUB_SHA"
           fi
           git push origin HEAD:refs/heads/site-data

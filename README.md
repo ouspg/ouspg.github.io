@@ -38,7 +38,9 @@ Run `vp run refresh` in a terminal to fetch all sources, review pending theses a
 
 ## Publishing
 
-[CI](.github/workflows/ci.yml) deploys successful builds of `main` to GitHub Pages using `site-data` when available. Pull requests build with committed snapshots and never deploy. The [daily refresh](.github/workflows/snapshots.yml) runs at 03:17 UTC, saves validated snapshots to `site-data` and deploys before opening a PR to sync `main`. If a source fails or needs review, the workflow reports it and reuses that source’s last valid snapshot so other updates can ship.
+[CI](.github/workflows/ci.yml) deploys successful builds of `main` to GitHub Pages. You can push refreshed files in `public/data/` to update the live site. CI [selects each snapshot independently](docs/maintenance.md#github-pages-setup) so a push keeps newer data from the daily refresh. Pull requests build with committed snapshots and never deploy.
+
+The [daily refresh](.github/workflows/snapshots.yml) runs at 03:17 UTC, saves validated snapshots to `site-data` and deploys before opening a PR to sync `main`. If a source fails or needs review, the workflow reports it and reuses that source’s last valid snapshot so other updates can ship.
 
 [Dependabot](.github/dependabot.yml) proposes weekly npm and GitHub Actions updates for review. The [maintenance guide](docs/maintenance.md) covers data sources, Pages setup and recovery after an interrupted build.
 
