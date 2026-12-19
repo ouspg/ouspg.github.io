@@ -1,6 +1,32 @@
 {
-  "fetchedAt": "2026-12-10T15:44:02.473Z",
+  "fetchedAt": "2026-12-18T12:11:02.719Z",
   "theses": [
+    {
+      "id": "hdl:11111/60771",
+      "title": "UUNO-1B-7B : large-scale bilingual Mixture-of-Experts language model trained from scratch",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60771",
+      "issued": "2026-12-16",
+      "authors": [
+        "Tapaninaho, Joonas"
+      ],
+      "degree": "master",
+      "supervisors": [],
+      "doi": null
+    },
+    {
+      "id": "hdl:11111/60775",
+      "title": "Detection methods and tools for AI-generated content",
+      "url": "https://oulurepo.oulu.fi/handle/11111/60775",
+      "issued": "2026-12-16",
+      "authors": [
+        "Jacklin, Jere"
+      ],
+      "degree": "master",
+      "supervisors": [
+        "Halunen, Kimmo"
+      ],
+      "doi": null
+    },
     {
       "id": "hdl:11111/60382",
       "title": "Observing what is not there : network analysis, security assessment, and policy derivation from observed behavior",
