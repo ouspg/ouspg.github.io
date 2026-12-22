@@ -25,6 +25,14 @@ export const people: Person[] = [
       'https://oulu.cris.fi/en/persons/OY-19538',
     ],
   },
+    {
+    status: 'current',
+    name: 'Teemu Tokola',
+    title: 'University teacher',
+    url: [
+      'https://www.linkedin.com/in/teemutokola/',
+    ],
+  },
   {
     status: 'current',
     name: 'Juuso Herajärvi',
