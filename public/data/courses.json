@@ -1,6 +1,6 @@
 {
   "period": "2026-2027",
-  "checkedAt": "2026-12-31T11:00:10.945Z",
+  "checkedAt": "2027-01-01T11:09:53.753Z",
   "programmes": [
     {
       "degree": "BSc",
@@ -75,9 +75,9 @@
       ],
       "capacity": {
         "courseId": "34556",
-        "run": "IC00AJ64-3003",
-        "ended": 1767132000000,
-        "seats": 40
+        "run": "IC00AJ64-3004",
+        "ended": 1798668000000,
+        "seats": null
       },
       "connections": []
     },
@@ -182,8 +182,8 @@
       ],
       "capacity": {
         "courseId": "35025",
-        "run": "IC00AK16-3003",
-        "ended": 1767132000000,
+        "run": "IC00AK16-3004",
+        "ended": 1798668000000,
         "seats": null
       },
       "connections": [
@@ -290,8 +290,8 @@
       ],
       "capacity": {
         "courseId": "45690",
-        "run": "IC00AU61-3002",
-        "ended": 1777755600000,
+        "run": "IC00AU61-3003",
+        "ended": 1798668000000,
         "seats": null
       },
       "connections": []
@@ -430,8 +430,8 @@
       ],
       "capacity": {
         "courseId": "732",
-        "run": "521479S-3006",
-        "ended": 1767132000000,
+        "run": "521479S-3007",
+        "ended": 1798668000000,
         "seats": null
       },
       "connections": [
@@ -509,15 +509,15 @@
       ],
       "capacity": {
         "courseId": "16801",
-        "run": "521252S-3005",
-        "ended": 1767132000000,
-        "seats": 100
+        "run": "521252S-3006",
+        "ended": 1798668000000,
+        "seats": null
       },
       "connections": []
     }
   ],
   "capacity": {
-    "total": 420,
-    "coverage": 7
+    "total": 280,
+    "coverage": 5
   }
 }
